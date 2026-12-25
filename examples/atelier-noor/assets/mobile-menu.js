@@ -1,7 +1,7 @@
 /*
-  UI Guru: mobile menu (references/components.md, Mobile menu)
+  Singularity UI: mobile menu (references/components.md, Mobile menu)
   A 44px button opens a full-screen panel: aria-expanded and label kept in sync, page scroll
-  locked (Lenis paused through window.uiGuruScroll), focus moved in and trapped, Escape and link
+  locked (Lenis paused through window.singularityScroll), focus moved in and trapped, Escape and link
   clicks close it, focus returns to the button. Links get --i for a 40ms stagger in CSS.
 
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
@@ -30,7 +30,7 @@ export function initMobileMenu(button, options = {}) {
     button.setAttribute("aria-label", open ? o.closeLabel : o.openLabel);
     panel.hidden = !open;
     document.documentElement.classList.toggle("menu-open", open);
-    window.uiGuruScroll?.[open ? "stop" : "start"]?.();
+    window.singularityScroll?.[open ? "stop" : "start"]?.();
     if (open) focusables()[0]?.focus();
     else if (restoreFocus) button.focus();
   }

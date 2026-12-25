@@ -1,4 +1,4 @@
-"""Tests for the UI Guru scripts. Standard library only.
+"""Tests for the Singularity UI scripts. Standard library only.
 
 Run from the repo root:  python -m unittest discover -s tests -v
 """
@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "ui-guru"
+SKILL = ROOT / "skills" / "singularity-ui"
 SCRIPTS = SKILL / "scripts"
 PY = sys.executable
 
@@ -52,7 +52,7 @@ def run(script: str, *args: str, cwd: Path | None = None, stdin: str = "") -> su
 
 class Tmp(unittest.TestCase):
     def setUp(self) -> None:
-        self.dir = Path(tempfile.mkdtemp(prefix="ui-guru-test-"))
+        self.dir = Path(tempfile.mkdtemp(prefix="singularity-ui-test-"))
         (self.dir / "bad.html").write_text(BAD_PAGE, encoding="utf-8")
         (self.dir / "good.html").write_text(GOOD_PAGE, encoding="utf-8")
 
@@ -178,7 +178,7 @@ class UiLint(Tmp):
         self.assertNotIn("font-unchosen", run("ui_lint.py", str(f)).stdout)
 
     def test_skill_foundation_needs_fonts_chosen(self) -> None:
-        out = run("ui_lint.py", str(ROOT / "skills" / "ui-guru" / "assets" / "foundation.css")).stdout
+        out = run("ui_lint.py", str(ROOT / "skills" / "singularity-ui" / "assets" / "foundation.css")).stdout
         self.assertIn("font-unchosen", out)
         self.assertIn("palette-unchosen", out)
 
@@ -360,12 +360,12 @@ class Decide(Tmp):
 
     def test_one_deal_per_project(self) -> None:
         first = self.deal("--seed", "1")
-        css = (self.dir / ".ui-guru" / "palette.css").read_text(encoding="utf-8")
+        css = (self.dir / ".singularity-ui" / "palette.css").read_text(encoding="utf-8")
         self.assertIn(f'--palette: "{first["palette"]}"', css)
         self.assertIn("[data-band]", css)
         p = run("decide.py", self.BRIEF, "--project", str(self.dir))
         self.assertIn("already has its palette", p.stdout)
-        self.assertEqual(css, (self.dir / ".ui-guru" / "palette.css").read_text(encoding="utf-8"))
+        self.assertEqual(css, (self.dir / ".singularity-ui" / "palette.css").read_text(encoding="utf-8"))
 
     def test_brand_colour_becomes_the_accent(self) -> None:
         d = self.deal("--brand", "#0a7a55", "--seed", "2")
@@ -479,7 +479,7 @@ class FinishCheck(Tmp):
         self.assertEqual(run("check.py", "--start", "index.html", cwd=self.dir).returncode, 0)
         codes = [run("check.py", "--hook", "--no-shots", cwd=self.dir, stdin="{}").returncode for _ in range(5)]
         self.assertEqual(codes, [2, 2, 2, 0, 0])
-        state = json.loads((self.dir / ".ui-guru" / "build.json").read_text(encoding="utf-8"))
+        state = json.loads((self.dir / ".singularity-ui" / "build.json").read_text(encoding="utf-8"))
         self.assertEqual(state["status"], "open")
 
     def test_hook_passes_a_good_page(self) -> None:
@@ -516,7 +516,7 @@ class SkillFile(unittest.TestCase):
         self.front = self.text.split("---")[1]
 
     def test_frontmatter(self) -> None:
-        self.assertRegex(self.front, r"(?m)^name: ui-guru$")
+        self.assertRegex(self.front, r"(?m)^name: singularity-ui$")
         desc = re.search(r"(?m)^description: (.+)$", self.front).group(1)
         self.assertLessEqual(len(desc), 1024, "skill descriptions are capped at 1024 characters")
         self.assertIn("check.py", self.front, "the Stop hook must call check.py")
@@ -731,7 +731,7 @@ class ProjectMap(Tmp):
     def test_write_saves_the_map_and_impact_names_the_screens(self) -> None:
         root = self.next_app()
         run("project_map.py", str(root), "--write")
-        self.assertIn("src/app/pricing/_components/plan-card.tsx", (root / ".ui-guru" / "map.md").read_text(encoding="utf-8"))
+        self.assertIn("src/app/pricing/_components/plan-card.tsx", (root / ".singularity-ui" / "map.md").read_text(encoding="utf-8"))
         self.assertIn("reaches: pricing", run("project_map.py", str(root), "--impact", "src/app/pricing/_components/plan-card.tsx").stdout)
         self.assertIn("every screen", run("project_map.py", str(root), "--impact", "src/app/globals.css").stdout)
 
@@ -780,7 +780,7 @@ class ProjectMap(Tmp):
         self.assertIn("[MAP]", p.stdout)
         self.assertIn("gone.html", p.stdout)
         self.assertEqual(p.returncode, 0, p.stdout)
-        self.assertFalse((root / ".ui-guru").exists())
+        self.assertFalse((root / ".singularity-ui").exists())
 
     def test_shipped_examples_have_no_broken_links(self) -> None:
         for d in sorted(x for x in (ROOT / "examples").iterdir() if x.is_dir()):

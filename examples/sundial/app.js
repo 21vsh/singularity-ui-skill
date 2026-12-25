@@ -3,10 +3,10 @@
    It holds the kit helpers it uses, each in its own scope, then the app itself. */
 (() => {
 "use strict";
-  /* ---------- from ui-guru/assets/interactions.js (unchanged apart from the wrapper) ---------- */
+  /* ---------- from singularity-ui/assets/interactions.js (unchanged apart from the wrapper) ---------- */
   const { swapText, segmented, insertRow, removeRow, rollNumber, undoToast, burst, announce } = (() => {
 /*
-  UI Guru interactions.js
+  Singularity UI interactions.js
   Small, dependency-free controllers for interactions.css. Each one keeps ARIA in step and does the
   plain thing under prefers-reduced-motion. Patterns and numbers: references/interaction-patterns.md
 
@@ -292,10 +292,10 @@ function streamWords(el, text, { chunk = [1, 4], pace = [28, 70], signal } = {})
   return { swapText, segmented, insertRow, removeRow, rollNumber, undoToast, burst, announce };
   })();
 
-  /* ---------- from ui-guru/assets/gestures.js (unchanged apart from the wrapper) ---------- */
+  /* ---------- from singularity-ui/assets/gestures.js (unchanged apart from the wrapper) ---------- */
   const { swipeRow, bottomSheet, longPress } = (() => {
 /*
-  UI Guru gestures.js
+  Singularity UI gestures.js
   Touch-first gestures for phone app screens that still work with a mouse and a keyboard:
   a swipeable row, a bottom sheet with detents and a long press. No dependencies.
   Feel and thresholds: references/mobile-motion.md

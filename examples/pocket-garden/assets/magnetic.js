@@ -1,5 +1,5 @@
 /*
-  UI Guru hero effect: Magnetic
+  Singularity UI hero effect: Magnetic
   The hero CTA (or a few icons) is pulled a few pixels toward the pointer when it comes near.
   Motion intensity 4 to 5 only (bold, playful, glass). One or two elements per page.
 

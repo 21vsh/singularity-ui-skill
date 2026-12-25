@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 (2026-12-25)
+
+**UI Guru is now Singularity UI.**
+
+- The skill is called `singularity-ui` and the repo is `vi-shaal/singularity-ui-skill`. Remove the old copy with
+  `npx skills remove ui-guru`, then install the new one, so the two do not both run.
+- Project memory moves from `.ui-guru/` to `.singularity-ui/`. The skill renames an old folder when it finds one.
+- In `smooth-scroll.js`, `window.uiGuruScroll` is now `window.singularityScroll`, and the `ui-guru:lock` and
+  `ui-guru:unlock` events are `singularity-ui:lock` and `singularity-ui:unlock`.
+- `UI_GURU_HISTORY` is now `SINGULARITY_UI_HISTORY`. The old name still works.
+- New logo, README and skill description.
 
 - `check.py`: a stray `package.json` in the home or temp folder no longer turns that whole folder into the project.
 - Icons: `react-icons` is allowed, one icon pack per project.

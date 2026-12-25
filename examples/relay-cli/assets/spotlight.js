@@ -1,5 +1,5 @@
 /*
-  UI Guru hero effect: Spotlight grid
+  Singularity UI hero effect: Spotlight grid
   A hairline grid (or dot pattern) that is faint everywhere and bright around the pointer,
   plus an optional soft light. Quiet, universal. Styles: swiss, dark precision, technical.
 

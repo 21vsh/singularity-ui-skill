@@ -1,5 +1,5 @@
 /*
-  UI Guru reveal.js
+  Singularity UI reveal.js
   Adds .js to <html> and toggles .is-in on .reveal, .rise, .clip-reveal, .draw-in, .track-in
   and .cut elements once, when 18% visible. Pairs with assets/motion.css.
   Groups with data-cascade get widening follower delays from motion.css (a lead, then a cascade).

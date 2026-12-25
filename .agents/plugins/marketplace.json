@@ -1,10 +1,10 @@
 {
-  "name": "ui-guru",
-  "interface": { "displayName": "UI Guru" },
+  "name": "singularity-ui",
+  "interface": { "displayName": "Singularity UI" },
   "plugins": [
     {
-      "name": "ui-guru",
-      "source": { "source": "url", "url": "https://github.com/vi-shaal/ui-guru.git" },
+      "name": "singularity-ui",
+      "source": { "source": "url", "url": "https://github.com/vi-shaal/singularity-ui-skill.git" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Design"
     }

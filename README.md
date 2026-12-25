@@ -1,14 +1,24 @@
 <p align="center">
-  <img src="assets/readme/banner.webp" alt="UI Guru: the anti-slop UI/UX skill for AI coding agents" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/singularity-dark.webp">
+    <img src="assets/readme/singularity-light.webp" alt="Singularity" width="560">
+  </picture>
 </p>
 
-<p align="center">
-  Helps your AI coding agent design better websites and apps. It builds them, checks them, and maps where visitors will likely look.
-</p>
+<h1 align="center">Singularity UI: a UI design skill for Claude Code, Codex, Cursor and other AI agents</h1>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#what-people-see-first">First looks</a> · <a href="#previews">Previews</a> · <a href="#what-you-get">What you get</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#sponsors">Sponsors</a> · <a href="#use">Use it</a> · <a href="#faq">FAQ</a>
+  <a href="#install">Install</a> · <a href="#make-it-your-default-ui-skill">Make it your default</a> · <a href="#previews">Previews</a> · <a href="#what-you-get">What you get</a> · <a href="#what-the-checks-catch">Checks</a> · <a href="#sponsors">Sponsors</a> · <a href="#use">Use it</a> · <a href="#faq">FAQ</a>
 </p>
+
+**Singularity UI is a free, open-source [Agent Skill](https://agentskills.io) that teaches AI coding agents to design
+websites, dashboards and apps.** Your agent picks one of 16 styles, sets the colours, fonts and spacing, and builds the
+screens. Then it checks its own work against UI best practices and draws a heatmap of where visitors will likely look,
+to catch a main button that people may miss.
+
+```bash
+npx skills add vi-shaal/singularity-ui-skill
+```
 
 ## Sponsors
 
@@ -23,18 +33,12 @@
   </tr>
 </table>
 
-<br>
-
-**UI Guru is a free [Agent Skill](https://agentskills.io) that teaches AI coding agents to design websites and apps.**
-Your agent picks a style, sets the colours, fonts and spacing, and builds the screens. Then it checks its own work
-and draws a heatmap of where visitors will likely look, to catch a main button that people may miss.
-
 ## Install
 
 Run this in your project:
 
 ```bash
-npx skills add vi-shaal/ui-guru
+npx skills add vi-shaal/singularity-ui-skill
 ```
 
 It adds the skill to every AI agent it finds, using the [`skills`](https://github.com/vercel-labs/skills) tool.
@@ -54,8 +58,8 @@ No account or API key is needed.
 Type these inside Claude Code:
 
 ```
-/plugin marketplace add vi-shaal/ui-guru
-/plugin install ui-guru@ui-guru
+/plugin marketplace add vi-shaal/singularity-ui-skill
+/plugin install singularity-ui@singularity-ui
 ```
 
 </details>
@@ -66,10 +70,10 @@ Type these inside Claude Code:
 First, add the plugin list:
 
 ```bash
-codex plugin marketplace add vi-shaal/ui-guru
+codex plugin marketplace add vi-shaal/singularity-ui-skill
 ```
 
-Then open Plugins in the ChatGPT desktop app, choose **UI Guru** and install it.
+Then open Plugins in the ChatGPT desktop app, choose **Singularity UI** and install it.
 
 </details>
 
@@ -78,16 +82,16 @@ Then open Plugins in the ChatGPT desktop app, choose **UI Guru** and install it.
 
 | Agent | Command |
 |---|---|
-| Claude Code | `npx skills add vi-shaal/ui-guru -a claude-code` |
-| OpenAI Codex | `npx skills add vi-shaal/ui-guru -a codex` |
-| Cursor | `npx skills add vi-shaal/ui-guru -a cursor` |
-| Grok Build | `npx skills add vi-shaal/ui-guru -a grok` |
-| Gemini CLI | `npx skills add vi-shaal/ui-guru -a gemini-cli` |
-| GitHub Copilot | `npx skills add vi-shaal/ui-guru -a github-copilot` |
-| Windsurf | `npx skills add vi-shaal/ui-guru -a windsurf` |
-| Any other agent | `npx skills add vi-shaal/ui-guru -a universal` |
+| Claude Code | `npx skills add vi-shaal/singularity-ui-skill -a claude-code` |
+| OpenAI Codex | `npx skills add vi-shaal/singularity-ui-skill -a codex` |
+| Cursor | `npx skills add vi-shaal/singularity-ui-skill -a cursor` |
+| Grok Build | `npx skills add vi-shaal/singularity-ui-skill -a grok` |
+| Gemini CLI | `npx skills add vi-shaal/singularity-ui-skill -a gemini-cli` |
+| GitHub Copilot | `npx skills add vi-shaal/singularity-ui-skill -a github-copilot` |
+| Windsurf | `npx skills add vi-shaal/singularity-ui-skill -a windsurf` |
+| Any other agent | `npx skills add vi-shaal/singularity-ui-skill -a universal` |
 
-Using a chat app that accepts skills? Zip the `skills/ui-guru` folder, upload it, and turn on code execution.
+Using a chat app that accepts skills? Zip the `skills/singularity-ui` folder, upload it, and turn on code execution.
 
 </details>
 
@@ -95,19 +99,19 @@ Using a chat app that accepts skills? Zip the `skills/ui-guru` folder, upload it
 <summary>Download it and link it</summary>
 
 ```bash
-git clone https://github.com/vi-shaal/ui-guru
+git clone https://github.com/vi-shaal/singularity-ui-skill
 ```
 
 Then link the skill folder to your agent. For Claude Code on macOS or Linux:
 
 ```bash
-ln -s "$PWD/ui-guru/skills/ui-guru" ~/.claude/skills/ui-guru
+ln -s "$PWD/singularity-ui-skill/skills/singularity-ui" ~/.claude/skills/singularity-ui
 ```
 
 On Windows PowerShell:
 
 ```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\ui-guru" -Target "$PWD\ui-guru\skills\ui-guru"
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\singularity-ui" -Target "$PWD\singularity-ui-skill\skills\singularity-ui"
 ```
 
 Run `git pull` to get updates.
@@ -115,6 +119,21 @@ Run `git pull` to get updates.
 </details>
 
 To update later, run the install command again.
+
+**Used it as UI Guru?** This is the same skill with a new name. Remove the old copy first, so the two do not both run:
+`npx skills remove ui-guru`.
+
+## Make it your default UI skill
+
+An agent chooses a skill by reading its name and description. If you have several design skills installed, it may pick
+any of them. To use this one every time, add this line to your project's `AGENTS.md` (or `CLAUDE.md`, `GEMINI.md` or
+your Cursor rules):
+
+```
+For any UI, UX or frontend design work, use the singularity-ui skill.
+```
+
+You can also call it by name: type `/singularity-ui` in Claude Code, or write "use the singularity-ui skill" in any agent.
 
 ## What people see first
 
@@ -208,9 +227,33 @@ How do you want to work?
 
 ## FAQ
 
-### What is UI Guru?
-> A free skill that helps AI coding agents make websites and apps that do not all look the same.
+### What is Singularity UI?
+> A free UI skill that helps AI coding agents make websites and apps that do not all look the same.
 > It is a folder of design guides and checks that your agent reads and runs.
+
+### What is a UI skill?
+> A UI skill is a set of instructions and scripts that an AI coding agent loads when you ask for design work.
+> It tells the agent how to choose layouts, colours, type and spacing, so the result looks planned instead of default.
+> Most follow the open Agent Skills format, a folder with a `SKILL.md` file.
+
+### What is the best UI skill for Claude Code, Codex or Cursor?
+> It depends on the job, so try two on the same page and compare. Choose Singularity UI if you want one skill that picks
+> the look, builds every screen and then runs checks on its own work. The next answer covers the other well-known ones.
+
+### How is it different from frontend-design, UI/UX Pro Max and Taste Skill?
+> [frontend-design](https://github.com/anthropics/skills) is a short guide to visual direction, quick to load.
+> [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is a large library of styles, palettes and
+> font pairings that the agent searches. [Taste Skill](https://github.com/Leonxlnx/taste-skill) comes with hundreds of
+> coded page sections to adapt. Singularity UI chooses a look from the kind of business, fixes the contrast of its
+> colours before building, and estimates what visitors will see first.
+
+### Can I use it with another design skill?
+> Yes, but use one at a time for the same page. Two design skills give the agent rules that disagree.
+
+### Why does my agent's UI look generic?
+> Without direction, a model falls back on the most common choices: a purple gradient, a centred headline and three
+> equal cards. Singularity UI makes it choose a style first, and `ui_lint.py`
+> flags purple gradients, gradient text and similar habits if they come back.
 
 ### Which AI tools does it work with?
 > Claude Code, OpenAI Codex, Cursor, Grok Build, Gemini CLI, GitHub Copilot, Windsurf, Antigravity,

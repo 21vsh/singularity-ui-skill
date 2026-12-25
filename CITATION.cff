@@ -1,15 +1,16 @@
 cff-version: 1.2.0
-message: "If you use UI Guru, please cite it as below."
-title: "UI Guru: the anti-slop UI/UX skill for AI coding agents"
+message: "If you use Singularity UI, please cite it as below."
+title: "Singularity UI: a UI design skill for AI coding agents"
 type: software
 authors:
   - alias: vi-shaal
-repository-code: "https://github.com/vi-shaal/ui-guru"
+repository-code: "https://github.com/vi-shaal/singularity-ui-skill"
 license: MIT
-version: 1.4.0
-date-released: "2026-12-08"
+version: 2.0.0
+date-released: "2026-12-25"
 keywords:
   - agent-skills
+  - ui-skill
   - ui-design
   - ux
   - frontend

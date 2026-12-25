@@ -1,6 +1,6 @@
 # Credits
 
-UI Guru is original work by [vi-shaal](https://github.com/vi-shaal), released under the [MIT licence](LICENSE).
+Singularity UI is original work by [vi-shaal](https://github.com/vi-shaal), released under the [MIT licence](LICENSE).
 
 ## Inspiration
 

@@ -1,5 +1,5 @@
 /*
-  UI Guru smooth-scroll.js
+  Singularity UI smooth-scroll.js
   Lenis smooth scroll for marketing, editorial and portfolio pages (never apps or dashboards).
   Lenis: MIT, darkroom.engineering, https://github.com/darkroomengineering/lenis
 
@@ -20,7 +20,7 @@
   var root = document.documentElement;
   if (root.getAttribute("data-lenis") === "off") return;
   if (typeof window.Lenis !== "function") {
-    console.warn("[ui-guru] Lenis not loaded; native scroll kept.");
+    console.warn("[singularity-ui] Lenis not loaded; native scroll kept.");
     return;
   }
 
@@ -40,7 +40,7 @@
   });
 
   // Pause and resume helpers for menus and dialogs without a scroll lock
-  window.uiGuruScroll = {
+  window.singularityScroll = {
     lenis: lenis,
     stop: function () { lenis.stop(); },
     start: function () { lenis.start(); },
@@ -48,8 +48,8 @@
   };
 
   // Elements that open overlays can declare data-scroll-lock to pause page scroll
-  document.addEventListener("ui-guru:lock", function () { lenis.stop(); });
-  document.addEventListener("ui-guru:unlock", function () { lenis.start(); });
+  document.addEventListener("singularity-ui:lock", function () { lenis.stop(); });
+  document.addEventListener("singularity-ui:unlock", function () { lenis.start(); });
 
   // Recalculate once fonts and images have settled
   var settled = document.fonts && document.fonts.ready;

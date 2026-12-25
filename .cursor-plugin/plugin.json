@@ -1,12 +1,12 @@
 {
-  "name": "ui-guru",
-  "displayName": "UI Guru",
-  "version": "1.4.0",
-  "description": "The anti-slop UI/UX skill for AI coding agents: award-level websites, dashboards and app screens in 16 styles, with built-in lint, contrast and design checks.",
+  "name": "singularity-ui",
+  "displayName": "Singularity UI",
+  "version": "2.0.0",
+  "description": "UI design skill for AI coding agents: websites, dashboards and app screens in 16 styles, built on UI best practices, then checked for contrast, layout and AI slop.",
   "author": { "name": "vi-shaal" },
   "license": "MIT",
-  "homepage": "https://github.com/vi-shaal/ui-guru",
-  "repository": "https://github.com/vi-shaal/ui-guru",
-  "keywords": ["ui", "ux", "design", "frontend", "anti-slop", "design-system"],
+  "homepage": "https://github.com/vi-shaal/singularity-ui-skill",
+  "repository": "https://github.com/vi-shaal/singularity-ui-skill",
+  "keywords": ["ui-skill", "ui", "ux", "ui-design", "web-design", "design", "frontend", "anti-slop", "design-system"],
   "skills": "./skills/"
 }

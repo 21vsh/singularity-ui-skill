@@ -1,15 +1,15 @@
 {
-  "name": "ui-guru",
+  "name": "singularity-ui",
   "owner": { "name": "vi-shaal", "url": "https://github.com/vi-shaal" },
   "metadata": {
-    "description": "The anti-slop UI/UX skill for AI coding agents: award-level websites, dashboards and app screens in 16 styles, with built-in lint, contrast and design checks.",
-    "version": "1.4.0",
-    "repository": "https://github.com/vi-shaal/ui-guru"
+    "description": "UI design skill for AI coding agents: websites, dashboards and app screens in 16 styles, built on UI best practices, then checked for contrast, layout and AI slop.",
+    "version": "2.0.0",
+    "repository": "https://github.com/vi-shaal/singularity-ui-skill"
   },
   "plugins": [
     {
-      "name": "ui-guru",
-      "description": "The anti-slop UI/UX skill for AI coding agents: award-level websites, dashboards and app screens in 16 styles, with built-in lint, contrast and design checks.",
+      "name": "singularity-ui",
+      "description": "UI design skill for AI coding agents: websites, dashboards and app screens in 16 styles, built on UI best practices, then checked for contrast, layout and AI slop.",
       "source": "./",
       "category": "design"
     }

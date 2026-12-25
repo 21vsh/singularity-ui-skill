@@ -1,5 +1,5 @@
 /*
-  UI Guru hero effect: Perspective tilt
+  Singularity UI hero effect: Perspective tilt
   The product frame tilts toward the pointer with a soft sheen moving across it.
   Styles: warm glow, glass depth, fintech, playful.
 

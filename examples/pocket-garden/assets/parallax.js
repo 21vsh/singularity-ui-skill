@@ -1,5 +1,5 @@
 /*
-  UI Guru hero effect: Pointer parallax
+  Singularity UI hero effect: Pointer parallax
   Children with data-depth drift with the pointer at different depths: collage photos,
   stickers, pre-rendered 3D objects, layers of a line figure.
   Styles: editorial warm (collage), bold kinetic (objects), sticker bold, technical line (figure layers).

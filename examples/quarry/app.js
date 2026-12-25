@@ -3,10 +3,10 @@
    It holds the kit helpers it uses, each in its own scope, then the app itself. */
 (() => {
 "use strict";
-  /* ---------- from ui-guru/assets/interactions.js (unchanged apart from the wrapper) ---------- */
+  /* ---------- from singularity-ui/assets/interactions.js (unchanged apart from the wrapper) ---------- */
   const { swapText, segmented, insertRow, removeRow, scrollFade, rollNumber, undoToast, themeReveal, announce } = (() => {
 /*
-  UI Guru interactions.js
+  Singularity UI interactions.js
   Small, dependency-free controllers for interactions.css. Each one keeps ARIA in step and does the
   plain thing under prefers-reduced-motion. Patterns and numbers: references/interaction-patterns.md
 

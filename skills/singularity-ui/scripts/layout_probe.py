@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Singularity UI layout probe: measures the real page in headless Chrome or Edge. Standard library only.
+
+The static linters read code; this reads the rendered page. It finds the failures that only show at a
+phone width: a page wider than the screen, a table that hides its key columns, a column squeezed to a
+few letters per line, a nav heading as big as a page title, tight tracking on small text.
+
+Usage:
+  python layout_probe.py <path/to/page.html> [--widths 390,1440] [--root DIR] [--wait 4000] [--json]
+
+Findings:
+  ERROR overflow      the page scrolls sideways (document wider than the viewport); names the elements
+  WARN  hidden-cols   a sideways-scrolling box (a table wrapper, a card row) hides more than 25% of its content
+  WARN  squeezed      a text block wraps to 4+ lines with under 9 characters per line
+  WARN  heading-leak  an h1 to h4 inside a nav, aside, header or footer renders at 28px or more
+  WARN  tracking      text under 24px with letter-spacing tighter than -0.02em
+  WARN  edge-divider  a list of rows draws a divider above its first item or below its last
+  WARN  row-heights   one row of a header or toolbar mixes boxed items of different heights
+  ERROR frame-ratio   a [data-mockup] browser or app window is not 4:3 (wider than 4:3 at any width, or taller on
+                      desktop); WARN for a large window-like box on a page that is not marked
+  WARN  frame-empty   a pane inside that window is less than 55% filled at rest
+  WARN  mono-misuse   text set in a monospace face that is not code, a terminal, a command or a key
+  WARN  kbd-align     keycaps of different heights, or shortcut keys that drift out of line between rows
+Sideways-scrolling code blocks (pre) are fine. Mark a box that scrolls on purpose with data-scroll-ok.
+Local files are served over http://127.0.0.1 and measured inside an iframe of the exact width, so phone
+widths work even though headless Chrome will not open a window narrower than about 512px.
+Exit code 1 only for ERROR (overflow, frame-ratio). No browser found: it says so and exits 0 (nothing was checked).
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import html as htmllib
+import http.server
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+from urllib.parse import parse_qs, quote, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snap import find_browser, free_port  # noqa: E402
+
+PROBE_JS = r"""
+function probe(w) {
+  const d = w.document, vw = w.innerWidth, found = [];
+  const sel = (el) => {
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    else if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
+    return s;
+  };
+  const style = (el) => w.getComputedStyle(el);
+  const visible = (el) => { const r = el.getBoundingClientRect(); const s = style(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const clippedByAncestor = (el) => {
+    for (let p = el.parentElement; p && p !== d.documentElement; p = p.parentElement) {
+      const o = style(p);
+      if (/(auto|scroll|hidden|clip)/.test(o.overflowX)) return true;
+    }
+    return false;
+  };
+  const de = d.documentElement;
+  const docW = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0);
+  if (docW > vw + 1) {
+    const off = [];
+    for (const el of d.body.querySelectorAll('*')) {
+      if (!visible(el) || clippedByAncestor(el)) continue;
+      if (style(el).position === 'fixed') continue;
+      const r = el.getBoundingClientRect();
+      if (r.right > vw + 1) off.push([Math.round(r.right), sel(el)]);
+    }
+    off.sort((a, b) => b[0] - a[0]);
+    found.push({ level: 'ERROR', rule: 'overflow', msg: 'page is ' + docW + 'px wide in a ' + vw + 'px viewport: ' + (off.slice(0, 4).map(o => o[1] + ' ends at ' + o[0]).join('; ') || 'unknown element') + '. Use minmax(0, 1fr) on grid tracks, min-width: 0 on flex children, and wrap wide tables or code in their own scroll box.' });
+  }
+  for (const el of d.body.querySelectorAll('*')) {
+    if (el.tagName === 'PRE' || el.closest('pre') || el.hasAttribute('data-scroll-ok') || el.closest('[data-scroll-ok]')) continue;
+    const s = style(el);
+    if (/(auto|scroll)/.test(s.overflowX) && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2 && visible(el)) {
+      const hidden = Math.round((1 - el.clientWidth / el.scrollWidth) * 100);
+      if (hidden > 25) found.push({ level: 'WARN', rule: 'hidden-cols', msg: sel(el) + ' scrolls sideways and hides ' + hidden + '% of its content at ' + vw + 'px. Stack the rows as cards, drop low-priority columns, or keep the key column in view (references/layout.md §11).' });
+    }
+  }
+  let squeezed = 0;
+  for (const el of d.body.querySelectorAll('p,li,span,small,b,a,td,th,h1,h2,h3,h4,div,label,button,time')) {
+    if (squeezed >= 4) break;
+    if (!visible(el) || el.children.length > 0) continue;
+    const t = (el.textContent || '').trim();
+    if (t.length < 14) continue;
+    const s = style(el), lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.3;
+    const lines = Math.round(el.getBoundingClientRect().height / lh);
+    if (lines >= 4 && t.length / lines < 9) { squeezed++; found.push({ level: 'WARN', rule: 'squeezed', msg: sel(el) + ' wraps to ' + lines + ' lines for ' + t.length + ' characters ("' + t.slice(0, 30) + '") at ' + vw + 'px: its column is too narrow. Give it the row, or move the sibling below it.' }); }
+  }
+  for (const el of d.body.querySelectorAll('h1,h2,h3,h4')) {
+    if (!visible(el) || !el.closest('nav,aside,header,footer,[role=navigation],[role=complementary]')) continue;
+    const fs = parseFloat(style(el).fontSize);
+    if (fs >= 28 && !el.closest('header') ) found.push({ level: 'WARN', rule: 'heading-leak', msg: sel(el) + ' "' + el.textContent.trim().slice(0, 24) + '" renders at ' + Math.round(fs) + 'px inside a nav, aside or footer: it is a label. Add class h-ui or h-card (foundation.css) or set the size.' });
+  }
+  let tight = 0;
+  for (const el of d.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,span,div,li,b,button')) {
+    if (tight >= 3) break;
+    if (!visible(el)) continue;
+    let own = ''; for (const n of el.childNodes) if (n.nodeType === 3) own += n.textContent;
+    if (own.trim().length < 6) continue;
+    const s = style(el), fs = parseFloat(s.fontSize), ls = parseFloat(s.letterSpacing);
+    if (!isNaN(ls) && fs < 24 && ls / fs < -0.02) { tight++; found.push({ level: 'WARN', rule: 'tracking', msg: sel(el) + ' has letter-spacing ' + (ls / fs).toFixed(3) + 'em at ' + Math.round(fs) + 'px. Tight tracking is for display sizes (24px and up); use 0 to -0.01em here (references/typography.md).' }); }
+  }
+  const line = (s, side) => parseFloat(s['border' + side + 'Width']) > 0 && s['border' + side + 'Style'] !== 'none';
+  let edges = 0;
+  for (const p of d.body.querySelectorAll('*')) {
+    if (edges >= 3) break;
+    if (p.tagName === 'TABLE' || p.tagName === 'THEAD' || p.tagName === 'TR') continue;
+    const kids = [...p.children].filter(visible);
+    if (kids.length < 3) continue;
+    let stacked = true;
+    for (let i = 1; i < kids.length; i++) if (kids[i].getBoundingClientRect().top < kids[i - 1].getBoundingClientRect().bottom - 1) { stacked = false; break; }
+    if (!stacked) continue;
+    const ks = kids.map(style);
+    if (ks.some(k => line(k, 'Left') || line(k, 'Right'))) continue;   /* boxed cards, not divided rows */
+    const ps = style(p), card = line(ps, 'Left') || line(ps, 'Right');
+    const tops = ks.slice(1).every(k => line(k, 'Top')), bottoms = ks.slice(0, -1).every(k => line(k, 'Bottom'));
+    if (!tops && !bottoms) continue;   /* not a divided list */
+    const above = line(ks[0], 'Top') || (!card && line(ps, 'Top'));
+    const below = line(ks[ks.length - 1], 'Bottom') || (!card && line(ps, 'Bottom'));
+    if (above || below) { edges++; found.push({ level: 'WARN', rule: 'edge-divider', msg: sel(p) + ' draws a divider ' + (above && below ? 'above its first item and below its last' : above ? 'above its first item' : 'below its last item') + ' (' + kids.length + ' rows): lines go between items only. Use `.divided > * + * { border-top }` (references/layout.md §4).' }); }
+  }
+  const isBoxed = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.height < 18 || r.height > 56 || r.width > 480) return false;
+    if (el.matches('input[type=checkbox],input[type=radio],input[type=range],[role=switch],kbd,img,svg')) return false;
+    if (/^(BUTTON|SELECT|INPUT)$/.test(el.tagName) || el.getAttribute('role') === 'button') return true;
+    const s = style(el), bg = s.backgroundColor;
+    return (bg && !/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(bg)) || (line(s, 'Top') && line(s, 'Left'));
+  };
+  const seen = new Set();
+  let rowsFound = 0;
+  for (const bar of d.body.querySelectorAll('header,[role=toolbar],[class*=toolbar],[class*=topbar],[class*=header],[class*=actions]')) {
+    if (rowsFound >= 3 || !visible(bar)) continue;
+    const barH = bar.getBoundingClientRect().height;
+    const items = [];
+    for (const el of bar.querySelectorAll('*')) {
+      if (el === bar || !visible(el) || !isBoxed(el) || el.getBoundingClientRect().height >= barH - 2) continue;
+      if (items.some(o => o.contains(el))) continue;
+      items.push(el);
+    }
+    const groups = new Map();
+    for (const el of items) { const r = el.getBoundingClientRect(), k = Math.round((r.top + r.height / 2) / 8); (groups.get(k) || groups.set(k, []).get(k)).push(el); }
+    for (const g of groups.values()) {
+      if (g.length < 3) continue;
+      const hs = [...new Set(g.map(el => Math.round(el.getBoundingClientRect().height)))].sort((a, b) => a - b);
+      const key = g.map(sel).join('|');
+      if (hs.length > 1 && hs[hs.length - 1] - hs[0] > 1 && !seen.has(key)) {
+        seen.add(key); rowsFound++;
+        found.push({ level: 'WARN', rule: 'row-heights', msg: 'one row in ' + sel(bar) + ' mixes control heights ' + hs.join(', ') + 'px (' + g.slice(0, 5).map(sel).join(', ') + '): give every boxed item in the row one height, icon buttons square (references/layout.md §6b).' });
+      }
+    }
+  }
+  const mono = [];
+  for (const el of d.body.querySelectorAll('*')) {
+    if (!visible(el)) continue;
+    let own = ''; for (const n of el.childNodes) if (n.nodeType === 3) own += n.textContent;
+    if (own.trim().length < 2) continue;
+    if (!/mono|courier|consolas|menlo/i.test(style(el).fontFamily.split(',')[0])) continue;
+    if (el.closest('code,pre,kbd,samp,tt,var,[data-code]') || el.closest('[class*=term],[class*=code],[class*=cmd],[class*=command],[class*=shell],[class*=console],[class*=diff],[class*=snippet],[class*=editor]')) continue;
+    mono.push('"' + own.trim().slice(0, 24) + '"');
+  }
+  if (mono.length) found.push({ level: 'WARN', rule: 'mono-misuse', msg: mono.length + ' pieces of text are monospace but not code (' + [...new Set(mono)].slice(0, 5).join(', ') + '): use the text face with tabular-nums; put real code in <code>, <pre> or <kbd> (house rule 4)' });
+  /* the product window on a landing page: 4:3, and full at rest */
+  const inkBottom = (el) => {   /* the lowest visible text or picture in el */
+    let b = el.getBoundingClientRect().top;
+    const walk = (n) => {
+      if (n.nodeType === 3) { if (n.textContent.trim()) { const r = d.createRange(); r.selectNodeContents(n); b = Math.max(b, r.getBoundingClientRect().bottom); } return; }
+      if (n.nodeType !== 1) return;
+      const s = style(n);
+      if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) return;
+      if (/^(IMG|SVG|CANVAS|VIDEO|INPUT|TEXTAREA)$/i.test(n.tagName)) { b = Math.max(b, n.getBoundingClientRect().bottom); return; }
+      n.childNodes.forEach(walk);
+    };
+    walk(el);
+    return b;
+  };
+  const marked = [...d.body.querySelectorAll('[data-mockup=browser],[data-mockup=app]')].filter(visible);
+  const guessed = marked.length || vw < 1024 ? [] : [...d.body.querySelectorAll('main section *, main header *, .hero *, figure > *')].filter(el => {
+    if (typeof el.className !== 'string' || !/(^|\s)(app|browser|window|app-window|app-frame|browser-frame|product-frame|mock|mockup)(\s|$)/.test(el.className) || !visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 560 && r.width < vw * 0.97 && r.height >= 200;
+  }).slice(0, 2);
+  for (const el of [...marked, ...guessed]) {
+    const r = el.getBoundingClientRect(), k = el.offsetWidth / el.offsetHeight, sure = marked.includes(el);
+    const wide = k > 1.36, tall = vw >= 1024 && k < 1.3 && sure;
+    if (wide || tall) found.push({ level: sure ? 'ERROR' : 'WARN', rule: 'frame-ratio', msg: sel(el) + ' is ' + Math.round(el.offsetWidth) + 'x' + Math.round(el.offsetHeight) + ' (' + k.toFixed(2) + ':1), a product window on a landing page is 4:3 (1.33:1): ' + (wide ? 'make it narrower and taller, and fill the height with real rows' : 'cut rows or widen it') + ' (references/hero.md section 2b)' });
+    const columns = [];
+    const seek = (n, depth) => {
+      const kids = [...n.children].filter(c => visible(c) && c.getBoundingClientRect().height >= r.height * 0.5 && c.getBoundingClientRect().width >= r.width * 0.25);
+      if (kids.length >= 2 && Math.abs(kids[0].getBoundingClientRect().top - kids[1].getBoundingClientRect().top) < 4) { columns.push(...kids); return; }
+      if (depth < 4) kids.forEach(c => seek(c, depth + 1));
+    };
+    seek(el, 0);
+    for (const c of columns.length ? columns : [el]) {
+      const cr = c.getBoundingClientRect(), full = (inkBottom(c) - cr.top) / Math.min(cr.height, r.bottom - cr.top);
+      if (full < 0.55) found.push({ level: 'WARN', rule: 'frame-empty', msg: sel(c) + ' inside ' + sel(el) + ' is only ' + Math.max(0, Math.round(full * 100)) + '% filled: a product window is shown full at rest, with real rows to the bottom edge' });
+    }
+  }
+  const caps = [...d.body.querySelectorAll('kbd')].filter(k => visible(k) && !k.querySelector('kbd'));
+  if (caps.length) {
+    const hs = [...new Set(caps.map(k => Math.round(k.getBoundingClientRect().height)))];
+    if (hs.length > 1) found.push({ level: 'WARN', rule: 'kbd-align', msg: 'keycaps have ' + hs.length + ' heights (' + hs.sort((a, b) => a - b).join(', ') + 'px): one height for every kbd (references/components.md §15).' });
+    const lists = new Map();
+    for (const combo of new Set(caps.map(k => k.parentElement))) {
+      const list = combo.parentElement && combo.parentElement.parentElement;
+      if (!list) continue;
+      (lists.get(list) || lists.set(list, []).get(list)).push(combo);
+    }
+    for (const [list, combos] of lists) {
+      if (combos.length < 3) continue;
+      const byCount = new Map();
+      for (const c of combos) { const ks = [...c.children].filter(x => x.tagName === 'KBD' && visible(x)); if (ks.length) (byCount.get(ks.length) || byCount.set(ks.length, []).get(ks.length)).push(ks); }
+      let off = 0;
+      for (const sets of byCount.values()) {
+        if (sets.length < 2) continue;
+        for (let i = 0; i < sets[0].length; i++) {
+          const xs = sets.map(ks => ks[i].getBoundingClientRect().left);
+          off = Math.max(off, Math.max(...xs) - Math.min(...xs));
+        }
+      }
+      if (off > 1.5) { found.push({ level: 'WARN', rule: 'kbd-align', msg: 'shortcut keys in ' + sel(list) + ' drift up to ' + Math.round(off) + 'px between rows: put the keys on one grid so each key position is a straight column (references/components.md §15).' }); break; }
+    }
+  }
+  return found;
+}
+"""
+
+
+def free(*a):  # keep linters quiet about the unused import above
+    return free_port(*a)
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path.startswith("/__probe"):
+            q = parse_qs(urlparse(self.path).query)
+            src, w, h = q.get("src", [""])[0], int(q.get("w", ["390"])[0]), int(q.get("h", ["2400"])[0])
+            body = (f'<!doctype html><body style="margin:0"><iframe id="f" src="{htmllib.escape(src, quote=True)}" '
+                    f'style="border:0;display:block;width:{w}px;height:{h}px"></iframe>'
+                    f'<pre id="probe-result"></pre><script>{PROBE_JS}\n'
+                    'const f=document.getElementById("f");\n'
+                    'f.addEventListener("load",()=>setTimeout(()=>{let r;try{r=probe(f.contentWindow)}catch(e){r=[{level:"INFO",rule:"probe-error",msg:String(e)}]}\n'
+                    'document.getElementById("probe-result").textContent="@@"+JSON.stringify({w:' + str(w) + ',found:r})+"@@";},600));'
+                    '</script></body>').encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
+
+def probe(target: Path, widths: list[int], root: Path | None, wait: int) -> tuple[list[dict], str | None]:
+    browser = find_browser()
+    if not browser:
+        return [], "no Chrome, Edge or Chromium found: layout was not measured"
+    base = (root or target.parent).resolve()
+    try:
+        rel = target.resolve().relative_to(base).as_posix()
+    except ValueError:
+        return [], "page is outside --root: layout was not measured"
+    port = free_port()
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=str(base)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    profile = tempfile.mkdtemp(prefix="singularity-ui-probe-")
+    results: list[dict] = []
+    try:
+        for w in widths:
+            src = f"http://127.0.0.1:{port}/{quote(rel)}"
+            url = f"http://127.0.0.1:{port}/__probe?w={w}&h=2400&src={quote(src, safe='')}"
+            args = [browser, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+                    f"--user-data-dir={profile}", f"--window-size={max(w, 520)},2400", f"--virtual-time-budget={wait}",
+                    "--force-prefers-reduced-motion", "--dump-dom", url]
+            try:
+                p = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+            except subprocess.TimeoutExpired:
+                results.append({"w": w, "level": "INFO", "rule": "timeout", "msg": "probe timed out"})
+                continue
+            m = re.search(r"@@(\{.*?\})@@", htmllib.unescape(p.stdout), re.S)
+            if not m:
+                results.append({"w": w, "level": "INFO", "rule": "no-result", "msg": "the page did not finish loading"})
+                continue
+            for f in json.loads(m.group(1)).get("found", []):
+                f["w"] = w
+                results.append(f)
+    finally:
+        httpd.shutdown()
+        shutil.rmtree(profile, ignore_errors=True)
+    return results, None
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("page")
+    ap.add_argument("--widths", default="390,1440")
+    ap.add_argument("--root")
+    ap.add_argument("--wait", type=int, default=4000)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    page = Path(a.page)
+    if not page.is_file():
+        print(f"layout_probe: {page} is not a file")
+        return 2
+    found, note = probe(page, [int(x) for x in a.widths.split(",") if x.strip()], Path(a.root) if a.root else None, a.wait)
+    seen, uniq = set(), []
+    for f in found:  # the same finding at two widths prints once, with both widths
+        key = (f["level"], f["rule"], f["msg"])
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(f)
+    if a.json:
+        print(json.dumps({"note": note, "findings": uniq}, indent=1))
+    else:
+        if note:
+            print(f"NOTE  {note}")
+        for f in sorted(uniq, key=lambda x: (x["level"] != "ERROR", x["w"])):
+            print(f"{f['level']:5} {f['rule']:12} @{f['w']}px  {f['msg']}")
+        errors = sum(f["level"] == "ERROR" for f in uniq)
+        print(f"\n{len(uniq)} findings, {errors} errors" if not note else "")
+    return 1 if any(f["level"] == "ERROR" for f in uniq) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
