@@ -51,12 +51,12 @@
       for (let i = -2; i <= 2; i++) for (const e of [1, -1]) { const t = a + half * i / 2, X = Math.sin(t) * R, Z = Math.cos(t) * R, Y = y + tall * e, y1 = Math.cos(tilt[0]) * Y - Math.sin(tilt[0]) * Z, z1 = Math.sin(tilt[0]) * Y + Math.cos(tilt[0]) * Z, k = D / (D - z1),
         sx = mid[0] + (Math.cos(tilt[1]) * X - Math.sin(tilt[1]) * y1) * k, sy = mid[1] + (Math.sin(tilt[1]) * X + Math.cos(tilt[1]) * y1) * k; right = Math.max(right, sx); left = Math.min(left, sx); top = Math.max(top, sy); low = Math.min(low, sy); }
       const byLink = Math.max(0, top - safe.y + 10) * ease((right - safe.x + p * .34) / (p * .3)), near = ease((head.x + p * .36 - left) / (p * .32));
-      return (over ? Math.max(0, head.t - low + 6) : -Math.max(0, top - head.b + 6)) * near - byLink;
+      return (Math.max(0, head.t - low + 6) * over - Math.max(0, top - head.b + 6) * (1 - over)) * near - byLink;
     };
     const draw = () => {
       const R = p * .56, s = sort * sort * (3 - 2 * sort), mix = (a, b) => a + (b - a) * s, order = P.map((q, i) => ({ q, i, a: mix(q.a, q.sa + (q.sa - q.a > Math.PI ? -Math.PI * 2 : 0)) + spin })).sort((m, n) => Math.cos(m.a) - Math.cos(n.a));
       const tilt = [.16 + ty * .09, -.1 * (1 - s * .5) + tx * .05];
-      for (const o of order) { const { q, i, a } = o; o.hh = mix(q.h, .285) * p; o.y = (mix(q.y, q.sy) * .5 + (still ? 0 : Math.sin(last * .0006 + i * 1.9) * .012 * (1 - s))) * p; o.y += steer(a, o.y, o.hh, q.r * (1 - s), tilt, R, q.y > .5 && s < .5); }
+      for (const o of order) { const { q, i, a } = o; o.hh = mix(q.h, .285) * p; o.y = (mix(q.y, q.sy) * .5 + (still ? 0 : Math.sin(last * .0006 + i * 1.9) * .012 * (1 - s))) * p; o.y += steer(a, o.y, o.hh, q.r * (1 - s), tilt, R, q.y > .5 ? 1 - ease(s) : 0); }
       for (const v of views) { const { g, u } = v; g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform1f(u.R, R); g.uniform2f(u.tilt, tilt[0], tilt[1]); g.uniform2f(u.size, W, H); g.uniform2f(u.mid, mid[0], mid[1]); g.uniform1f(u.D, p * 2.6); g.uniform1f(u.front, v.front); g.uniform3f(u.fog, .87, .93, .62);
         for (const { q, i, a, y, hh } of order) { g.bindTexture(g.TEXTURE_2D, v.tex[i]); g.uniform1f(u.a, a); g.uniform1f(u.y, y); g.uniform1f(u.h, hh); g.uniform1f(u.r, q.r * (1 - s)); g.uniform1f(u.arc, hh * W0 / H0 / R); g.drawArrays(g.TRIANGLE_STRIP, 0, (SEG + 1) * 2); } }
     };

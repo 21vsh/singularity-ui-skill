@@ -12,23 +12,23 @@
   --accent-text: oklch(0.36 0.06 122);
   --font-display-stack: "Hedvig Letters Serif", ui-serif, serif;
   --font-text-stack: "Hedvig Letters Sans", ui-sans-serif, sans-serif;
-  --t-display: min(7.7vw, 13svh, 9.5rem);
+  --t-display: min(7.5vw, 12.8svh, 9.25rem);
   --w-display: 400;
-  --track-display: -0.05em;
+  --track-display: -0.035em;
 }
 html { scrollbar-gutter: auto; }
 body { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: clip; }
 header { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: clamp(16px, 2.2vw, 32px) clamp(20px, 4.4vw, 72px); }
-.logo { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.035em; }
+.logo { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.02em; }
 .link { display: inline-flex; align-items: center; min-height: 44px; letter-spacing: -0.005em; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent); transition: text-decoration-color var(--d-fast) var(--ease-out); }
 
 main { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
 .words { position: relative; z-index: 2; align-self: end; padding: 0 0 clamp(36px, 4.6vw, 72px) clamp(20px, 4.4vw, 72px); pointer-events: none; }
 .words a, .words button { pointer-events: auto; }
-/* Two voices, one size to the eye: the serif is drawn larger, so it is set a touch smaller. Tight letters, open word gaps. */
-h1 { font-family: var(--font-text); line-height: 1; word-spacing: 0.05em; white-space: nowrap; }
-h1 span { margin-right: 0.05em; }  /* the r and t lean into each other: even out the gap */
-h1 em { display: block; font: normal 0.98em/1 var(--font-display); letter-spacing: -0.045em; word-spacing: 0.03em; }
+/* Two voices, one size to the eye: the serif is drawn larger, so it is set a touch smaller. Close letters that never touch, open word gaps. */
+h1 { font-family: var(--font-text); line-height: 1; word-spacing: 0.02em; white-space: nowrap; }
+h1 span { margin-right: 0.03em; }  /* the r and t lean into each other: even out the gap */
+h1 em { display: block; font: normal 0.98em/1 var(--font-display); letter-spacing: -0.02em; word-spacing: 0; }
 .lead { max-width: min(38ch, 32vw); margin: clamp(26px, 2.8vw, 44px) 0 clamp(26px, 2.6vw, 38px); line-height: 1.5; letter-spacing: -0.008em; word-spacing: 0.03em; text-wrap: pretty; }
 .act { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 999px; font-size: 1.0625rem; letter-spacing: -0.005em; transition: background-color var(--d-fast) var(--ease-out), transform var(--d-instant) var(--ease-out); }
@@ -45,7 +45,7 @@ h1 em { display: block; font: normal 0.98em/1 var(--font-display); letter-spacin
 
 @media (hover: hover) and (pointer: fine) { .btn.ink:hover { background: oklch(0.34 0.05 122); } .btn.sort:hover { background: oklch(0.81 0.11 116); } .link:hover { text-decoration-color: currentColor; } }
 @media (max-width: 860px) {
-  main { grid-template-columns: minmax(0, 1fr); } .words { padding: 20px clamp(20px, 4.4vw, 72px) 0; } h1 { font-size: min(15.2vw, (100vw - 40px) / 5.86, 7rem); } .lead { max-width: 38ch; }
+  main { grid-template-columns: minmax(0, 1fr); } .words { padding: 20px clamp(20px, 4.4vw, 72px) 0; } h1 { font-size: min(14.9vw, (100vw - 40px) / 6.02, 7rem); } .lead { max-width: 38ch; }
   .scene { --p: min(118vw, 620px); position: relative; top: 0; width: 100%; height: calc(var(--p) * 1.36); margin-top: calc(var(--p) * -.1); }
 }
 /* Phones: fixed halves, so the longer "Let them drift" label never pushes the row onto a second line. */
