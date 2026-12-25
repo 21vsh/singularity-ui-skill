@@ -148,9 +148,6 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-Click a picture to open the live page and try it, or see them all on the [Singularity UI site](https://21vsh.github.io/singularity-ui-skill/). The code is in
-[`examples/`](examples).
-
 <p align="center">
   <a href="https://21vsh.github.io/singularity-ui-skill/examples/tilday/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-tilday.webp"><img src="assets/readme/hero-tilday-loop.webp" alt="Tilday: one till for every way people pay" width="49%"></picture></a>
   <a href="https://21vsh.github.io/singularity-ui-skill/examples/sedge/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-sedge.webp"><img src="assets/readme/hero-sedge-loop.webp" alt="Sedge: a night pass for public gardens" width="49%"></picture></a>
@@ -234,50 +231,108 @@ shows its plan in a few lines and builds. If you would rather choose, say "ask m
 
 ## FAQ
 
-### What is Singularity UI?
-> A free UI skill that helps AI coding agents make websites and apps that do not all look the same.
-> It is a folder of design guides and checks that your agent reads and runs.
+<details>
+<summary><b>What is Singularity UI?</b></summary>
 
-### What is a UI skill?
-> A UI skill is a set of instructions and scripts that an AI coding agent loads when you ask for design work.
-> It tells the agent how to choose layouts, colours, type and spacing, so the result looks planned instead of default.
-> Most follow the open Agent Skills format, a folder with a `SKILL.md` file.
+A free skill that helps AI coding agents design websites, dashboards and apps that do not all look the same. It is a folder of design guides and checks that your agent reads and runs.
 
-### What is the best UI skill for Claude Code, Codex or Cursor?
-> It depends on the job, so try two on the same page and compare. Choose Singularity UI if you want one skill that picks
-> the look, builds every screen and then runs checks on its own work. The next answer covers the other well-known ones.
+</details>
 
-### How is it different from frontend-design, UI/UX Pro Max and Taste Skill?
-> [frontend-design](https://github.com/anthropics/skills) is a short guide to visual direction, quick to load.
-> [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) is a large library of styles, palettes and
-> font pairings that the agent searches. [Taste Skill](https://github.com/Leonxlnx/taste-skill) comes with hundreds of
-> coded page sections to adapt. Singularity UI chooses a look from the kind of business, fixes the contrast of its
-> colours before building, and estimates what visitors will see first.
+<details>
+<summary><b>What is a UI skill?</b></summary>
 
-### Can I use it with another design skill?
-> Yes, but use one at a time for the same page. Two design skills give the agent rules that disagree.
+A set of instructions and scripts that an AI coding agent loads when you ask for design work. It tells the agent how to choose layout, colour, type and spacing, so the result looks planned. Most use the open [Agent Skills](https://agentskills.io) format, a folder with a `SKILL.md` file.
 
-### Why does my agent's UI look generic?
-> Without direction, a model falls back on the most common choices: a purple gradient, a centred headline and three
-> equal cards. Singularity UI makes it choose a style first, and `ui_lint.py`
-> flags purple gradients, gradient text and similar habits if they come back.
+</details>
 
-### Which AI tools does it work with?
-> Claude Code, OpenAI Codex, Cursor, Grok Build, Gemini CLI, GitHub Copilot, Windsurf, Antigravity,
-> Kiro and other tools that support Agent Skills. See [Install](#install).
+<details>
+<summary><b>What is the best UI skill for Claude Code, Codex or Cursor?</b></summary>
 
-### Do I need to install anything else?
-> Python for the checks, and Chrome or Edge for screenshots. Without a browser, the skill tells you
-> what it could not check. Node is needed only for avatars and photos.
+It depends on the job, so try two on the same page and compare. Choose Singularity UI if you want one skill that picks the look, builds every screen and then checks its own work.
 
-### Will every site look the same?
-> No. It chooses one of 16 styles to fit your product and the people who use it.
+</details>
 
-### Are the fonts, icons and photos free to use?
-> It suggests free ones and tells you the licence of each.
+<details>
+<summary><b>How is it different from frontend-design, UI/UX Pro Max and Taste Skill?</b></summary>
 
-### Can I use it on a project I already have?
-> Yes. Show it a page or a screenshot and ask it to redesign or improve it.
+| Skill | What you get |
+|---|---|
+| [frontend-design](https://github.com/anthropics/skills) | A short guide to visual direction, quick to load |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | A large library of styles, palettes and font pairings to search |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Coded page sections to adapt |
+| Singularity UI | A look chosen for the kind of business, colours checked for contrast before building, and an estimate of what visitors see first |
+
+</details>
+
+<details>
+<summary><b>Which AI tools does it work with?</b></summary>
+
+Claude Code, OpenAI Codex, Cursor, Grok Build, Gemini CLI, GitHub Copilot, Windsurf, Antigravity, Kiro and other tools that support Agent Skills. See [Install](#install).
+
+</details>
+
+<details>
+<summary><b>Which frameworks does it build with?</b></summary>
+
+Plain HTML, React, Next.js, Vue, Svelte, Astro and Tailwind. In an existing project it follows what is already there. It is not made for native mobile code or backend-only work.
+
+</details>
+
+<details>
+<summary><b>Can I use it on a project I already have?</b></summary>
+
+Yes. Show it a page or a screenshot and ask it to redesign or improve it.
+
+</details>
+
+<details>
+<summary><b>Will every site look the same?</b></summary>
+
+No. It picks one of 16 styles to fit your product and the people who use it, and skips what your last builds used. You can also name the style, colours or fonts you want.
+
+</details>
+
+<details>
+<summary><b>What do I need to install?</b></summary>
+
+Python 3.9 or newer for the checks, and Chrome or Edge for screenshots. Node 22 or newer is needed only for avatars and photos. Without a browser, the skill tells you what it could not check.
+
+</details>
+
+<details>
+<summary><b>Does it need an account, an API key or a payment?</b></summary>
+
+No. It is free under the MIT licence, and the checks run on your computer. Your agent may have its own costs.
+
+</details>
+
+<details>
+<summary><b>Does it run anything by itself?</b></summary>
+
+It runs its Python check scripts on the pages it builds. In Claude Code, a finish check also starts when the agent stops, and sends any failures back to be fixed. The scripts are in [`skills/singularity-ui/scripts`](skills/singularity-ui/scripts), so you can read them first.
+
+</details>
+
+<details>
+<summary><b>Are the fonts, icons and photos free to use?</b></summary>
+
+It suggests free ones and tells you the licence of each. Check the licence before you ship.
+
+</details>
+
+<details>
+<summary><b>Can I use it with another design skill?</b></summary>
+
+Yes, but use one at a time for the same page. Two design skills give the agent rules that disagree.
+
+</details>
+
+<details>
+<summary><b>How do I update or remove it?</b></summary>
+
+To update, run the install command again. To remove it, run `npx skills remove singularity-ui`.
+
+</details>
 
 ## Contributing
 
