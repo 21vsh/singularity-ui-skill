@@ -82,8 +82,8 @@ tool if there is one; otherwise print it and stop.
 > 2. Yes, except the ones you are not sure about
 > 3. No, only Pricing
 
-- Ask every time there is a rule and another place, **also in "Select best on its own" mode.** That mode
-  covers the first build; this is the user's own correction.
+- Ask every time there is a rule and another place. The skill decides the first build alone, but this is the
+  user's own correction: only they know how far it goes.
 - Several changes in one message: one list, one question.
 - Say when the change costs something ("the pale green text would drop to 2.9:1, so I would use the
   darker one"). The user's taste wins over the style file; readable contrast and keyboard access stay.

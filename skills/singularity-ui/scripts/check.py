@@ -251,6 +251,8 @@ def main(argv: list[str] | None = None) -> int:
         print("SINGULARITY UI CHECK: give a page, or arm one with --start index.html")
         return 2
     root = Path(a.root) if a.root else (Path(state["_base"]) / state["root"] if state and state.get("root") else None)
+    # the checks run inside the page's folder, so a path relative to this one would not be found there
+    page, root = page.resolve(), root.resolve() if root else None
     ok, report = check(page, root, a.widths, not a.no_shots, Path(state["_base"]) if state else None)
     print(("SINGULARITY UI CHECK: PASS" if ok else "SINGULARITY UI CHECK: FAIL") + "\n\n" + "\n\n".join(report))
     return 0 if ok else 1

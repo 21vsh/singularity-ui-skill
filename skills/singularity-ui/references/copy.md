@@ -42,7 +42,7 @@ there is to say. Plain, specific, in the client's voice; never the model's house
 - Confirmations: what happened + what is next ("Booked for Fri 14 Mar, 7:30 pm. We emailed the
   details to you.").
 
-## 3. Tone registers (pick from the intake answer, then hold it)
+## 3. Tone registers (pick from the intent, then hold it)
 
 | Register | Sounds like | Fits |
 |---|---|---|

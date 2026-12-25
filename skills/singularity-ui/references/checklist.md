@@ -85,6 +85,8 @@ pass, fixed, or open (with a reason for the report).
 - [ ] No "Loading..." text; skeletons match final geometry, delayed 150 to 200ms, static under reduced motion.
 - [ ] Empty, error and success states designed for every list, form and async action.
 - [ ] Avatars from local DiceBear; CC BY styles credited; nothing hotlinked from the API.
+- [ ] Every picture has a job, matches the page's colours and light, and passed the check in `images.md` 4.
+- [ ] Generated pictures marked `data-generated` and listed with their prompts; none poses as real staff, customers or product.
 - [ ] Image placeholders designed and marked `data-placeholder`; no lorem ipsum.
 - [ ] Every placeholder and assumed fact is listed for the client.
 

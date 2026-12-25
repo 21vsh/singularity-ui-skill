@@ -71,7 +71,8 @@ Use `alt=""` when the name is next to it; otherwise `alt="Avatar for <name>"`.
 
 ## 2. Image placeholders (designed, not grey boxes)
 
-When the client has no photos yet, build a placeholder that keeps the composition honest:
+First try to make the picture: `images.md` (the client's own, code, generated, licensed photos). When none of those
+fits, or the page needs the client's real shop, dish or team, build a placeholder that keeps the composition honest:
 - **Tonal frame:** the final aspect ratio, a ground-2 fill with a soft radial light in the style's
   accent (6 to 10%) and grain, plus a small caption in the corner naming what goes there
   ("Photo: studio interior, warm light, 4:5"). The caption is for the client; mark it with
@@ -84,7 +85,8 @@ When the client has no photos yet, build a placeholder that keeps the compositio
 - **Real photographs** when the design is photo-led (galleries, image generators, moodboards,
   travel, food, places) or the user asks for stock or real images: fetch them with the script in
   2b. Choose specific, natural images (no handshakes, no people pointing at screens).
-- Never: grey box with an X, "Image here", lorem picsum random photos, AI images of hands or text.
+- Never: grey box with an X, "Image here", lorem picsum random photos, or a generated picture that fails the
+  check in `images.md` 4 (wrong hands, almost-letters, fake transparency).
 
 ## 2b. Real photos (script, licensed, credited)
 
@@ -101,9 +103,10 @@ When the client has no photos yet, build a placeholder that keeps the compositio
 - Never use these for real-looking people presented as customers, staff or reviewers. Faces of
   "users" stay DiceBear avatars.
 
-**No 3D icon art.** Fluent-style 3D emoji, clip-art objects and emoji used as pictures look like
+**No 3D icon packs.** Fluent-style 3D emoji, clip-art objects and emoji used as pictures look like
 stock decoration. Where a card or tile needs a picture and there is no photo, use a line icon from
-the page's one icon set (`icons.md`) in a tinted tile. Use 3D only when the user asks for it.
+the page's one icon set (`icons.md`) in a tinted tile. One large object made for this page is different: it is the
+hero's subject, not decoration (`images.md`).
 
 **Brand stand-ins.** A ticket, notification, dock, laptop screen or logo tile that needs a company
 uses the user's own product name and logo (ask once if you don't know it), otherwise an invented

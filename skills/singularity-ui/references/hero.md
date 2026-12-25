@@ -107,12 +107,13 @@ useEffect(() => initSpotlight(ref.current!, { radius: 320 }), []);
 ### 3D objects (bold styles)
 
 For GSAP-like objects that follow the pointer: render objects as images (PNG/WebP with alpha,
-pre-rendered from Blender or Spline) and move them with `parallax.js` plus a slight rotation; this is
+generated per `images.md`, or pre-rendered from Blender or Spline) and move them with `parallax.js` plus a slight rotation; this is
 far cheaper than real-time 3D. Real-time 3D (three.js / React Three Fiber) only when the object must
 rotate freely; then lazy-load it after first paint, cap DPR at 1.5, pause when off screen, and show
 the still image until it loads.
 
-Only when the user asks for 3D: they supply the renders or a Spline/Blender scene. Never use 3D
+Use an object when it is the page's subject or its one idea, never as filler, and make it for this page: one
+object per file, transparent, one light for the whole set. Never use 3D
 emoji or icon packs as hero objects. Give each object a `data-depth` between -1 and 1
 and a `data-rotate` of a few degrees, then `initParallax(hero, { max: 18 })` from
 `assets/hero-effects/parallax.js`. Showcase compositions built this way (fanned card deck, floating icon chips,

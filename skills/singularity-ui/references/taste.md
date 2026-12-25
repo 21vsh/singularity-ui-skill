@@ -139,8 +139,8 @@ closing call. Warmer type (a serif or rounded sans), witty sentence-case heading
 | **Texture: dots, ASCII, dithering, grain** | developer tools, AI | behind the hero, low contrast, never behind body text |
 | **Illustrated creatures, plants, shapes** | playful B2B | bright flat colour against a calm ground |
 
-Never: generic stock photography, 3D blobs as filler, gradient meshes with no meaning, AI images
-with garbled text or hands. Sources and placeholders: `placeholders.md`.
+Never: generic stock photography, 3D blobs as filler, gradient meshes with no meaning, generated images
+with garbled text or hands. Making pictures: `images.md`. Placeholders: `placeholders.md`.
 
 ## 6. Motion, as measured
 

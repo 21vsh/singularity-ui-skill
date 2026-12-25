@@ -47,7 +47,7 @@ Line for rest, solid for selected is the pattern most mobile tab bars and sideba
 | Hugeicons (free set) | MIT | large stroke-rounded set for product UI |
 | Tabler | MIT | 2px technical, huge range for dashboards |
 | Material Symbols | Apache 2.0 | variable font (fill, weight, grade, optical size); rounded, outlined, sharp |
-| Remix Icon | Apache 2.0 | neutral line and fill pairs |
+| Remix Icon | free for sites and apps, not as a logo or an icon pack (own licence since 2026; 4.6 and older Apache 2.0) | neutral line and fill pairs |
 | Radix Icons | MIT | crisp 15 × 15 for dense apps |
 | Mingcute, Solar, Majesticons, Akar, Basil, Pixelarticons | open licences (check each) | distinct voices: soft, duotone-first, pixel |
 | Iconify / icones.js.org | index of 200,000+ open icons | search across sets; still use one set per site |
@@ -139,3 +139,30 @@ Variable icon fonts (Material Symbols): load only the axes and icon names used
 Use official press-kit SVGs or Simple Icons (brand trademarks still apply: use logos only to link to
 the brand or show real integrations or customers). Monochrome in ink-2 for logo strips; full colour
 only in integration grids.
+
+## 10. Icons that move (`assets/icon-motion.css`)
+
+An icon may act out its meaning once: the bell swings, the lid lifts, the arrow drops. It then rests.
+
+- **Move the part, not the whole.** Split the icon into the still part and the moving part. Spinning or bouncing a
+  whole icon says nothing.
+- **One move, 400 to 900ms, ends where it began.** It plays on hover, on keyboard focus and once when the state
+  changes (a message arrives, a copy succeeds). It never loops while someone reads.
+- **One icon at a time.** In a row of icons only the one under the pointer moves. Never animate icons in a
+  control people use all day (toolbars, tables, side navigation).
+- Put `im-host` on the button and one class on the moving part; pivot with `--o: 12px 4px` in the icon's own grid:
+
+| Class | For |
+|---|---|
+| `im-swing` + `im-knock` | bell, tag, anything that hangs |
+| `im-lift` | lid, lock, gift, bin (`--y`, `--r`) |
+| `im-through` | send, download, upload, rain: leaves one side, returns from the other (`--x`, `--y`) |
+| `im-drop` | coin, pin, medal |
+| `im-draw` | tick, envelope flap, steam (`pathLength="1"` on the path) |
+| `im-slide` | sliders, link, search (`--x`, `--y`) |
+| `im-turn` | refresh, sun, hourglass (`--r`) |
+| `im-grow`, `im-pulse` | bars, signal, battery, staggered with `--i` |
+| `im-beat`, `im-blink`, `im-pop` | heart, eye, badge |
+
+Touch has no hover: add `.im-play` on tap and remove it when the move ends. Reduced motion is built in. All 24 in use:
+`examples/fidget`.

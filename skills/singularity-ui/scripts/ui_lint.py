@@ -505,7 +505,7 @@ class Linter:
                  "3D emoji or 3D icon art: use a line icon from the page's icon set in a tinted tile (references/icons.md)", re.I, src=text)
             # icon-only buttons need a name that says the action (references/components.md section 2)
             flag(r"<button\b(?![^>]*\baria-label(?:ledby)?\s*=)(?![^>]*\btitle\s*=)[^>]*>\s*"
-                 r"(?:<i\b[^>]*>\s*</i>|<span\b[^>]*material-symbols[^>]*>[^<]*</span>|<svg\b.*?</svg>|<[A-Z]\w*\b[^<>]*/>)\s*</button>",
+                 r"(?:<i\b[^>]*>\s*</i>|<span\b[^>]*material-symbols[^>]*>[^<]*</span>|<svg\b(?:(?!</svg>).)*</svg>|<[A-Z]\w*\b[^<>]*/>)\s*</button>",
                  "ERROR", "icon-button-name", "icon-only button without aria-label: name the action (\"Previous month\", not \"caret left\")",
                  re.S, src=visible)
             # boxed words for controls that have a conventional icon

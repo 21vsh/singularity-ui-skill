@@ -11,8 +11,8 @@ dial settings. The style file then decides the details.
    The hero shows that thing, not a mood picture of it.
 2. **The feeling** (trust, energy, warmth, awe) and the **tone** (plain, playful, editorial, bold).
 3. **The audience's taste level.** Designers and developers punish template moves hardest.
-4. **The material available.** No photographs → a type-led or UI-led style, or designed
-   placeholders the client replaces. Never fake photography of real people with AI.
+4. **The material available.** No photographs → make the pictures (`images.md`), or choose a type-led or UI-led
+   style. A generated picture never stands in for the client's real staff, customers, premises or product.
 
 ## 2. The five dials (set each 1 to 5, write them in the plan)
 

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Singularity UI icon-motion.css
+   Line icons that act out what they mean: one short move, then still again.
+
+   <button class="im-host" aria-label="Notifications">
+     <svg class="im" viewBox="0 0 24 24" aria-hidden="true">
+       <g class="im-swing" style="--o: 12px 4px"> ...the bell... </g>
+       <path class="im-knock" d="..."/>            the clapper follows
+     </svg>
+   </button>
+
+   It plays on pointer hover, on keyboard focus, and while the host has .im-play
+   (add it from script for touch, for a state change, or to draw attention once).
+   Rules: references/icons.md section 10.
+   ========================================================================== */
+
+.im { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: var(--im-w, 1.5); stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.im * { transform-box: view-box; transform-origin: var(--o, 12px 12px); }
+.im [class*="im-"] { animation-duration: calc(var(--im-d, 700ms) * var(--n, 1)); animation-delay: calc(var(--im-d, 700ms) * var(--i, 0) * .12); animation-timing-function: cubic-bezier(.3, .7, .2, 1); animation-fill-mode: both; }
+
+/* .im-draw needs pathLength="1" on the path */
+.im-draw { stroke-dasharray: 1 0; }
+
+:is(.im-host:focus-visible, .im-play) .im-draw  { animation-name: im-draw; }
+:is(.im-host:focus-visible, .im-play) .im-swing { animation-name: im-swing; --n: 1.4; }
+:is(.im-host:focus-visible, .im-play) .im-knock { animation-name: im-knock; --n: 1.4; }
+:is(.im-host:focus-visible, .im-play) .im-drop  { animation-name: im-drop; }
+:is(.im-host:focus-visible, .im-play) .im-through { animation-name: im-through; }
+:is(.im-host:focus-visible, .im-play) .im-pop   { animation-name: im-pop; }
+:is(.im-host:focus-visible, .im-play) .im-beat  { animation-name: im-beat; }
+:is(.im-host:focus-visible, .im-play) .im-turn  { animation-name: im-turn; }
+:is(.im-host:focus-visible, .im-play) .im-slide { animation-name: im-slide; }
+:is(.im-host:focus-visible, .im-play) .im-lift  { animation-name: im-lift; }
+:is(.im-host:focus-visible, .im-play) .im-grow  { animation-name: im-grow; }
+:is(.im-host:focus-visible, .im-play) .im-blink { animation-name: im-blink; }
+:is(.im-host:focus-visible, .im-play) .im-pulse { animation-name: im-pulse; }
+@media (hover: hover) and (pointer: fine) {
+  .im-host:hover .im-draw { animation-name: im-draw; } .im-host:hover .im-swing { animation-name: im-swing; --n: 1.4; } .im-host:hover .im-knock { animation-name: im-knock; --n: 1.4; }
+  .im-host:hover .im-drop { animation-name: im-drop; } .im-host:hover .im-through { animation-name: im-through; } .im-host:hover .im-pop { animation-name: im-pop; } .im-host:hover .im-beat { animation-name: im-beat; }
+  .im-host:hover .im-turn { animation-name: im-turn; } .im-host:hover .im-slide { animation-name: im-slide; } .im-host:hover .im-lift { animation-name: im-lift; } .im-host:hover .im-grow { animation-name: im-grow; }
+  .im-host:hover .im-blink { animation-name: im-blink; } .im-host:hover .im-pulse { animation-name: im-pulse; }
+}
+
+@keyframes im-draw    { 0% { stroke-dasharray: 0 1; opacity: 0; } 8% { opacity: 1; } 100% { stroke-dasharray: 1 0; } }
+@keyframes im-swing   { 15% { rotate: 16deg; } 35% { rotate: -13deg; } 55% { rotate: 8deg; } 75% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@keyframes im-knock   { 20% { translate: -2px 0; } 40% { translate: 2px 0; } 60% { translate: -1.2px 0; } 80% { translate: .6px 0; } 100% { translate: 0 0; } }
+@keyframes im-drop    { 0% { translate: 0 calc(var(--y, 9px) * -1); opacity: 0; } 25% { opacity: 1; } 62% { translate: 0 0; } 76% { translate: 0 -1.2px; } 100% { translate: 0 0; } }
+@keyframes im-through { 0% { translate: 0 0; opacity: 1; } 40% { translate: var(--x, 0) var(--y, 8px); opacity: 0; } 41% { translate: calc(var(--x, 0px) * -1) calc(var(--y, 8px) * -1); opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes im-pop     { 0% { scale: .5; opacity: 0; } 60% { scale: 1.14; opacity: 1; } 100% { scale: 1; } }
+@keyframes im-beat    { 18% { scale: .88; } 40% { scale: 1.14; } 58% { scale: .97; } 76% { scale: 1.05; } 100% { scale: 1; } }
+@keyframes im-turn    { to { rotate: var(--r, 180deg); } }
+@keyframes im-slide   { 45% { translate: var(--x, 6px) var(--y, 0); } 100% { translate: 0 0; } }
+@keyframes im-lift    { 30%, 65% { translate: var(--x, 0) var(--y, -3px); rotate: var(--r, 0deg); } 100% { translate: 0 0; rotate: 0deg; } }
+@keyframes im-grow    { 0% { scale: 1 .12; } 70% { scale: 1 1.06; } 100% { scale: 1 1; } }
+@keyframes im-blink   { 30%, 42% { scale: 1 .08; } 60% { scale: 1 1; } 72% { scale: 1 .08; } 100% { scale: 1 1; } }
+@keyframes im-pulse   { 0% { opacity: .15; } 60%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .im [class*="im-"] { animation: none !important; } }

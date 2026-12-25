@@ -24,7 +24,7 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 ## Read first (only these six, then the rest when a step names them)
 
 1. This file, to the end.
-2. `references/intake.md`: the Step 0 question and the brief.
+2. `references/intake.md`: how to read the intent and decide without asking.
 3. `references/taste.md`: how studios decide, and the measured type, colour, section and motion
    values strong sites share.
 4. `references/direction.md`: the Direction Card and how to pick one of the 16 styles.
@@ -32,44 +32,31 @@ even where nobody looks, and motion that answers the hand. Never a template, nev
 6. `references/checklist.md`: what Step 8 checks, so you build to it from the start.
 
 Everything else (components, hero, motion, mockups, component sheets, copy, placeholders) is
-read at the step that points to it. Do not load all 30 guides up front.
+read at the step that points to it. Do not load all 31 guides up front.
 
 **Coming back to a project?** An older `.ui-guru/` folder is this skill's memory under its old name: rename it to
 `.singularity-ui/` first. If the project has a `.singularity-ui/` folder, read `decisions.md` (what the user has
 confirmed) and `map.md` (where things are) before searching or planning. A change to something already
 built goes to **Follow-up changes** below, not through Steps 0 to 9.
 
-## Step 0: the first question (always, before anything else)
+## Step 0: read the intent, then build (no opening question)
 
-Ask exactly this one question, with exactly these two options, before any planning or code:
+Start working at once. Never open with a question: not how the user wants to work, not the style, the
+colours, the stack or the audience. The answers are already in the request, the attached images, the project
+files and `.singularity-ui/decisions.md`. Where they are not, decide with `references/intake.md` and say what you
+decided in the Direction Card (Step 3), so the user can correct it while you build.
 
-> **How do you want to work?**
-> 1. **Manual control:** you answer a few questions, I design to your answers.
-> 2. **Select best on its own:** I make every decision myself and build the best version I can.
-
-- In Claude Code (or any client with an ask/question tool): ask with that tool, one question, the
-  two options, "Select best on its own" first and marked recommended only if the brief is already
-  rich (a named product, an audience, a goal).
-- Without a question tool (claude.ai, API): print the question as the numbered list above and stop
-  until the user answers.
-- Ask it once per new website or redesign. A follow-up on the same project ("make the footer
-  darker") does not ask again: it goes to **Follow-up changes**.
-
-### If "Manual control"
-
-Read `references/intake.md` and ask **at least six questions**, in two rounds of at most four
-(each question stands on its own, recommended option first, short descriptions). The six that are
-always asked: what the site is and its screens, the tech stack, the target audience, what the
-audience should feel, the tone of voice, and the style direction (shown with the style atlas
-names). Add follow-ups from `intake.md` when the answers open a real decision (brand assets,
-motion intensity, mockups, references, fonts the client licenses). Never ask what
-the project files already answer (detect the stack first, see Step 2).
-
-### If "Select best on its own"
-
-Ask nothing more. Infer every answer from the brief and the project with the rules in
-`references/intake.md` (section "Deciding alone"), then show the **Direction Card** (Step 3) and
-build without waiting. You still never invent facts: missing facts become marked placeholders.
+- **Read what they mean, not only what they typed.** "Make it look premium" on an existing page is a redesign.
+  A screenshot with "like this" is Reference mode. "Our dashboard is confusing" is a structure problem before a
+  colour problem. Write the intent in one line: who it is for, what must happen on the page, what good looks like.
+- **Aim for the best version of that,** not the smallest one: every screen and state the job needs, real copy,
+  images made for this page (`references/images.md`), motion with a reason, checked by eye.
+- **A gap is not a reason to stop.** A missing fact becomes a marked placeholder, a missing choice becomes your choice.
+- **Ask only when the work cannot be undone or cannot start without the user:** it costs money, deletes or
+  publishes something, or two readings lead to two different products and nothing in the project settles it. Then ask one
+  question, and build everything that does not depend on the answer first.
+- **The user wants to be asked** ("ask me first", "I want to choose"): run the interview in
+  `references/intake.md`. That is the only time it runs.
 
 ## Step 1: read the brief
 
@@ -117,11 +104,11 @@ Shape: radius <n/n/n>, hairline borders <token>, shadows only on floating layers
 Motion: <intensity 1-5>, smooth scroll <on/off>, hero effect: <name>
 Icons: <set, stroke weight, line/solid rule> - <why>
 Screens: <list>
-Placeholders: <DiceBear style> avatars, <image placeholder kind>
+Images: <what each one shows and where it comes from: client / code / generated / photos / placeholder>; <DiceBear style> avatars
 Attention: <main thing>; first looks <1st> > <2nd> > <3rd>
 ```
 
-In Manual mode wait for "go" or changes. In Auto mode continue at once.
+Show it and keep building in the same turn. Do not wait for a "go"; a correction from the user is a normal change.
 
 ## Step 4: build the system first
 
@@ -178,11 +165,12 @@ disabled or empty: `references/ux-details.md` (one main action in one place, pro
 kept scroll position, two cues for a selected state, apart destructive actions, tap targets). Placeholders and loading states:
 `references/placeholders.md` (DiceBear avatars via `node <skill>/scripts/avatars.mjs`, image
 placeholders, animated skeletons, loaders and progress from `assets/loaders.css` +
-`assets/progress.js` (preview `assets/loaders.html`), never a "Loading..." text). Real photos:
-`node <skill>/scripts/photos.mjs` (Unsplash, Pexels or Openverse, credited), in
-`references/placeholders.md` 2b. Icons come from one set at one stroke weight, chosen for this project
+`assets/progress.js` (preview `assets/loaders.html`), never a "Loading..." text). **Pictures:** `references/images.md`.
+Use the client's own, then what code can draw, then **generate them with any image tool you have**, in the page's own
+colours; with no such tool, `node <skill>/scripts/photos.mjs` (Unsplash, Pexels or Openverse, credited), then a designed placeholder. Icons come from one set at one stroke weight, chosen for this project
 (`references/icons.md`): line at rest, solid when selected, in soft tinted tiles where a card needs an anchor.
-No 3D icon art, emoji art or clip-art objects unless the user asks for them by name.
+An icon may act out its meaning once on hover (`assets/icon-motion.css`, `icons.md` §10).
+No 3D icon packs, emoji art or clip-art objects unless the user asks for them by name.
 Brand stand-ins: when a mockup, ticket, notification or logo tile needs a company name, use the
 user's own product name and logo if they have one; otherwise invent one. Never a real third-party brand.
 Long text: one-line names, emails, file names and URLs truncate with … (`.truncate` plus `min-width: 0`
@@ -280,21 +268,24 @@ Every time the user asks for a change to something built, or has edited it thems
 3. **Audit.** Find the same thing on every screen: `python <skill>/scripts/project_map.py <root> --where "<old value,
    class, component or words>"`, then the screenshots. Sort into certain, likely and unsure.
 4. **Ask.** Show the places by screen and ask once: "Do you want the same change there too?" Always ask,
-   also in "Select best on its own" mode, unless the user already said "everywhere" or "only here".
+   unless the user already said "everywhere" or "only here".
 5. **Apply** only what they confirmed, tokens first, then re-run the checks on every screen touched.
 6. **Remember** it in `.singularity-ui/decisions.md`, so later screens follow it and a "no" is not asked twice.
 
 ## Reference mode (the user shows a UI they want)
 
-When the user attaches screenshots or links of a design to match, the reference leads:
+When the user attaches screenshots or links of a design they like, the reference leads. **Similar, not the same:**
+someone who knows the original should recognise the mood, never the layout. Build the part they showed (a hero stays a
+hero), not a whole site around it, unless they ask for one.
 1. Read it like a designer before writing code: the ground and light, the type (serif or sans,
    weight, italic turns), radius, the hero composition, the signature device (a fanned deck, a phone
    over a photo strip, an icon cloud, tilted cards), the density, and what is real content (photos,
-   avatars, product screens) versus UI. Write this as the Direction Card.
-2. Find each device in `references/showcase-patterns.md` and build it from there. Real photos come from
-   the scripts in Step 6, never from hotlinked images in the reference. Where the reference uses
+   avatars, product screens) versus UI. Name the **one idea** that makes it good and write it in the Direction Card.
+2. Find each device in `references/showcase-patterns.md` and build it from there. Pictures are
+   made for this page (`references/images.md`), never taken or traced from the reference. Where the reference uses
    3D icons or emoji art, use line icons in tinted tiles instead.
-3. Make it yours, not a copy: new product name, new copy, new logo mark, your own palette within
+3. Make it yours, not a copy: a different subject, **a new composition** (move the headline, the object and the action;
+   if a sketch of both looks alike, start again), new name, copy and logo mark, your own palette within
    the reference's mood, and fonts from the allowed list that match its voice. Never copy a real
    brand's name, logo, illustrations or exact layout pixel for pixel.
 4. House rules bend only where the reference clearly breaks them, and only as far as it does
@@ -328,8 +319,8 @@ When the user attaches screenshots or links of a design to match, the reference 
    fine (react-icons, Iconify, Phosphor, Tabler, Hugeicons); with react-icons use one pack
    (`react-icons/pi`, not `pi` plus `fa`). Never emoji as icons or mixed sets.
 7. **Animated skeletons, never loading text.** Skeletons match the final geometry.
-8. **Smart placeholders.** Avatars from DiceBear (generated locally; Glyphs for profile pictures, Glass for covers, Shape Grid for workspace icons), images as
-   designed placeholders, never grey boxes with an X, never lorem ipsum.
+8. **Smart placeholders.** Avatars from DiceBear (generated locally; Glyphs for profile pictures, Glass for covers, Shape Grid for workspace icons), pictures made for
+   the page (`references/images.md`) or designed placeholders, never grey boxes with an X, never lorem ipsum.
 9. **Every motion has a purpose,** uses `transform`, `opacity`, `clip-path` or `filter`, enters
    with ease-out, moves with ease-in-out, never ease-in on UI, respects `prefers-reduced-motion`,
    and gates hover with `(hover: hover) and (pointer: fine)`.
@@ -362,14 +353,14 @@ When the user attaches screenshots or links of a design to match, the reference 
 
 ## Examples
 
-**Example 1.** User: "Build a landing page for my ceramics studio." Step 0 question; they choose
-Select best. Brief: a place people visit and a small web shop. Direction: Editorial Warm (serif
+**Example 1.** User: "Build a landing page for my ceramics studio." No questions.
+Intent: a place people visit and a small web shop, so visitors must want the pots and find a class. Direction: Editorial Warm (serif
 display, clean white ground, one strong glaze colour, photographs lead, motion 2, Lenis on). Screens: home, shop, a class
 booking. Placeholders: photo placeholders in strong glaze colours, DiceBear Glyphs for reviewers'
 avatars marked as stand-ins. Verify, report.
 
-**Example 2.** User: "Redesign our dashboard, it looks generic" (a Next.js repo with shadcn). Step 0;
-they choose Manual. Six questions (stack is detected, so that question confirms it). Direction: Dark
+**Example 2.** User: "Redesign our dashboard, it looks generic" (a Next.js repo with shadcn). The
+stack, the users and the busiest screen are read from the code, not asked. Direction: Dark
 Precision (one grotesk, tabular figures, hairlines at 8% white, motion 2, Lenis off because it is an app).
 Screens: overview, table view, settings, empty and loading states with skeletons.
 

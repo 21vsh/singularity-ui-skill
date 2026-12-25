@@ -162,6 +162,12 @@ class UiLint(Tmp):
         self.assertEqual(out.count("icon-button-name"), 1, out)
         self.assertEqual(out.count("text-stepper"), 3, out)
 
+    def test_icon_and_label_button_is_not_icon_only(self) -> None:
+        f = self.dir / "labelled.html"
+        f.write_text('<html lang="en"><body><button class="b"><svg><use href="#play"/></svg><span>Start</span></button>'
+                     '<button aria-label="Next"><svg><use href="#next"/></svg></button></body></html>', encoding="utf-8")
+        self.assertNotIn("icon-button-name", run("ui_lint.py", str(f)).stdout)
+
     def test_flags_board_without_drag(self) -> None:
         board = '<html lang="en"><body><div class="kanban"><ul class="board-col"><li>Task</li></ul></div></body></html>'
         f = self.dir / "board.html"
@@ -664,6 +670,15 @@ class LayoutProbe(Tmp):
         p = run("check.py", "wide.html", "--no-shots", "--widths", "390", cwd=self.dir)
         self.assertIn("[FAIL] layout", p.stdout, p.stdout)
         self.assertEqual(p.returncode, 1)
+
+    def test_check_takes_a_path_from_another_folder(self) -> None:
+        (self.dir / "site").mkdir()
+        (self.dir / "site" / "index.html").write_text(
+            '<!doctype html><html lang="en"><head><style>:root{--ground:#fff;--ink:#111}</style></head>'
+            '<body><h1>Title here</h1></body></html>', encoding="utf-8")
+        p = run("check.py", "site/index.html", "--no-shots", "--widths", "390", cwd=self.dir)
+        self.assertNotIn("is not a file", p.stdout, p.stdout)
+        self.assertNotIn("0 files", p.stdout, p.stdout)
 
 
 class ProjectMap(Tmp):

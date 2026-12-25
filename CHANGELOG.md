@@ -12,6 +12,17 @@
 - `UI_GURU_HISTORY` is now `SINGULARITY_UI_HISTORY`. The old name still works.
 - New logo, README and skill description.
 
+- **No opening question.** The skill reads the intent from the request and the project, decides, and starts building.
+  It asks only when something costs money, publishes or deletes, or when two readings lead to two different products.
+- **Pictures are made for the page.** New `references/images.md`: the client's own, then code, then any image tool the
+  agent has, then licensed photos, then a designed placeholder. Includes the prompt recipe, the check and the limits.
+- **A reference is a mood, not a layout.** Reference mode asks for a new composition and builds only the part shown.
+- **Icons that act out their meaning:** `assets/icon-motion.css` and `icons.md` section 10.
+- Ten new examples: seven heroes (Carp, Tilday, Chirrup, Attic, Idris Vale, Sedge, Kiln), a rota dashboard (Muster), a wall
+  of 44 working widgets, and 24 animated icons (Fidget).
+- `check.py` accepts a page path from any folder. Before, a relative path was looked up twice and the page went unchecked.
+- `ui_lint.py`: a button with an icon and a label is no longer reported as icon-only.
+
 - `check.py`: a stray `package.json` in the home or temp folder no longer turns that whole folder into the project.
 - Icons: `react-icons` is allowed, one icon pack per project.
 - The look is decided, not defaulted. New `scripts/decide.py` reads the trade from the brief and deals a style, one of

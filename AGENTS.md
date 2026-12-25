@@ -23,8 +23,8 @@ reference files only at the step that names them.
 singularity-ui-skill/
 ├── skills/singularity-ui/   the skill (this is what gets installed)
 │   ├── SKILL.md             workflow and house rules
-│   ├── references/          30 guides + 16 style files
-│   ├── assets/              foundation CSS, motion, drag and drop, hero effects
+│   ├── references/          31 guides + 16 style files
+│   ├── assets/              foundation CSS, motion, icon motion, drag and drop, hero effects
 │   └── scripts/             decide, ui_lint, copy_lint, contrast, design_audit, layout_probe, project_map, attention_map, check, snap
 ├── examples/                pages built with the skill, plus "before" versions
 ├── assets/readme/           README images
