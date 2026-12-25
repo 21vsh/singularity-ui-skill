@@ -12,7 +12,7 @@
 </p>
 
 **Singularity UI is a free, open-source [Agent Skill](https://agentskills.io) that teaches AI coding agents to design
-websites, dashboards and apps.** Your agent picks one of 16 styles, sets the colours, fonts and spacing, and builds the
+websites, landing pages, dashboards and apps.** Your agent picks one of 16 styles, sets the colours, fonts and spacing, and builds the
 screens. Then it checks its own work against UI best practices and draws a heatmap of where visitors will likely look,
 to catch a main button that people may miss.
 
@@ -148,7 +148,8 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-Click a picture to open the live page and try it. The code is in [`examples/`](examples).
+Click a picture to open the live page and try it, or see them all on the [Singularity UI site](https://21vsh.github.io/singularity-ui-skill/). The code is in
+[`examples/`](examples).
 
 <p align="center">
   <a href="https://21vsh.github.io/singularity-ui-skill/examples/tilday/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-tilday.webp"><img src="assets/readme/hero-tilday-loop.webp" alt="Tilday: one till for every way people pay" width="49%"></picture></a>
@@ -211,6 +212,9 @@ Click a picture to open the live page and try it. The code is in [`examples/`](e
 | `check.py` | Runs the checks together and says what it could not check. |
 
 The checks run on your computer. They need no account.
+
+We built six pages twice from the same brief: once [the generic way](examples/before) on purpose, once with the skill.
+`ui_lint.py` found 23 errors in the generic versions and none in the finished ones (25 December 2026).
 
 Before any of that, `decide.py` picks the look: a style, a named colour palette made for the kind of business, a
 font pairing and a page layout. It skips what your last sites used, so they do not all look alike.

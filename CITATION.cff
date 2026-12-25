@@ -5,6 +5,7 @@ type: software
 authors:
   - alias: 21vsh
 repository-code: "https://github.com/21vsh/singularity-ui-skill"
+url: "https://21vsh.github.io/singularity-ui-skill/"
 license: MIT
 version: 2.0.0
 date-released: "2026-12-25"

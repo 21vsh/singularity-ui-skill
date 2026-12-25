@@ -2,10 +2,10 @@
   "name": "singularity-ui",
   "displayName": "Singularity UI",
   "version": "2.0.0",
-  "description": "UI design skill for AI coding agents: websites, dashboards and app screens in 16 styles, built on UI best practices, then checked for contrast, layout and AI slop.",
+  "description": "UI design skill for Claude Code, Codex, Cursor, Gemini CLI and other AI agents. Builds and redesigns websites, landing pages, dashboards and apps in 16 styles using UI/UX best practices, then runs an anti-slop, contrast and accessibility audit.",
   "author": { "name": "21vsh" },
   "license": "MIT",
-  "homepage": "https://github.com/21vsh/singularity-ui-skill",
+  "homepage": "https://21vsh.github.io/singularity-ui-skill/",
   "repository": "https://github.com/21vsh/singularity-ui-skill",
   "keywords": ["ui-skill", "ui", "ux", "ui-design", "web-design", "design", "frontend", "anti-slop", "design-system"],
   "skills": "./skills/"

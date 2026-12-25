@@ -2,9 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Singularity UI previews</title>
-<meta http-equiv="refresh" content="0; url=https://github.com/21vsh/singularity-ui-skill#previews">
-<link rel="canonical" href="https://github.com/21vsh/singularity-ui-skill">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singularity UI: UI design skill for Claude Code, Codex and Cursor</title>
+<meta name="description" content="A free UI skill for AI coding agents. It designs websites, landing pages, dashboards and apps in 16 styles, then checks contrast, layout and AI slop.">
+<link rel="canonical" href="https://21vsh.github.io/singularity-ui-skill/">
+<meta name="theme-color" content="#F2F2F2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Singularity UI">
+<meta property="og:title" content="Singularity UI: a UI design skill for AI coding agents">
+<meta property="og:description" content="Websites, dashboards and app screens in 16 styles, checked before you see them. Free and open source.">
+<meta property="og:url" content="https://21vsh.github.io/singularity-ui-skill/">
+<meta property="og:image" content="https://21vsh.github.io/singularity-ui-skill/assets/site/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Singularity, the UI design skill for AI coding agents, beside two pages made with it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/site/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/site/mellow-after.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://21vsh.github.io/singularity-ui-skill/#site",
+      "name": "Singularity UI",
+      "alternateName": "UI Guru",
+      "url": "https://21vsh.github.io/singularity-ui-skill/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://21vsh.github.io/singularity-ui-skill/#skill",
+      "name": "Singularity UI",
+      "description": "A free, open-source UI design skill for AI coding agents such as Claude Code, Codex, Cursor and Gemini CLI. It picks one of 16 styles, builds websites, dashboards and app screens, then checks its own work.",
+      "url": "https://21vsh.github.io/singularity-ui-skill/",
+      "codeRepository": "https://github.com/21vsh/singularity-ui-skill",
+      "license": "https://opensource.org/license/mit",
+      "programmingLanguage": "Python",
+      "version": "2.0.0",
+      "dateModified": "2026-12-25",
+      "isAccessibleForFree": true,
+      "image": "https://21vsh.github.io/singularity-ui-skill/assets/site/social-preview.png",
+      "author": { "@type": "Person", "name": "21vsh", "url": "https://github.com/21vsh" }
+    }
+  ]
+}
+</script>
 </head>
-<body><p><a href="https://github.com/21vsh/singularity-ui-skill#previews">Singularity UI previews</a></p></body>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 200 201"><path d="M0 101H50A50 50 0 0 1 150 101H200A100 100 0 0 1 0 101Z"/><circle cx="23" cy="57" r="12"/><circle cx="55" cy="25" r="12"/><circle cx="100" cy="12" r="12"/><circle cx="144" cy="25" r="12"/><circle cx="177" cy="57" r="12"/></symbol>
+  <symbol id="copy" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></symbol>
+  <symbol id="done" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.6 3.6 7.4-8"/></symbol>
+  <symbol id="out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></symbol>
+  <symbol id="drag" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="Singularity UI, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Singularity UI</span></a>
+    <nav aria-label="Page">
+      <a href="#examples">Examples</a>
+      <a href="#checks">Checks</a>
+      <a href="#install">Install</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn quiet" href="https://github.com/21vsh/singularity-ui-skill">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>A UI design skill for Claude&nbsp;Code, Codex&nbsp;and&nbsp;Cursor</h1>
+      <p class="lead">Singularity UI gives your agent a designer’s way of working. It picks a look that fits the business, builds every screen, then checks its own work. Free and open source.</p>
+      <div class="cmd" data-attention="main">
+        <code>npx skills add 21vsh/singularity-ui-skill</code>
+        <button class="btn solid" type="button" data-copy="npx skills add 21vsh/singularity-ui-skill"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+      </div>
+    </div>
+
+    <div class="hero-pic">
+      <div class="cmp" id="cmp" data-mockup="browser">
+        <div class="side after">
+          <img id="cmp-after" src="assets/site/mellow-after.webp" width="1520" height="1140" alt="Mellow, an avatar chat, made with Singularity UI: a black page, a lime headline and four bright character cards" fetchpriority="high">
+          <span class="tag">Singularity UI</span>
+        </div>
+        <div class="side before">
+          <img id="cmp-before" src="assets/site/mellow-before.webp" width="1520" height="1140" alt="The same brief as a generic page: a purple gradient, a gradient headline and three equal cards">
+          <span class="tag">Generic version</span>
+        </div>
+        <input type="range" id="cmp-x" min="0" max="100" value="46" aria-label="Compare the generic version with the Singularity UI version">
+        <div class="bar" aria-hidden="true"><span class="knob"><svg><use href="#drag"/></svg></span></div>
+      </div>
+      <div class="briefs" role="group" aria-label="Choose a brief">
+        <button type="button" aria-pressed="true" data-brief="mellow">Avatar chat</button>
+        <button type="button" aria-pressed="false" data-brief="atelier-noor">Ceramics studio</button>
+        <button type="button" aria-pressed="false" data-brief="switchyard">Integrations</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="examples" aria-labelledby="h-examples">
+    <h2 id="h-examples">Ten pages made with it. <span class="soft">Open one and try it.</span></h2>
+    <ul class="grid" role="list">
+      <li class="w3"><a href="examples/tilday/"><img loading="lazy" src="assets/readme/hero-tilday.webp" data-loop="assets/readme/hero-tilday-loop.webp" width="1000" height="625" alt="Tilday landing page with a phone showing today’s sales and two large coins"><b>Tilday</b><span>Card payments landing page</span></a></li>
+      <li class="w3"><a href="examples/sedge/"><img loading="lazy" src="assets/readme/hero-sedge.webp" data-loop="assets/readme/hero-sedge-loop.webp" width="1000" height="625" alt="Sedge landing page with a dark green membership card standing on wet ground"><b>Sedge</b><span>Night pass for public gardens</span></a></li>
+      <li class="w6"><a href="examples/muster/"><img loading="lazy" src="assets/readme/muster.webp" width="2160" height="1661" alt="Muster dashboard: a weekly staff rota with a short day marked and requests to approve"><b>Muster</b><span>Staff rota dashboard</span></a></li>
+      <li class="w2"><a href="examples/kiln/"><img loading="lazy" src="assets/readme/hero-kiln.webp" data-loop="assets/readme/hero-kiln-loop.webp" width="1000" height="625" alt="Kiln landing page with a mark made from a file"><b>Kiln</b><span>File checking tool</span></a></li>
+      <li class="w2"><a href="examples/attic/"><img loading="lazy" src="assets/readme/hero-attic.webp" data-loop="assets/readme/hero-attic-loop.webp" width="1000" height="625" alt="Attic landing page for a notes app"><b>Attic</b><span>Notes app</span></a></li>
+      <li class="w2"><a href="examples/carp/"><img loading="lazy" src="assets/readme/hero-carp.webp" data-loop="assets/readme/hero-carp-loop.webp" width="1000" height="625" alt="Carp page with a dotted koi pond and a question box"><b>Carp</b><span>AI question page</span></a></li>
+      <li class="w2"><a href="examples/idris/"><img loading="lazy" src="assets/readme/hero-idris.webp" data-loop="assets/readme/hero-idris-loop.webp" width="1000" height="625" alt="Idris Vale portfolio page with a hand-cast silicone lamp"><b>Idris Vale</b><span>Lamp maker’s portfolio</span></a></li>
+      <li class="w2"><a href="examples/sundial/"><img loading="lazy" src="assets/readme/hero-sundial.webp" data-loop="assets/readme/hero-sundial-loop.webp" width="1000" height="625" alt="Four phone screens of the Sundial to-do app"><b>Sundial</b><span>To-do app, four screens</span></a></li>
+      <li class="w2"><a href="examples/corvo/"><img loading="lazy" src="assets/readme/hero-corvo.webp" data-loop="assets/readme/hero-corvo-loop.webp" width="1000" height="625" alt="Corvo landing page for a data analyst tool"><b>Corvo</b><span>AI data analyst</span></a></li>
+      <li class="w6"><a href="examples/wall/"><img loading="lazy" src="assets/readme/wall.webp" data-loop="assets/readme/component-preview.gif" width="1440" height="1800" alt="A wall of small working widgets: timers, players, maps, toggles and charts"><b>Component preview</b><span>44 working widgets</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap block how" aria-labelledby="h-how">
+    <div>
+      <h2 id="h-how">It decides first, then builds, <span class="soft">then looks again.</span></h2>
+      <ol class="steps" role="list">
+        <li><h3>Picks a look for the business</h3><p>One of 16 styles, a colour palette made for the trade, a font pairing and a layout. It skips what your last sites used.</p></li>
+        <li><h3>Builds every screen and state</h3><p>Websites, landing pages, dashboards and apps, with the empty, loading and error states most drafts leave out.</p></li>
+        <li><h3>Checks its own work</h3><p>Nine scripts run on your computer. They measure contrast, spacing and phone layout, and flag the habits that make a page look AI-made.</p></li>
+        <li><h3>Estimates what people see first</h3><p>It draws a heatmap, changes one thing, and keeps the change only if the main button got easier to notice. It is an estimate, not a recording of real visitors.</p></li>
+      </ol>
+    </div>
+    <div class="heat">
+      <figure><img loading="lazy" src="assets/site/looks-before.webp" width="596" height="1294" alt="Phone heatmap before the change: the title and two pots draw the eye, and there is no main button on the first screen"><figcaption>Before</figcaption></figure>
+      <figure><img loading="lazy" src="assets/site/looks-after.webp" width="596" height="1294" alt="Phone heatmap after the change: the title is the first look and the Find a class button is the second"><figcaption>After</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap block checks" id="checks" aria-labelledby="h-checks">
+    <div>
+      <h2 id="h-checks">23 design errors before. <span class="soft">None after.</span></h2>
+      <p>We built six pages twice from the same brief: once the generic way on purpose, once with the skill. Then we ran the skill’s own design check, <code>ui_lint.py</code>, on both, style files included.</p>
+      <p>It looks for gradient text, small labels above headings, overused fonts, emoji used as icons and buttons that are hard to use. Other scripts cover contrast, copy, broken links and pages that scroll sideways on a phone.</p>
+      <p><a class="link" href="https://github.com/21vsh/singularity-ui-skill/tree/main/examples/before">See the generic versions</a></p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Page</th><th scope="col">Generic version</th><th scope="col">Singularity UI</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Atelier Noor</th><td class="n" style="--n: 6"><span>6 errors</span><span>6 warnings</span></td><td><span>0 errors</span><span>0 warnings</span></td></tr>
+        <tr><th scope="row">Mellow</th><td class="n" style="--n: 5"><span>5 errors</span><span>6 warnings</span></td><td><span>0 errors</span><span>1 warning</span></td></tr>
+        <tr><th scope="row">Relay</th><td class="n" style="--n: 4"><span>4 errors</span><span>9 warnings</span></td><td><span>0 errors</span><span>0 warnings</span></td></tr>
+        <tr><th scope="row">Tessera</th><td class="n" style="--n: 4"><span>4 errors</span><span>7 warnings</span></td><td><span>0 errors</span><span>2 warnings</span></td></tr>
+        <tr><th scope="row">Quarry</th><td class="n" style="--n: 2"><span>2 errors</span><span>13 warnings</span></td><td><span>0 errors</span><span>1 warning</span></td></tr>
+        <tr><th scope="row">Switchyard</th><td class="n" style="--n: 2"><span>2 errors</span><span>11 warnings</span></td><td><span>0 errors</span><span>0 warnings</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="band" id="install" aria-labelledby="h-install">
+    <div class="wrap install">
+      <div>
+        <h2 id="h-install">Install it in your agent</h2>
+        <p>Run one line in your project. Add <code>-g</code> to use it in all your projects.</p>
+        <p>The checks need Python 3.9 or newer, and Chrome or Edge for screenshots. No account or API key.</p>
+      </div>
+      <ul class="agents" role="list" id="agents">
+        <li><b>Every agent it finds</b><code>npx skills add 21vsh/singularity-ui-skill</code></li>
+        <li><b>Claude Code</b><code>npx skills add 21vsh/singularity-ui-skill -a claude-code</code></li>
+        <li><b>OpenAI Codex</b><code>npx skills add 21vsh/singularity-ui-skill -a codex</code></li>
+        <li><b>Cursor</b><code>npx skills add 21vsh/singularity-ui-skill -a cursor</code></li>
+        <li><b>Gemini CLI</b><code>npx skills add 21vsh/singularity-ui-skill -a gemini-cli</code></li>
+        <li><b>GitHub Copilot</b><code>npx skills add 21vsh/singularity-ui-skill -a github-copilot</code></li>
+        <li><b>Windsurf</b><code>npx skills add 21vsh/singularity-ui-skill -a windsurf</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block faq" id="questions" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <div>
+      <details open><summary>What is a UI skill?</summary><p>A folder of instructions and scripts that an AI coding agent loads when you ask for design work. It tells the agent how to choose layouts, colours, type and spacing, so the page looks planned. Most use the open Agent Skills format, with a <code>SKILL.md</code> file.</p></details>
+      <details><summary>What is the best UI skill for Claude Code, Codex or Cursor?</summary><p>It depends on the job, so try two on the same page and compare. Choose Singularity UI if you want one skill that picks the look, builds every screen and then checks its own work.</p></details>
+      <details><summary>How is it different from UI/UX Pro Max, Taste Skill and frontend-design?</summary><p>UI/UX Pro Max is a large library of styles, palettes and font pairings to search. Taste Skill comes with coded page sections to adapt. Anthropic’s frontend-design is a short guide to visual direction. Singularity UI chooses from the kind of business, fixes colour contrast before it builds, and estimates what visitors see first.</p></details>
+      <details><summary>Can it fix a site I already have?</summary><p>Yes. Show your agent a page or a screenshot and ask it to redesign or improve it. It keeps your stack and your content.</p></details>
+      <details><summary>How do I make my agent use it every time?</summary><p>Add this line to your project’s <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code>: “For any UI, UX or frontend design work, use the singularity-ui skill.”</p></details>
+      <details><summary>Is it free?</summary><p>Yes, under the MIT licence. What you build with it is yours.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <a class="brand" href="./" aria-label="Singularity UI, home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Singularity UI</span></a>
+  <p>Version 2.0.0, updated 25 December 2026. Formerly UI Guru.</p>
+  <nav aria-label="Project">
+    <a href="https://github.com/21vsh/singularity-ui-skill">Source code</a>
+    <a href="https://github.com/21vsh/singularity-ui-skill/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/21vsh/singularity-ui-skill/issues">Report a problem</a>
+    <a href="https://github.com/21vsh/singularity-ui-skill/blob/main/LICENSE">MIT licence</a>
+  </nav>
+</footer>
+<div class="sr" role="status" id="say"></div>
+<script src="assets/site/home.js" defer></script>
+</body>
 </html>

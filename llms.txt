@@ -23,6 +23,7 @@ Use it for: designing or redesigning a website, landing page, dashboard, web app
 
 ## Repository
 
+- [Home page](https://21vsh.github.io/singularity-ui-skill/): what it does, a before and after comparison, install commands, questions
 - [README](https://github.com/21vsh/singularity-ui-skill/blob/main/README.md): screenshots, install for each agent, FAQ
 - [AGENTS.md](https://github.com/21vsh/singularity-ui-skill/blob/main/AGENTS.md): layout and rules for agents working in the repo
 - [Examples](https://github.com/21vsh/singularity-ui-skill/tree/main/examples): pages built with the skill, with "before" versions

@@ -28,6 +28,8 @@ singularity-ui-skill/
 │   └── scripts/             decide, ui_lint, copy_lint, contrast, design_audit, layout_probe, project_map, attention_map, check, snap
 ├── examples/                pages built with the skill, plus "before" versions
 ├── assets/readme/           README images
+├── assets/site/             styles, script and pictures for the home page
+├── index.html               home page (GitHub Pages), listed with the examples in sitemap.xml
 ├── tests/                   unittest suite for the scripts
 ├── .claude-plugin/          plugin + marketplace manifest (also read by Grok Build)
 ├── .codex-plugin/           Codex plugin manifest

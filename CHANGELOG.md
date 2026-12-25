@@ -22,6 +22,8 @@
   of 44 widgets (Component preview), and 24 animated icons (Fidget).
 - Every example opens as a live page from the README, and the eight page previews there play their animations.
   All profile pictures use one style, DiceBear Glyphs.
+- A home page with a before and after comparison, live examples and install commands. Example pages have their own
+  titles and descriptions, and the generic versions are kept out of search results.
 - `check.py` accepts a page path from any folder. Before, a relative path was looked up twice and the page went unchecked.
 - `ui_lint.py`: a button with an icon and a label is no longer reported as icon-only.
 
