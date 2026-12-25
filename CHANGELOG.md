@@ -19,7 +19,8 @@
 - **A reference is a mood, not a layout.** Reference mode asks for a new composition and builds only the part shown.
 - **Icons that act out their meaning:** `assets/icon-motion.css` and `icons.md` section 10.
 - Ten new examples: seven heroes (Carp, Tilday, Chirrup, Attic, Idris Vale, Sedge, Kiln), a rota dashboard (Muster), a wall
-  of 44 working widgets, and 24 animated icons (Fidget).
+  of 44 widgets (Component preview), and 24 animated icons (Fidget).
+- Every example opens as a live page from the README. All profile pictures use one style, DiceBear Glyphs.
 - `check.py` accepts a page path from any folder. Before, a relative path was looked up twice and the page went unchecked.
 - `ui_lint.py`: a button with an icon and a label is no longer reported as icon-only.
 

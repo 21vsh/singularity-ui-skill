@@ -148,50 +148,36 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-<img src="assets/readme/cover.webp" alt="Eight hero sections: Tilday payments, Sedge night garden pass, Chirrup group chat, Attic notes app, Kiln file marks, Idris Vale lamp maker, Carp question box with a dotted koi pond, and Corvo data assistant" width="100%">
+Click a picture to open the live page and try it. The code is in [`examples/`](examples).
 
-The code for every page is in [`examples/`](examples). To see them move, clone the repo, run `python -m http.server`
-in it and open `http://localhost:8000/examples/tilday/`.
+<p align="center">
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/tilday/"><img src="assets/readme/hero-tilday.webp" alt="Tilday: one till for every way people pay" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/sedge/"><img src="assets/readme/hero-sedge.webp" alt="Sedge: a night pass for public gardens" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/sundial/"><img src="assets/readme/hero-sundial.webp" alt="Sundial: four screens of one to-do app" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/attic/"><img src="assets/readme/hero-attic.webp" alt="Attic: a notes app that sorts itself" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/kiln/"><img src="assets/readme/hero-kiln.webp" alt="Kiln: a mark for any file" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/idris/"><img src="assets/readme/hero-idris.webp" alt="Idris Vale: a lamp maker" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/carp/"><img src="assets/readme/hero-carp.webp" alt="Carp: ask an old fish, with a dotted koi pond" width="49%"></a>
+  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/corvo/"><img src="assets/readme/hero-corvo.webp" alt="Corvo: ask your data anything" width="49%"></a>
+</p>
 
 ### A dashboard
 
-<img src="assets/readme/muster.webp" alt="Muster: a weekly rota for a vet clinic, with the short day marked, requests to approve and hours against contract" width="100%">
+<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/muster/"><img src="assets/readme/muster.webp" alt="Muster: a weekly rota for a vet clinic, with the short day marked, requests to approve and hours against contract" width="100%"></a>
 
-### 44 working widgets
+### Component preview
 
-<img src="assets/readme/wall.webp" alt="A wall of 44 widgets: music player, timer, calendar, compass, volume, chart, dice, lamp, weather, currency converter, slide to unlock and more" width="100%">
-
-### Icons that move
-
-<img src="assets/readme/icons.gif" alt="24 line icons playing one after another: a bell swings, a lid lifts, an arrow drops, a plane leaves and returns" width="100%">
-
-### Components in motion
-
-<img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
+<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/wall/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/wall.webp">
+    <img src="assets/readme/component-preview.gif" alt="44 widgets playing at once: a timer dial turns, a scooter unlocks, water fills, a calendar flips, dice roll, a signature draws itself and more" width="100%">
+  </picture>
+</a>
 
 ### Before and after a first-look check
 
-<img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%">
-<img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%">
-
-### Apps and multi-screen flows
-
-<img src="assets/readme/app-orrery-home.webp" alt="Orrery: an AI agent dashboard" width="100%">
-
-<table>
-  <tr>
-    <td width="50%"><img src="assets/readme/app-orrery-runs.webp" alt="Orrery runs screen"></td>
-    <td width="50%"><img src="assets/readme/app-orrery-thread.webp" alt="Orrery thread screen"></td>
-  </tr>
-</table>
-
-<img src="assets/readme/app-sundial.webp" alt="Sundial: four screens of one to-do app" width="100%">
-
-<details>
-<summary>Six more builds</summary>
-<br>
-<img src="assets/readme/builds.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Pocket Garden home app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
-</details>
+<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/tessera/"><img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%"></a>
+<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/atelier-noor/"><img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%"></a>
 
 ## What you get
 

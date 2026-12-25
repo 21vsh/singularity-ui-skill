@@ -26,4 +26,5 @@ Use it for: designing or redesigning a website, landing page, dashboard, web app
 - [README](https://github.com/vi-shaal/singularity-ui-skill/blob/main/README.md): screenshots, install for each agent, FAQ
 - [AGENTS.md](https://github.com/vi-shaal/singularity-ui-skill/blob/main/AGENTS.md): layout and rules for agents working in the repo
 - [Examples](https://github.com/vi-shaal/singularity-ui-skill/tree/main/examples): pages built with the skill, with "before" versions
+- Live previews: [Tilday](https://vi-shaal.github.io/singularity-ui-skill/examples/tilday/), [Muster dashboard](https://vi-shaal.github.io/singularity-ui-skill/examples/muster/), [Component preview](https://vi-shaal.github.io/singularity-ui-skill/examples/wall/)
 - [Changelog](https://github.com/vi-shaal/singularity-ui-skill/blob/main/CHANGELOG.md)

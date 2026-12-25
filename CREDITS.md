@@ -17,8 +17,8 @@ These open projects shaped the idea of a design skill for coding agents. No code
 | [Phosphor Icons](https://phosphoricons.com) | icons in examples (including Muster and Wall) and the skill's icon guide | MIT |
 | [Remix Icon](https://remixicon.com) 4.6.0 | Tilday | Apache 2.0 |
 | [Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji) by Microsoft | Mellow character cards | MIT |
-| [DiceBear](https://www.dicebear.com) avatars (Glyphs by Matt Houser) | component sheets | CC BY 4.0 / CC0, per style |
-| [DiceBear](https://www.dicebear.com) avatars (Notionists by Zoish) | Muster and Wall | CC0 |
+| [DiceBear](https://www.dicebear.com) avatars: Glyphs, a remix of [Abstract Avatars for All Creative Profile Use](https://www.figma.com/community/file/1249154526125777853) by Matt Houser | every person in the examples | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [DiceBear](https://www.dicebear.com) Glass and Shape Grid | the agents in Orrery, a tile in the component sheets | CC0 |
 | [Openverse](https://openverse.org) photos | component sheets and mockups | CC0, public domain or CC BY, credited in each page |
 | [Fontshare](https://www.fontshare.com) fonts (Satoshi, General Sans, Chillax) | examples | ITF Free Font Licence |
 | [Google Fonts](https://fonts.google.com) (Instrument Serif, Anton, Host Grotesk, Rethink Sans, Gabarito, Hedvig Letters, Mona Sans, Ibarra Real Nova, Geologica, Wix Madefor, Funnel, Familjen Grotesk and others) | examples | SIL Open Font Licence |
