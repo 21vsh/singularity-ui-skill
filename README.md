@@ -148,9 +148,28 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-<img src="assets/readme/cover.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Pocket Garden home app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
+<img src="assets/readme/cover.webp" alt="Eight hero sections: Tilday payments, Sedge night garden pass, Chirrup group chat, Attic notes app, Kiln file marks, Idris Vale lamp maker, Carp question box with a dotted koi pond, and Corvo data assistant" width="100%">
+
+The code for every page is in [`examples/`](examples). To see them move, clone the repo, run `python -m http.server`
+in it and open `http://localhost:8000/examples/tilday/`.
+
+### A dashboard
+
+<img src="assets/readme/muster.webp" alt="Muster: a weekly rota for a vet clinic, with the short day marked, requests to approve and hours against contract" width="100%">
+
+### 44 working widgets
+
+<img src="assets/readme/wall.webp" alt="A wall of 44 widgets: music player, timer, calendar, compass, volume, chart, dice, lamp, weather, currency converter, slide to unlock and more" width="100%">
+
+### Icons that move
+
+<img src="assets/readme/icons.gif" alt="24 line icons playing one after another: a bell swings, a lid lifts, an arrow drops, a plane leaves and returns" width="100%">
+
+### Components in motion
 
 <img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
+
+### Before and after a first-look check
 
 <img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%">
 <img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%">
@@ -168,15 +187,23 @@ You can see two before and after examples in [Previews](#previews).
 
 <img src="assets/readme/app-sundial.webp" alt="Sundial: four screens of one to-do app" width="100%">
 
+<details>
+<summary>Six more builds</summary>
+<br>
+<img src="assets/readme/builds.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Pocket Garden home app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
+</details>
+
 ## What you get
 
-- **One question first.** Answer a few questions, or let it decide.
+- **Straight to work.** It reads your words, files and screenshots, then builds. No interview.
 - **One design.** Colours, fonts and spacing that match on every screen.
 - **16 styles.** Clean, magazine, dark, glass, playful, luxury and more.
 - **Every screen.** Websites, dashboards, apps, AI chat and phone screens.
 - **Every case.** Empty, loading, error, very long text and small phones.
-- **Movement.** Smooth animation, and drag and drop.
-- **Stand-ins.** Avatars, photos with credit and realistic device mockups.
+- **Pictures made for the page.** If your agent can make images, it makes them in your colours. If not, it uses free
+  photos with credit, or neat stand-ins you can replace.
+- **Movement.** Smooth animation, icons that act out their meaning, and drag and drop.
+- **Stand-ins.** Avatars and realistic device mockups.
 - **Checks.** It finds design mistakes before you see them.
 - **A second look.** It goes over every page again and improves it.
 - **Tidy files.** Each file goes in a sensible place.
@@ -212,10 +239,8 @@ Just ask in plain words. For example:
 - "This pricing page looks AI-made. Fix it"
 - "Show our app on a phone and a laptop"
 
-It starts by asking how you want to work:
-
-1. **Manual control:** you answer a few questions first.
-2. **Select best:** it decides, shows you the plan, then builds.
+It does not stop to interview you. It works out what you need from your words, your files and your screenshots,
+shows its plan in a few lines and builds. If you would rather choose, say "ask me first".
 
 ## FAQ
 
