@@ -31,8 +31,8 @@
 
   /* Type (STYLE): families. No house font: choose for each project (references/typography.md
      section 1) and replace every "choose-..." name. ui_lint.py fails with font-unchosen until you do. */
-  --font-display-stack: "Newsreader", ui-sans-serif, sans-serif;
-  --font-text-stack: "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-display-stack: "Hedvig Letters Serif", ui-sans-serif, sans-serif;
+  --font-text-stack: "Hedvig Letters Sans", ui-sans-serif, sans-serif;
   --font-mono-stack: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;   /* code only: load a mono web font only when the page shows code */
   --font-display: var(--font-display-stack);
   --font-text: var(--font-text-stack);

@@ -6,11 +6,11 @@
   const card = (draw, bg) => { const c = document.createElement("canvas"); c.width = W0; c.height = H0; const g = c.getContext("2d"); g.beginPath(); g.roundRect(3, 3, W0 - 6, H0 - 6, 44); g.clip(); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W0, H0); } draw(g); return c; };
   // opened from disk, browsers will not hand photos to WebGL: those cards stay out and the notes carry on
   const photo = (src, fy) => new Promise(ok => { const i = new Image(); i.onload = () => { const c = card(g => { const k = W0 / i.width, h = i.height * k; g.drawImage(i, 0, (H0 - h) * fy, W0, h); }); try { c.getContext("2d").getImageData(0, 0, 1, 1); ok(c); } catch { ok(null); } }; i.onerror = () => ok(null); i.src = src; });
-  const note = (lines, bg, ink) => card(g => { g.fillStyle = ink; g.font = "italic 400 74px Newsreader, serif"; g.textBaseline = "alphabetic"; g.letterSpacing = "-2px"; lines.forEach((l, i) => g.fillText(l, 48, H0 - 52 - (lines.length - 1 - i) * 74)); }, bg);
+  const note = (lines, bg, ink) => card(g => { g.fillStyle = ink; g.font = '400 70px "Hedvig Letters Serif", serif'; g.textBaseline = "alphabetic"; g.letterSpacing = "-2px"; lines.forEach((l, i) => g.fillText(l, 48, H0 - 52 - (lines.length - 1 - i) * 72)); }, bg);
   const voice = card(g => { g.fillStyle = "#fff"; g.beginPath(); g.arc(98, 210, 46, 0, 7); g.fill(); g.fillStyle = "#2B3FD6"; g.beginPath(); g.moveTo(84, 184); g.lineTo(124, 210); g.lineTo(84, 236); g.fill(); g.fillStyle = "#fff"; for (let i = 0; i < 22; i++) { const h = 22 + Math.abs(Math.sin(i * 1.7) * Math.sin(i * .37 + .6)) * 150; g.beginPath(); g.roundRect(180 + i * 18.5, 210 - h / 2, 8, h, 4); g.fill(); } }, "#2B3FD6");
   const door = card(g => { g.lineWidth = 9; g.lineJoin = g.lineCap = "round"; g.strokeStyle = "#14361F"; g.strokeRect(236, 70, 168, 350); g.beginPath(); g.roundRect(268, 106, 104, 110, 6); g.moveTo(376, 262); g.arc(370, 262, 6, 0, 7); g.moveTo(110, 418); g.lineTo(530, 418); g.moveTo(470, 418); g.lineTo(470, 330); g.moveTo(470, 360); g.bezierCurveTo(440, 340, 436, 310, 440, 296); g.moveTo(470, 340); g.bezierCurveTo(496, 326, 506, 300, 502, 280); g.stroke(); }, "#7CCB92");
 
-  Promise.all([document.fonts.load("italic 400 74px Newsreader").catch(() => 0), photo("assets/coast.webp", .62), photo("assets/tree.webp", .72), photo("assets/lake.webp", .5), img.decode().catch(() => 0)]).then(([, coast, tree, lake]) => {
+  Promise.all([document.fonts.load('400 70px "Hedvig Letters Serif"').catch(() => 0), photo("assets/coast.webp", .62), photo("assets/tree.webp", .72), photo("assets/lake.webp", .5), img.decode().catch(() => 0)]).then(([, coast, tree, lake]) => {
     // angle, height and tilt as they float; "sorted" places each on one of two tidy shelves
     const P = [
       { t: tree, a: 0.15, y: 0.8, h: .2, r: .07 }, { t: note(["Paint the", "door green?"], "#FFFFFF", "#1B2210"), a: 1.05, y: -.56, h: .22, r: -.06 },
@@ -41,19 +41,22 @@
 
     let W, H, p, mid, dpr; const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = scene.clientWidth; H = scene.clientHeight; const b = img.offsetHeight; p = b / 1.224; const left = img.offsetLeft - img.offsetWidth * .46; mid = [left + img.offsetWidth * .455, H - (img.offsetTop + b * .315)]; views.forEach(v => { v.cv.width = W * dpr; v.cv.height = H * dpr; v.g.viewport(0, 0, v.cv.width, v.cv.height); }); clear(); };
     let spin = -.35, vel = 0, sort = 0, goal = 0, tx = 0, ty = 0, gx = 0, gy = 0, drag = null, last = performance.now(), raf = 0, seen = true;
-    // the link in the top right corner stays clear: a card that rounds that side dips under the header
-    const link = document.querySelector("header .link");
-    let safe = { x: 1e9, y: 1e9 }; const clear = () => { const s = scene.getBoundingClientRect(), l = link.getBoundingClientRect(); safe = { x: l.left - s.left, y: s.bottom - l.bottom }; };
-    const dip = (a, y, hh, r, tilt, R) => {
-      const D = p * 2.6, half = hh * W0 / H0 / R / 2; let x = -1e9, top = -1e9;
-      for (let i = -2; i <= 2; i++) { const t = a + half * i / 2, X = Math.sin(t) * R, Z = Math.cos(t) * R, Y = y + hh / 2 + Math.abs(r) * hh * W0 / H0 / 2, y1 = Math.cos(tilt[0]) * Y - Math.sin(tilt[0]) * Z, z1 = Math.sin(tilt[0]) * Y + Math.cos(tilt[0]) * Z, k = D / (D - z1);
-        x = Math.max(x, mid[0] + (Math.cos(tilt[1]) * X - Math.sin(tilt[1]) * y1) * k); top = Math.max(top, mid[1] + (Math.sin(tilt[1]) * X + Math.cos(tilt[1]) * y1) * k); }
-      const e = Math.min(1, Math.max(0, (x - safe.x + p * .34) / (p * .3))); return Math.max(0, top - safe.y + 10) * e * e * (3 - 2 * e);
+    // Words stay readable: a card rounding the right side dips under the link, one rounding the left goes over or under the headline.
+    const link = document.querySelector("header .link"), h1 = document.querySelector("h1");
+    let safe, head; const clear = () => { const s = scene.getBoundingClientRect(), l = link.getBoundingClientRect(), r = document.createRange(); r.setStart(h1, 0); r.setEndBefore(h1.querySelector("em")); const w = r.getBoundingClientRect();
+      safe = { x: l.left - s.left, y: s.bottom - l.bottom }; head = { x: w.right > s.left && w.bottom > s.top ? w.right - s.left : -1e9, t: s.bottom - w.top, b: s.bottom - w.bottom }; };
+    const ease = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+    const steer = (a, y, hh, r, tilt, R, over) => {
+      const D = p * 2.6, w = hh * W0 / H0, half = w / R / 2, tall = hh / 2 + Math.abs(r) * w / 2; let right = -1e9, left = 1e9, top = -1e9, low = 1e9;
+      for (let i = -2; i <= 2; i++) for (const e of [1, -1]) { const t = a + half * i / 2, X = Math.sin(t) * R, Z = Math.cos(t) * R, Y = y + tall * e, y1 = Math.cos(tilt[0]) * Y - Math.sin(tilt[0]) * Z, z1 = Math.sin(tilt[0]) * Y + Math.cos(tilt[0]) * Z, k = D / (D - z1),
+        sx = mid[0] + (Math.cos(tilt[1]) * X - Math.sin(tilt[1]) * y1) * k, sy = mid[1] + (Math.sin(tilt[1]) * X + Math.cos(tilt[1]) * y1) * k; right = Math.max(right, sx); left = Math.min(left, sx); top = Math.max(top, sy); low = Math.min(low, sy); }
+      const byLink = Math.max(0, top - safe.y + 10) * ease((right - safe.x + p * .34) / (p * .3)), near = ease((head.x + p * .36 - left) / (p * .32));
+      return (over ? Math.max(0, head.t - low + 6) : -Math.max(0, top - head.b + 6)) * near - byLink;
     };
     const draw = () => {
       const R = p * .56, s = sort * sort * (3 - 2 * sort), mix = (a, b) => a + (b - a) * s, order = P.map((q, i) => ({ q, i, a: mix(q.a, q.sa + (q.sa - q.a > Math.PI ? -Math.PI * 2 : 0)) + spin })).sort((m, n) => Math.cos(m.a) - Math.cos(n.a));
       const tilt = [.16 + ty * .09, -.1 * (1 - s * .5) + tx * .05];
-      for (const o of order) { const { q, i, a } = o; o.hh = mix(q.h, .285) * p; o.y = (mix(q.y, q.sy) * .5 + (still ? 0 : Math.sin(last * .0006 + i * 1.9) * .012 * (1 - s))) * p; o.y -= dip(a, o.y, o.hh, q.r * (1 - s), tilt, R); }
+      for (const o of order) { const { q, i, a } = o; o.hh = mix(q.h, .285) * p; o.y = (mix(q.y, q.sy) * .5 + (still ? 0 : Math.sin(last * .0006 + i * 1.9) * .012 * (1 - s))) * p; o.y += steer(a, o.y, o.hh, q.r * (1 - s), tilt, R, q.y > .5 && s < .5); }
       for (const v of views) { const { g, u } = v; g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.uniform1f(u.R, R); g.uniform2f(u.tilt, tilt[0], tilt[1]); g.uniform2f(u.size, W, H); g.uniform2f(u.mid, mid[0], mid[1]); g.uniform1f(u.D, p * 2.6); g.uniform1f(u.front, v.front); g.uniform3f(u.fog, .87, .93, .62);
         for (const { q, i, a, y, hh } of order) { g.bindTexture(g.TEXTURE_2D, v.tex[i]); g.uniform1f(u.a, a); g.uniform1f(u.y, y); g.uniform1f(u.h, hh); g.uniform1f(u.r, q.r * (1 - s)); g.uniform1f(u.arc, hh * W0 / H0 / R); g.drawArrays(g.TRIANGLE_STRIP, 0, (SEG + 1) * 2); } }
     };

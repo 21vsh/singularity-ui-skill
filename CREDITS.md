@@ -21,7 +21,7 @@ These open projects shaped the idea of a design skill for coding agents. No code
 | [DiceBear](https://www.dicebear.com) avatars (Notionists by Zoish) | Muster and Wall | CC0 |
 | [Openverse](https://openverse.org) photos | component sheets and mockups | CC0, public domain or CC BY, credited in each page |
 | [Fontshare](https://www.fontshare.com) fonts (Satoshi, General Sans, Chillax) | examples | ITF Free Font Licence |
-| [Google Fonts](https://fonts.google.com) (Instrument Serif, Anton, Host Grotesk, Rethink Sans, Gabarito, Newsreader, Mona Sans, Ibarra Real Nova, Geologica, Wix Madefor, Funnel, Familjen Grotesk and others) | examples | SIL Open Font Licence |
+| [Google Fonts](https://fonts.google.com) (Instrument Serif, Anton, Host Grotesk, Rethink Sans, Gabarito, Hedvig Letters, Mona Sans, Ibarra Real Nova, Geologica, Wix Madefor, Funnel, Familjen Grotesk and others) | examples | SIL Open Font Licence |
 
 ## Generated images
 
