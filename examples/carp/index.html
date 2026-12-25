@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carp: ask anything about ponds and the fish in them</title>
+<meta name="description" content="Carp answers questions about ponds, koi and goldfish in one short paragraph. Type a question and press enter.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..600&display=swap">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#ask">Skip to the question box</a>
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#ask" aria-label="Carp home"><img src="assets/mark.svg" alt="" width="30" height="20">Carp</a>
+  <button class="feed" type="button">Feed the fish</button>
+</header>
+
+<main>
+  <h1>Ask the<br>old carp</h1>
+  <div class="desk">
+    <form class="ask empty" id="ask" autocomplete="off">
+      <div class="reply" aria-live="polite"><div><p></p></div></div>
+      <div class="row">
+        <label class="sr-only" for="q">Your question about ponds or fish</label>
+        <input id="q" name="q" type="text" maxlength="120" placeholder="Anything about ponds" enterkeyhint="send">
+        <button class="send" type="submit" aria-label="Ask the question"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <ul class="ideas" role="list" aria-label="Questions to try">
+      <li><button type="button">Do fish sleep?</button></li>
+      <li><button type="button">How deep should a pond be?</button></li>
+      <li><button type="button">Name my goldfish</button></li>
+    </ul>
+  </div>
+</main>
+<script src="pond.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Idris Vale: a white room and one coral lamp. The switch in the headline turns the room off. Mona Sans, slightly wide. */
+:root {
+  --palette: "lamp-room";
+  --ground: oklch(0.965 0.002 20);
+  --ground-2: oklch(0.93 0.004 20);
+  --ground-3: oklch(0.89 0.005 20);
+  --ink: oklch(0.21 0.01 20);
+  --ink-2: oklch(0.42 0.012 20);
+  --ink-3: oklch(0.49 0.012 20);
+  --accent: oklch(0.65 0.21 26);
+  --accent-text: oklch(0.52 0.19 26);
+  --font-display-stack: "Mona Sans", ui-sans-serif, sans-serif;
+  --font-text-stack: "Mona Sans", ui-sans-serif, sans-serif;
+  --t-display: clamp(2.75rem, 0.6rem + 6.9vw, 8.25rem);
+  --w-display: 480;
+  --track-display: -0.055em;
+  --hue: 0deg;
+}
+:root.dark {
+  color-scheme: dark;
+  --ground: oklch(0.155 0.008 20); --ground-2: oklch(0.21 0.012 20); --ground-3: oklch(0.27 0.014 20);
+  --ink: oklch(0.95 0.008 40); --ink-2: oklch(0.79 0.014 35); --ink-3: oklch(0.7 0.016 35); --accent-text: oklch(0.75 0.16 28);
+}
+html { scrollbar-gutter: auto; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: clip; min-height: 100svh; position: relative; }
+.room { position: absolute; inset: 0; overflow: clip; }
+.nb { white-space: nowrap; }
+header { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: clamp(16px, 2.2vw, 32px) clamp(20px, 3.6vw, 60px); font-size: 1.125rem; font-weight: 550; }
+.logo, .link { display: inline-flex; align-items: center; min-height: 44px; letter-spacing: -0.02em; }
+.link { min-height: 48px; text-decoration: none; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--ground); font-size: 1.0625rem; transition: background-color var(--d-fast) var(--ease-out); }
+
+main { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: clamp(20px, 3.4vw, 56px) clamp(20px, 3.6vw, 60px) clamp(24px, 3.2vw, 48px); }
+h1 { position: relative; z-index: 2; max-width: 11.4em; line-height: 1; font-stretch: 108%; text-wrap: pretty; pointer-events: none; }
+.pill { display: inline-block; vertical-align: -0.1em; width: 1.72em; height: 0.8em; margin: 0 0.06em; border-radius: 9em; overflow: hidden; transition: width 700ms var(--ease-strong); pointer-events: auto; }
+.pill img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 24%; }
+.switch { position: relative; display: inline-block; vertical-align: -0.1em; width: 1.5em; height: 0.8em; margin: 0 0.06em; border-radius: 9em; background: var(--ground-3); pointer-events: auto; font-size: inherit; transition: background-color var(--d-base) var(--ease-out); }
+.switch::after { content: ""; position: absolute; inset: -8px; }
+.switch span { position: absolute; left: 0.09em; top: 0.09em; width: 0.62em; height: 0.62em; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(20 0 0 / .2), 0 6px 14px rgb(20 0 0 / .18); transition: transform 480ms var(--ease-pop), background-color var(--d-base) var(--ease-out); }
+.dark .switch { background: var(--accent); } .dark .switch span { transform: translateX(0.7em); background: #FFF1DC; }
+
+.lamp { --s: min(49vw, 88svh, 860px); position: absolute; z-index: 1; right: calc(var(--s) * -.1); bottom: calc(var(--s) * -.13); width: var(--s); filter: hue-rotate(var(--hue)); transition: filter 500ms var(--ease-out); }
+.lamp img { width: 100%; height: auto; will-change: transform; transform: translate(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 12px)) rotate(calc(var(--a, 0) * 1deg)); }
+.lamp::before { content: ""; position: absolute; inset: -46%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 98 48 / .55), rgb(255 66 40 / .22) 42%, transparent 100%); opacity: 0; transition: opacity 600ms var(--ease-out); }
+.dark .lamp::before { opacity: 1; animation: warm 5s var(--ease-in-out) infinite; }
+.dark .lamp img { filter: brightness(1.14) saturate(1.08); }
+@keyframes warm { 50% { opacity: .78; } }
+
+.foot { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: end; gap: 24px clamp(32px, 5vw, 80px); }
+.foot .lead { max-width: 33ch; }
+fieldset { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0 0 0 -10px; }
+label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 99px; font-size: 1.0625rem; font-weight: 500; cursor: pointer; transition: background-color var(--d-fast) var(--ease-out); }
+label input { position: absolute; opacity: 0; inset: 0; cursor: pointer; } label span { width: 20px; height: 20px; border-radius: 50%; background: var(--c); }
+label:has(:checked) { background: var(--ground-3); } label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; } ::view-transition-new(root) { z-index: 2; }
+@media (hover: hover) and (pointer: fine) { .link:hover { background: var(--ink-2); } .pill:hover { width: 2.3em; } label:hover { background: var(--ground-2); } label:has(:checked):hover { background: var(--ground-3); } }
+@media (max-width: 760px) {
+  h1 { font-size: clamp(2.5rem, 13.8vw, 5.5rem); } main { padding-bottom: 28px; } main { overflow-x: clip; } .room { display: contents; } .lamp { --s: min(104vw, 60svh); position: relative; right: auto; bottom: auto; margin: 28px -34vw 20px auto; } main { grid-template-rows: auto auto auto; } .foot { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .switch span, .pill, .lamp, .lamp::before { transition: none; animation: none !important; } }

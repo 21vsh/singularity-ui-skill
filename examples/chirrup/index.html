@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirrup: a group chat that answers back</title>
+<meta name="description" content="Chirrup is a free group chat where every message is a small painted character. No ads, no read receipts.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="grain" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .96  0 0 0 -2.6 1.42" result="hi"/><feColorMatrix in="n" values="0 0 0 0 .1  0 0 0 0 .04  0 0 0 0 .02  2.4 0 0 0 -1.24" result="lo"/><feBlend in="hi" in2="SourceGraphic" mode="soft-light" result="x"/><feBlend in="lo" in2="x" mode="soft-light" result="y"/><feComposite in="y" in2="SourceAlpha" operator="in"/></filter>
+  <pattern id="paint" width="120" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="120" height="90" style="fill:var(--p1)"/><path d="M-10 18Q30 4 60 18T130 18M-10 63Q30 49 60 63T130 63" fill="none" stroke-width="13" style="stroke:var(--p2)"/><path d="M-10 40Q30 28 60 40T130 40" fill="none" stroke-width="5" style="stroke:var(--p3)"/></pattern>
+</defs></svg>
+
+<header class="top">
+  <a class="logo" href="#main" aria-label="Chirrup home"><img src="assets/mark.svg" alt="" width="34" height="34">Chirrup</a>
+  <nav aria-label="Main"><button type="button" data-open="stickers">Characters</button><button type="button" data-open="safety">Safety</button><button type="button" data-open="phones">Phones</button></nav>
+  <button type="button" class="brush" aria-label="Paint them another colour" title="Paint them another colour"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.6 11.9 6-7.2a1.4 1.4 0 0 0-2-2l-7.2 6"/><path d="M11.4 8.7 9 10.8a3 3 0 0 0-.6 3.8l1 1a3 3 0 0 0 3.800-.6l2.100-2.400z" /><path d="M8.300 14.500C5.500 14.300 4.600 16.600 4.500 18.400 4.400 19.900 3.400 20.700 2.500 21c3.800.9 8.200.1 8.300-4"/></svg></button>
+</header>
+
+<main id="main">
+  <h1><span class="one">Get <span class="loud"><span class="sr-only">loud</span><svg viewBox="0 0 330 122" aria-hidden="true"><g fill="none" stroke="url(#paint)" stroke-width="25" stroke-linecap="square" stroke-linejoin="round" filter="url(#grain)">
+        <path class="l" style="--i:0;--r:-7deg" d="M27 26 24 92 60 95"/><path class="l" style="--i:1;--r:6deg" d="M110 33C88 32 82 52 85 68S104 92 118 84 138 34 110 33Z"/><path class="l" style="--i:2;--r:-4deg" d="M158 28C156 62 158 88 180 88S204 58 202 24"/><path class="l" style="--i:3;--r:5deg" d="M229 30 233 90C262 90 277 74 274 56S252 30 229 30Z"/><path class="l" style="--i:4;--r:9deg" d="M314 20 308 64M305 97 304.4 98.4"/></g></svg></span></span> <span class="two">in the group chat</span></h1>
+  <div class="hold"><div class="stuff">
+      <img data-generated class="hand" src="assets/hand.webp" alt="A hand holding a phone" width="1024" height="1536" fetchpriority="high">
+      <div class="screen">
+        <div class="hello"><span class="hole" aria-hidden="true"></span><h2>Hello, trouble</h2><p>Two of your friends are already talking about lunch.</p></div>
+        <ol class="chat" aria-live="polite"></ol>
+        <button type="button" class="open" aria-expanded="false">Open</button>
+      </div>
+      <button type="button" class="pal a" aria-label="Poke the first bubble"><svg viewBox="-6 -6 250 226" aria-hidden="true"><defs><clipPath id="ca"><path d="M34 34Q36 14 56 13L196 6Q216 5 218 25L226 118Q228 138 208 141L98 152 66 206 58 156 46 156Q27 156 26 137Z"/></clipPath></defs>
+        <path class="side" transform="translate(-10 9)" d="M34 34Q36 14 56 13L196 6Q216 5 218 25L226 118Q228 138 208 141L98 152 66 206 58 156 46 156Q27 156 26 137Z"/>
+        <g filter="url(#grain)"><g clip-path="url(#ca)"><path class="face1" d="M0 0H240V220H0Z"/><path class="band" stroke-width="17" d="M100 -6C62 44 74 86 96 122S92 190 60 216"/><path class="band thin" stroke-width="9" d="M150 -4C120 40 70 62 14 74M-4 48C30 40 70 20 84 -8"/></g></g>
+        <g class="look" fill="none" stroke="#1D1B1A" stroke-width="6" stroke-linecap="round"><g class="eyes"><path d="M146 64q8 12 17 0M186 60q8 12 17 0"/></g><path class="mouth" d="M163 82q12 15 24-1"/></g></svg></button>
+      <button type="button" class="pal b" aria-label="Poke the second bubble"><svg viewBox="-2 -14 252 214" aria-hidden="true"><defs><clipPath id="cb"><path d="M60 8 170 40 206 4 204 54Q226 64 222 84L196 168Q190 186 170 180L40 138Q20 132 25 112L42 24Q46 4 60 8Z"/></clipPath></defs>
+        <path class="side" transform="translate(10 -6)" d="M60 8 170 40 206 4 204 54Q226 64 222 84L196 168Q190 186 170 180L40 138Q20 132 25 112L42 24Q46 4 60 8Z"/>
+        <g filter="url(#grain)"><g clip-path="url(#cb)"><path class="face1" d="M0 0H240V220H0Z"/><path class="band" stroke-width="17" d="M92 176C102 128 146 100 232 104"/><path class="band" stroke-width="13" d="M140 190C146 164 172 146 216 146M176 48C186 30 196 18 214 10"/></g></g>
+        <g class="look" fill="none" stroke="#14132B" stroke-width="6" stroke-linecap="round"><g class="eyes"><path stroke-width="13" d="M74 58v4M112 68v4"/></g><path class="mouth" d="M78 80q9 17 24 5"/></g></svg></button>
+      <svg class="shout" viewBox="0 0 400 150" fill="none" stroke-width="13" stroke-linecap="round" aria-hidden="true"><path style="stroke:var(--p2)" d="M46 122 8 104M64 74 34 42M108 44 96 8"/><path style="stroke:var(--b1)" d="M300 40 316 4M346 66 380 36M362 112 398 100"/></svg>
+  </div></div>
+  <div class="get">
+    <p class="lead">Every message arrives as a small painted character that talks, sulks and falls over.</p>
+    <a class="btn" href="mailto:hello@chirrup.example?subject=Send%20me%20the%20app">Get the app</a>
+  </div>
+</main>
+
+<dialog id="more" aria-labelledby="mt">
+  <form method="dialog"><h2 id="mt">About Chirrup</h2><button aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  <section id="stickers"><h3>Characters</h3><p>Pick a shape and two paints, and it is yours. It yawns when you have been quiet all day and jumps when someone says your name.</p></section>
+  <section id="safety"><h3>Safety</h3><p>Messages are encrypted from phone to phone. Nobody can add you to a group unless you say yes, and there are no read receipts to worry about.</p></section>
+  <section id="phones"><h3>Phones</h3><p>Runs on any phone from the last six years. The whole app is smaller than one holiday video.</p></section>
+</dialog>
+<script src="chirrup.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilday: one till for every way people pay</title>
+<meta name="description" content="Tilday takes cards at the counter, payment links by text and online orders in one balance.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#main" aria-label="Tilday home"><img src="assets/mark.svg" alt="" width="28" height="28">Tilday</a>
+  <a class="btn line" href="mailto:hello@tilday.example">Talk to sales</a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="t">
+    <div class="words">
+      <h1 id="t">One till for every way people pay</h1>
+      <p class="lead">Cards at the counter, links by text, orders online. It all lands in one balance and reaches your bank the next morning.</p>
+      <a class="btn gold" href="mailto:hello@tilday.example?subject=Open%20a%20till">Open a till <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="stage">
+      <img data-generated class="cards" src="assets/cards.webp" alt="" width="820" height="1438" data-depth="0.7" data-rotate="-1.5" fetchpriority="high">
+      <img data-generated class="coins" src="assets/coins.webp" alt="" width="820" height="1310" data-depth="-0.7" data-rotate="2" fetchpriority="high">
+      <div class="phone" role="group" aria-label="The Tilday app: today's takings, split by where they came from">
+        <div class="screen"><div class="ui">
+          <div class="status" aria-hidden="true"><b>9:41</b><span><svg width="18" height="13" viewBox="0 0 18 13" fill="currentColor"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/></svg><i class="ri-wifi-fill"></i><i class="ri-battery-fill"></i></span></div>
+          <div class="hello">
+            <span class="shop" aria-hidden="true"><i class="ri-store-2-fill"></i></span>
+            <p>Plum Street Bakery</p>
+            <button type="button" class="bell" aria-label="Notifications"><i class="ri-notification-3-line" aria-hidden="true"></i></button>
+          </div>
+          <p class="label">In the till today</p>
+          <p class="total"><span class="amount" aria-live="off">$2,318<small>.40</small></span></p>
+          <div class="stack" role="group" aria-label="Where it came from">
+            <button type="button" aria-expanded="true" class="s1"><span><i class="ri-store-3-line" aria-hidden="true"></i>Counter</span><b>$1,204.10</b><span class="d"><i>Payments<b>86</b></i><i>Average<b>$14.00</b></i><i>Fee<b>$19.27</b></i></span></button>
+            <button type="button" aria-expanded="false" class="s2"><span><i class="ri-shopping-bag-3-line" aria-hidden="true"></i>Online shop</span><b>$648.30</b><span class="d"><i>Payments<b>19</b></i><i>Average<b>$34.12</b></i><i>Fee<b>$10.37</b></i></span></button>
+            <button type="button" aria-expanded="false" class="s3"><span><i class="ri-message-3-line" aria-hidden="true"></i>Text links</span><b>$312.00</b><span class="d"><i>Payments<b>5</b></i><i>Average<b>$62.40</b></i><i>Fee<b>$4.99</b></i></span></button>
+            <button type="button" aria-expanded="false" class="s4"><span><i class="ri-tent-line" aria-hidden="true"></i>Saturday market</span><b>$154.00</b><span class="d"><i>Payments<b>11</b></i><i>Average<b>$14.00</b></i><i>Fee<b>$2.46</b></i></span></button>
+          </div>
+          <span class="home" aria-hidden="true"></span>
+        </div></div>
+      </div>
+      <p class="pop" aria-hidden="true"><i class="ri-check-line"></i><span>Counter</span><b>$6.80</b></p>
+    </div>
+  </section>
+
+</main>
+<script>
+{
+// Pointer drift is an extra: the page is complete without it (browsers block modules opened from disk).
+import("./assets/parallax.js").then(m => m.initParallax(document.querySelector(".hero"), { max: 26 })).catch(() => {});
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+requestAnimationFrame(() => document.documentElement.classList.add("ready"));
+
+// The stack: open one, the others tuck behind it.
+const stack = document.querySelector(".stack"), cards = [...stack.children];
+const lay = () => { let y = 0; cards.forEach(c => { c.style.setProperty("--y", y + "px"); y += c.getAttribute("aria-expanded") === "true" ? 250 : 84; }); };
+cards.forEach(c => c.addEventListener("click", () => { cards.forEach(o => o.setAttribute("aria-expanded", o === c)); lay(); })); lay();
+
+// A payment arrives every few seconds while the phone is on screen.
+const sales = [["Counter", 6.8, 0], ["Online shop", 24.5, 1], ["Text links", 40, 2], ["Counter", 11.25, 0], ["Saturday market", 9, 3]], money = [1204.1, 648.3, 312, 154];
+const fmt = n => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const amount = document.querySelector(".amount"), pop = document.querySelector(".pop"); let shown = 2318.4, k = 0, on = false;
+const show = n => { const [a, b] = fmt(n).split("."); amount.innerHTML = `$${a}<small>.${b}</small>`; };
+const roll = to => { const from = shown, t0 = performance.now(); const step = t => { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 4); show(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); else shown = to; }; requestAnimationFrame(step); };
+if (!still) { new IntersectionObserver(e => on = e[0].isIntersecting, { threshold: 0.3 }).observe(document.querySelector(".phone"));
+  setInterval(() => { if (!on || document.hidden) return; const [name, n, i] = sales[k++ % sales.length]; money[i] += n; roll(shown + n); cards[i].querySelector("b").textContent = "$" + fmt(money[i]);
+    pop.querySelector("span").textContent = name; pop.querySelector("b").textContent = "$" + fmt(n); pop.classList.add("in"); setTimeout(() => pop.classList.remove("in"), 2300); }, 4200); }
+}
+</script>
+</body>
+</html>

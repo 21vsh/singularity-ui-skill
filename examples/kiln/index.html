@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln: fire a file once, check it anywhere</title>
+<meta name="description" content="Kiln gives any file a fixed mark. If one letter changes, the mark changes too. The check runs in your browser.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200..500&display=swap">
+<link rel="stylesheet" href="assets/foundation.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#main" aria-label="Kiln home"><img src="assets/mark.svg" alt="" width="28" height="28">Kiln</a>
+  <a class="link" href="mailto:hello@kiln.example">Ask a question</a>
+</header>
+<main id="main">
+  <h1>Fire it once.<br>Check it anywhere.</h1>
+  <p class="lead">Kiln gives any file a mark that never changes. Edit one comma and the mark no longer matches.</p>
+  <div class="act">
+    <label class="btn"><input type="file" id="file">Fire a file</label>
+    <button class="btn dark" type="button" id="try">Try it with a word</button>
+  </div>
+  <p class="out" aria-live="polite">Your file stays on your computer.</p>
+</main>
+<script src="kiln.js"></script>
+</body>
+</html>

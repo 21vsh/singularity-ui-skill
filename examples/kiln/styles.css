@@ -1,0 +1,36 @@
+/* Kiln: black, and an arch of hanging bars whose tips glow. All the colour is heat. Geologica, light. */
+:root {
+  --palette: "kiln-mouth";
+  --ground: oklch(0.13 0.008 40);
+  --ground-2: oklch(0.2 0.014 40);
+  --ground-3: oklch(0.26 0.018 40);
+  --ink: oklch(0.97 0.01 70);
+  --ink-2: oklch(0.8 0.018 60);
+  --ink-3: oklch(0.7 0.02 55);
+  --accent: oklch(0.73 0.18 48);
+  --accent-ink: oklch(0.16 0.02 40);
+  --accent-text: oklch(0.8 0.14 60);
+  --focus: oklch(0.8 0.14 60);
+  --font-display-stack: "Geologica", ui-sans-serif, sans-serif;
+  --font-text-stack: "Geologica", ui-sans-serif, sans-serif;
+  --t-display: clamp(2.375rem, 0.9rem + 5vw, 6.5rem);
+  --w-display: 250;
+  --track-display: -0.05em;
+}
+html { scrollbar-gutter: auto; }
+body { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: clip; min-height: 100svh; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+header, main { position: relative; z-index: 1; }
+header { display: flex; justify-content: space-between; align-items: center; padding: clamp(16px, 2.2vw, 32px) clamp(20px, 3.6vw, 60px); }
+.logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.375rem; font-weight: 400; letter-spacing: -0.03em; }
+.link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: color-mix(in oklch, var(--ink) 40%, transparent); }
+main { align-self: end; text-align: center; padding: 0 20px clamp(36px, 8svh, 88px); }
+h1 { line-height: 1; }
+.lead { max-width: 44ch; margin: 24px auto 32px; font-weight: 300; }
+.act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 1.0625rem; font-weight: 450; cursor: pointer; transition: background-color var(--d-fast) var(--ease-out), transform var(--d-instant) var(--ease-out); }
+.btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .btn:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.btn.dark { background: var(--ground-3); color: var(--ink); }
+.out { min-height: 3.2em; margin: 24px auto 0; max-width: 60ch; font-size: 1rem; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.out b { font-weight: 450; color: var(--accent-text); letter-spacing: 0.02em; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: oklch(0.82 0.15 62); } .btn.dark:hover { background: oklch(0.33 0.022 40); } .link:hover { text-decoration-color: currentColor; } }

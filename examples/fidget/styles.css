@@ -1,0 +1,33 @@
+/* Fidget: lilac paper, aubergine lines, one moving part in red. Familjen Grotesk. */
+:root {
+  --palette: "lilac-aubergine";
+  --ground: oklch(0.865 0.062 312);
+  --ground-2: oklch(0.9 0.046 312);
+  --ground-3: oklch(0.8 0.08 312);
+  --ink: oklch(0.26 0.075 322);
+  --ink-2: oklch(0.37 0.075 320);
+  --ink-3: oklch(0.42 0.075 318);
+  --accent: #D92D20;
+  --accent-ink: oklch(1 0 0);
+  --accent-text: oklch(0.46 0.18 28);
+  --focus: oklch(0.26 0.075 322);
+  --font-display-stack: "Familjen Grotesk", ui-sans-serif, sans-serif;
+  --font-text-stack: "Familjen Grotesk", ui-sans-serif, sans-serif;
+  --t-display: clamp(3.25rem, 1.6rem + 4.3vw, 6.75rem);
+  --w-display: 500;
+  --track-display: -0.06em;
+  --part: #D92D20;
+}
+html { scrollbar-gutter: auto; }
+main { display: grid; grid-template-columns: minmax(300px, 27vw) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); min-height: 100svh; padding: clamp(20px, 2.6vw, 44px); }
+.side { display: flex; flex-direction: column; } .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+h1 { margin-top: clamp(28px, 6svh, 72px); line-height: .86; } .side .lead { min-height: 3.2em; margin-top: 28px; max-width: 26ch; color: var(--ink-2); }
+.set { margin-top: auto; display: grid; gap: 4px; font-size: 1.0625rem; font-weight: 500; } .set > label, fieldset { display: grid; grid-template-columns: 104px minmax(0, 1fr) 44px; align-items: center; gap: 12px; min-height: 48px; } output { text-align: right; font-variant-numeric: tabular-nums; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 2px; } legend { float: left; padding: 0; width: 104px; margin-right: 6px; } fieldset label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; } fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } fieldset i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); transition: transform var(--d-base) var(--ease-pop); } fieldset :checked + i { transform: scale(1.5); } fieldset :focus-visible + i { outline: 2px solid var(--focus); outline-offset: 4px; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; } input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 9px; background: var(--ink); } input[type="range"]::-moz-range-track { height: 3px; border-radius: 9px; background: var(--ink); } input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10.500px; border-radius: 50%; background: var(--ink); border: 5px solid var(--ground); box-sizing: content-box; margin-top: -15.500px; } input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--ink); }
+#set { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(132px, 1fr); gap: 4px; margin: -8px; }
+.im-host { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 22px); width: 100%; height: 100%; border-radius: 28px; font-size: 1.0625rem; font-weight: 500; color: var(--ink); transition: background-color var(--d-base) var(--ease-out), transform var(--d-instant) var(--ease-out); } .im-host:active { transform: scale(.97); } .im-host > span { color: var(--ink-3); transition: color var(--d-fast) var(--ease-out); }
+.im-host .im { width: clamp(56px, 5.4vw, 92px); height: auto; aspect-ratio: 1; } .im .a { stroke: var(--part); } .im .k * { fill: var(--ground); transition: fill var(--d-base) var(--ease-out); } .im-host.ok { background: var(--ink); color: var(--ground); } .im-host.ok > span { color: var(--ground); } .im-host.ok .a { stroke: var(--ground-3); } .im-host.ok .k * { fill: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .im-host:not(.ok):hover { background: var(--ground-2); } .im-host:not(.ok):hover > span { color: var(--ink); } .im-host:not(.ok):hover .k * { fill: var(--ground-2); } }
+@media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr); } .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: end; } .logo { grid-column: 1 / -1; } h1 { grid-row: 2 / 4; margin-top: 28px; } .side .lead { min-height: 0; margin: 0; } .set { margin-top: 12px; } }
+@media (max-width: 700px) { .side { display: flex; align-items: stretch; } .side .lead { margin-top: 20px; min-height: 3.2em; } #set { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 -8px; } }
