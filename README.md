@@ -121,7 +121,7 @@ Run `git pull` to get updates.
 To update later, run the install command again.
 
 **Used it as UI Guru?** This is the same skill with a new name. Remove the old copy first, so the two do not both run:
-`npx skills remove ui-guru`.
+`npx skills remove ui-guru`. If you added it as a plugin, uninstall the `ui-guru` plugin in your agent instead.
 
 ## Make it your default UI skill
 
@@ -170,21 +170,18 @@ You can see two before and after examples in [Previews](#previews).
 
 ## What you get
 
-```
-  01  ONE QUESTION     You choose: answer a few questions, or let it decide
-  02  ONE DESIGN       Colours, fonts and spacing that match on every screen
-  03  16 STYLES        Clean, magazine, dark, glass, playful, luxury and more
-  04  EVERY SCREEN     Websites, dashboards, apps, AI chat and phone screens
-  05  EVERY CASE       Empty, loading, error, very long text, small phones
-  06  MOVEMENT         Smooth animation and drag and drop
-  07  STAND-INS        Avatars, photos with credit, realistic device mockups
-  08  CHECKS           Finds design mistakes before you see them
-  09  SECOND LOOK      Goes over every page again and improves it
-  10  TIDY FILES       Puts each file in a sensible place
-  11  FIX IT ONCE      Change one thing, and it asks about the same thing
-                       on your other screens
-  12  FIRST LOOKS      Shows where visitors will likely look
-```
+- **One question first.** Answer a few questions, or let it decide.
+- **One design.** Colours, fonts and spacing that match on every screen.
+- **16 styles.** Clean, magazine, dark, glass, playful, luxury and more.
+- **Every screen.** Websites, dashboards, apps, AI chat and phone screens.
+- **Every case.** Empty, loading, error, very long text and small phones.
+- **Movement.** Smooth animation, and drag and drop.
+- **Stand-ins.** Avatars, photos with credit and realistic device mockups.
+- **Checks.** It finds design mistakes before you see them.
+- **A second look.** It goes over every page again and improves it.
+- **Tidy files.** Each file goes in a sensible place.
+- **Fix it once.** Change one thing, and it asks about the same thing on your other screens.
+- **First looks.** It shows where visitors will likely look.
 
 ## What the checks catch
 
@@ -209,21 +206,16 @@ font pairing and a page layout. It skips what your last sites used, so they do n
 
 Just ask in plain words. For example:
 
-```
-Build a landing page for my ceramics studio
-Redesign our dashboard, it looks boring
-Make four welcome screens for our fitness app
-This pricing page looks AI-made. Fix it
-Show our app on a phone and a laptop
-```
+- "Build a landing page for my ceramics studio"
+- "Redesign our dashboard, it looks boring"
+- "Make four welcome screens for our fitness app"
+- "This pricing page looks AI-made. Fix it"
+- "Show our app on a phone and a laptop"
 
-It starts by asking one question:
+It starts by asking how you want to work:
 
-```
-How do you want to work?
-  1. Manual control   you answer a few questions first
-  2. Select best      it decides, shows you the plan, then builds
-```
+1. **Manual control:** you answer a few questions first.
+2. **Select best:** it decides, shows you the plan, then builds.
 
 ## FAQ
 

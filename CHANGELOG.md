@@ -5,7 +5,7 @@
 **UI Guru is now Singularity UI.**
 
 - The skill is called `singularity-ui` and the repo is `vi-shaal/singularity-ui-skill`. Remove the old copy with
-  `npx skills remove ui-guru`, then install the new one, so the two do not both run.
+  `npx skills remove ui-guru` (or uninstall the `ui-guru` plugin), then install the new one, so the two do not both run.
 - Project memory moves from `.ui-guru/` to `.singularity-ui/`. The skill renames an old folder when it finds one.
 - In `smooth-scroll.js`, `window.uiGuruScroll` is now `window.singularityScroll`, and the `ui-guru:lock` and
   `ui-guru:unlock` events are `singularity-ui:lock` and `singularity-ui:unlock`.
