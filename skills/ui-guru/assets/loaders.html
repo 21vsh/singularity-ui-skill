@@ -14,6 +14,24 @@
 <link rel="stylesheet" href="loaders.css">
 <style>
   :root {
+    --palette: "white-forest";
+    --ground: oklch(0.99 0.002 150);
+    --ground-2: oklch(0.955 0.003 155);
+    --ground-3: oklch(0.92 0.003 155);
+    --ink: oklch(0.21 0.015 155);
+    --ink-2: oklch(0.428 0.011 155);
+    --ink-3: oklch(0.522 0.01 155);
+    --line: color-mix(in oklch, var(--ink) 11%, transparent);
+    --line-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+    --accent: oklch(0.46 0.11 152);
+    --accent-hover: oklch(0.41 0.108 152);
+    --accent-text: oklch(0.46 0.11 152);
+    --accent-ink: oklch(0.99 0 0);
+    --focus: oklch(0.46 0.11 152);
+    --positive: oklch(0.51 0.126 155);
+    --negative: oklch(0.55 0.2 25);
+    --warning: oklch(0.53 0.112 75);
+    color-scheme: light;
     --font-display-stack: "Geist", ui-sans-serif, sans-serif;
     --font-text-stack: "Geist", ui-sans-serif, sans-serif;
     --font-mono-stack: "Geist Mono", ui-monospace, monospace;

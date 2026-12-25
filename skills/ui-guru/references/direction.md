@@ -29,14 +29,14 @@ means you picked the wrong style.
 
 ## 3. Pick the style
 
-Use the table in `styles/index.md`. Rules:
+`scripts/decide.py` deals it from the styles that suit the trade; the table in `styles/index.md` is for changing
+it with a reason. Rules:
 
 - Pick one primary style. You may borrow one element from a second style (for example Swiss
   Minimal with Editorial Warm's serif italic accent word); write the borrowed element down.
 - Never two "ornament 4+" styles mixed (glass + grain + 3D objects = noise).
 - The style is chosen by audience and feeling first, by what is trendy never.
-- If `.ui-guru/history.json` exists, do not repeat the previous build's style + fonts + accent
-  combination.
+- `decide.py` keeps `.ui-guru/history.json` and avoids the last builds' style, palette, faces, hero and rhythm.
 
 ## 4. What makes a direction memorable (one per site, named in the plan)
 
@@ -54,10 +54,10 @@ Two signature moves fight. Zero signature moves is a template.
 
 | Feeling | Type | Colour | Shape | Motion |
 |---|---|---|---|---|
-| Trust | grotesk or neo-grotesk, medium weight, tight headings | neutral ground, one deep accent | small radius 6 to 10, hairlines | fast, short, ease-out, little travel |
-| Energy | wide or heavy display, big sizes | saturated accent or colour fields | big radius or sharp + bold | springy (bounce 0.1 to 0.25), pointer effects |
-| Warmth | serif or humanist sans, softer weights | warm neutrals, earthy or food colours | soft radius 12 to 20 or square photographs | slower (300 to 600ms), gentle fades, Lenis |
-| Awe | high-contrast serif or extended display | near monochrome, deep grounds | sharp or pill, generous space | slow reveals (600 to 1200ms), few moving parts |
+| Trust | grotesk or neo-grotesk, medium weight, tight headings | a white, tint or deep palette with a grounded accent; not blue by reflex | small radius 6 to 10, hairlines | fast, short, ease-out, little travel |
+| Energy | wide or heavy display, big sizes | a field or night palette | big radius or sharp + bold | springy (bounce 0.1 to 0.25), pointer effects |
+| Warmth | serif or humanist sans, softer weights | a tint or a warm deep palette (sage, oxblood, clay) | soft radius 12 to 20 or square photographs | slower (300 to 600ms), gentle fades, Lenis |
+| Awe | high-contrast serif or extended display | a deep or night palette, accent almost unused | sharp or pill, generous space | slow reveals (600 to 1200ms), few moving parts |
 
 ## 6. Write the plan (before code)
 
@@ -66,6 +66,8 @@ Kind: <software | product | service | place | editorial | portfolio | store>
 Feeling / tone: <..> / <..>
 Style: <primary> (+ <borrowed element> from <second style>)
 Dials: contrast <n> colour <n> density <n> motion <n> ornament <n>
+Palette: <name> (<kind>): <why it fits this client>
+Rhythm: <name>: <which sections change ground>
 Signature move: <one>
 Hero: <composition> + <effect>
 Sections: <id: one idea, its visual>, ...

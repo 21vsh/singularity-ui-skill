@@ -64,7 +64,7 @@ match the logo's angle).
    the font → round caps; sharp grotesk or mono → square caps are allowed.
 2. **Match the voice.** Exact and technical → precise 1.5px line, square-ish corners. Warm →
    rounded caps, soft corners, duotone tiles. Playful → 2px rounded or solid two-colour. Luxury →
-   almost none, hairline 1px. Developer → line icons at 16px next to mono labels.
+   almost none, hairline 1px. Developer → line icons at 16px next to 13px labels.
 3. **Check coverage.** List every icon the screens need first; pick a set that has them all, or
    plan to draw the gaps to section 1.
 4. **Decide the state rule.** Line at rest, solid when selected (or fill axis on a variable set).
@@ -72,8 +72,10 @@ match the logo's angle).
 
 ## 4. Not allowed
 
-- **react-icons** (a grab-bag of mixed sets that leads to mixed styles and big bundles).
-- Mixing two libraries on one page (brand logos excepted). `ui_lint.py`: `icon-mix`.
+- Mixing two libraries on one page (brand logos excepted). `ui_lint.py`: `icon-mix`. With
+  **react-icons**, each pack is one library: use `react-icons/pi` or `react-icons/lu` or
+  `react-icons/tb` for the whole page, never two of them. Import single icons so the bundle stays
+  small. react-icons is allowed; so is any other large set (Iconify and similar).
 - Mixing stroke widths across icons on one page. `ui_lint.py`: `icon-stroke-mix` (inline 24-grid
   SVGs).
 - Emoji as icons or bullets, and 3D emoji or 3D icon packs as interface icons.

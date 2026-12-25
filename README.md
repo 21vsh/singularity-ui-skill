@@ -129,7 +129,7 @@ You can see two before and after examples in [Previews](#previews).
 
 ## Previews
 
-<img src="assets/readme/cover.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Orrery app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
+<img src="assets/readme/cover.webp" alt="Six builds: Relay developer tool, Atelier Noor studio site, Pocket Garden home app, Sundial mobile app, Corvo AI product and Fernpay iOS app" width="100%">
 
 <img src="assets/readme/kit-market.gif" alt="Print market in motion: the chart switches from week to month, a heart pops, a bid rolls from $420 to $440, Follow turns to Following, an upload finishes and the sold card and earnings update" width="100%">
 
@@ -171,17 +171,20 @@ You can see two before and after examples in [Previews](#previews).
 
 | Check | What it finds |
 |---|---|
-| `ui_lint.py` | Signs of a generic AI design, such as gradient text, cream backgrounds or emoji used as icons. Buttons that are hard to use. |
+| `ui_lint.py` | Signs of a generic AI design, such as gradient text, cream backgrounds, the usual blue, numbers above headings or code fonts used for decoration. Buttons that are hard to use. |
 | `copy_lint.py` | Empty marketing words, such as "unlock" and "seamless". Text in all capitals. |
 | `contrast.py` | Text that is too faint to read. |
 | `design_audit.py` | Too many fonts, sizes, corner shapes or colours. Uneven spacing. |
-| `layout_probe.py` | Pages that scroll sideways or get squeezed on a phone. |
+| `layout_probe.py` | Pages that scroll sideways or get squeezed on a phone. Product windows that are not 4:3 or sit half empty. |
 | `project_map.py` | Broken links, missing images and files in the wrong place. |
 | `attention_map.py` | A main button that people may miss, or two buttons fighting for attention. |
 | `snap.py` | Takes desktop and phone screenshots, so the agent can see its work. |
 | `check.py` | Runs the checks together and says what it could not check. |
 
 The checks run on your computer. They need no account.
+
+Before any of that, `decide.py` picks the look: a style, a named colour palette made for the kind of business, a
+font pairing and a page layout. It skips what your last sites used, so they do not all look alike.
 
 ## Use
 

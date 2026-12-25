@@ -21,6 +21,8 @@ with one material colour, slow fades, photographs that breathe. Dials C4 Co1 D1 
   generous line height 1.7, small labels 11 to 12px.
 
 ## Colour
+Takes these grounds: white, night, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.985 0.004 80) /* white */ or oklch(0.14 0.004 80) /* night */;
 --ink: oklch(0.15 0.004 80); --ink-2: oklch(0.45 0.006 80); --line: oklch(0.15 0.004 80 / 0.12);

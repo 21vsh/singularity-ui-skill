@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-temper="crisp">
+<html lang="en" data-temper="crisp">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,26 @@
 <link rel="stylesheet" href="drag.css">
 <style>
   :root {
+    --palette: "lampblack-seafoam";
+    --ground: oklch(0.16 0.006 190);
+    --ground-2: oklch(0.196 0.006 190);
+    --ground-3: oklch(0.233 0.006 190);
+    --ink: oklch(0.97 0.004 190);
+    --ink-2: oklch(0.743 0.005 190);
+    --ink-3: oklch(0.646 0.005 190);
+    --line: color-mix(in oklch, var(--ink) 12%, transparent);
+    --line-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+    --accent: oklch(0.86 0.1 175);
+    --accent-hover: oklch(0.91 0.1 175);
+    --accent-text: oklch(0.86 0.1 175);
+    --accent-ink: oklch(0.17 0.03 175);
+    --focus: oklch(0.86 0.1 175);
+    --positive: oklch(0.59 0.14 155);
+    --negative: oklch(0.63 0.2 25);
+    --warning: oklch(0.62 0.13 75);
+    --shadow-float: 0 8px 24px -4px oklch(0 0 0 / 0.45);
+    --shadow-pop: 0 24px 56px -12px oklch(0 0 0 / 0.6);
+    color-scheme: dark;
     --font-display-stack: "Geist", ui-sans-serif, sans-serif;
     --font-text-stack: "Geist", ui-sans-serif, sans-serif;
     --font-mono-stack: "Geist Mono", ui-monospace, monospace;
@@ -84,7 +104,7 @@
   .col { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: 10px; padding: 12px; border-radius: var(--r-lg); background: var(--ground-2); border: var(--hair) solid var(--line); min-height: 220px; }
   .col-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; }
   .col-head h3 { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
-  .count { font: 500 12px var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .count { font: 500 12px var(--font-text); color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .cards { display: grid; align-content: start; gap: 8px; min-height: 96px; list-style: none; padding: 0; margin: 0; }
   .card {
     position: relative; display: grid; gap: 10px;
@@ -94,7 +114,7 @@
   .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .card-title { font-size: 14px; font-weight: 500; line-height: 1.35; }
   .card-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .tag, .when { height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: var(--r-pill); font: 500 11.5px var(--font-mono); border: var(--hair) solid var(--line); color: var(--ink-2); }
+  .tag, .when { height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: var(--r-pill); font: 500 11.5px var(--font-text); border: var(--hair) solid var(--line); color: var(--ink-2); }
   .when { color: var(--ink); }
   .card .more { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; min-width: 30px; }
   .drop-hint { place-self: center; font-size: 13px; color: var(--ink-3); padding: 24px 0; }
@@ -118,11 +138,11 @@
   /* ---------- calendar ---------- */
   .weekdays, .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .weekdays { border: var(--hair) solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
-  .weekdays span { padding: 10px; font: 500 11.5px var(--font-mono); color: var(--ink-3); text-align: center; }
+  .weekdays span { padding: 10px; font: 500 11.5px var(--font-text); color: var(--ink-3); text-align: center; }
   .month { border: var(--hair) solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); overflow: clip; }
   .day { min-height: 104px; padding: 8px; display: grid; grid-template-rows: auto 1fr; gap: 6px; border-top: var(--hair) solid var(--line); border-left: var(--hair) solid var(--line); }
   .day:nth-child(7n + 1) { border-left: 0; }
-  .num { font: 500 12px var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .num { font: 500 12px var(--font-text); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .day.is-out .num { color: var(--ink-3); opacity: 0.6; }
   .day.is-today .num { color: var(--accent-text); }
   .day .full { display: none; }
@@ -150,7 +170,7 @@
   .step:last-child { border-bottom-color: transparent; }
   .step:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
   .step:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
-  .step .n { font: 500 12px var(--font-mono); color: var(--ink-3); width: 1.5em; font-variant-numeric: tabular-nums; }
+  .step .n { font: 500 12px var(--font-text); color: var(--ink-3); width: 1.5em; font-variant-numeric: tabular-nums; }
   .step span:last-child { font-size: 14px; }
   .drag-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 

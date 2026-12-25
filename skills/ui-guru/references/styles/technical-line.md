@@ -10,18 +10,20 @@ Dials C3 Co1 D3 M3 O3.
 - An isometric line figure (stacked layers, a server, a device) on a faint isometric grid floor,
   lines that brighten or lift toward the pointer.
 - A dotted world map or dotted silhouette (photo converted to dots) with a few lit points.
-- Figure numbering in mono ("FIG 0.2") and spec tables ruled in hairlines.
+- Spec tables ruled in hairlines, figures in tabular numbers.
 - Halftone / dither texture on one hero visual.
 
 ## Type
-- **Families: one grotesk + one mono (mono is visible here).**
+- **Families: one grotesk; a mono only for real code and commands.**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Geist + Geist Mono**, **IBM Plex Sans + IBM Plex Mono**, **Switzer + Martian Mono**,
   **Hanken Grotesk + JetBrains Mono**, **Space Grotesk is overused: avoid**.
 - Paid upgrades: Söhne + Söhne Mono, ABC Diatype Semi-Mono, GT America Mono, Berkeley Mono.
-- Display 40 to 56px (smaller than other styles: the drawing is the hero), weight 500,
-  tracking -0.03em. Mono labels 11 to 12px.
+- Display 40 to 56px (smaller than other styles: the drawing is the hero), weight 600,
+  tracking -0.03em. Labels 12 to 13px in the grotesk.
 
 ## Colour
+Takes these grounds: white, tint, night, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Light: ground oklch(0.995 0 0), ink oklch(0.16 0 0), lines oklch(0.16 0 0 / 0.22) for drawings,
 grid oklch(0.16 0 0 / 0.06). Dark variant: ground oklch(0.12 0 0), lines oklch(1 0 0 / 0.35).
 Accent: one signal colour for lit points (oklch(0.88 0.17 95) yellow, or oklch(0.7 0.14 220) cyan).

@@ -13,7 +13,7 @@ crisp white type, a product frame tilted in perspective catching the glow. Dials
 - A copyable install command next to the primary button.
 
 ## Type
-- **Families: one sans + one mono.**
+- **Families: one sans; a mono only for code.**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Satoshi + Geist Mono**, **General Sans + JetBrains Mono**, **Bricolage Grotesque**
   (optical sizes, characterful) **+ Fragment Mono**, **Onest + Martian Mono**.
 - Paid upgrades: Aeonik (CoType), PP Neue Montreal, GT Walsheim + GT America Mono.
@@ -21,6 +21,8 @@ crisp white type, a product frame tilted in perspective catching the glow. Dials
   400, 85% white. Body below the hero (on white) 16 to 17px.
 
 ## Colour
+Takes these grounds: night, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground-top: oklch(0.16 0.02 50);   --ember: oklch(0.68 0.2 45);  --sun: oklch(0.78 0.16 65);
 --paper: oklch(0.99 0.003 75);        --ink-on-dark: oklch(0.98 0.01 70);

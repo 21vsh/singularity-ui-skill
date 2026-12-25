@@ -52,8 +52,8 @@ one model.
 | Tablet | 1024 × 1366 (portrait) or 1180 × 820 | 4 : 3 or 1.52 : 1 slim | 30 to 40 | 14 to 16 | front camera centred on the long top edge in landscape, keys on the top edge |
 | Laptop | 1512 × 982 | lid 16 : 10 | lid 18, screen 6 | 12 sides, 20 bottom | camera notch or dot centred top; base 116% of lid width, 16 tall, finger notch 16% wide in the middle |
 | Desktop display | 1920 × 1080 or 2560 × 1440 | 16 : 9 | 10 to 14 | 10 to 14, uniform | neck and foot centred; foot 30% of screen width |
-| Browser window | page at 1440 × 900 | 16 : 10 | 12 | none | 40px bar: three neutral 10px dots (colour only in playful styles), an address pill 24 tall up to 360 wide, a 1px hairline under the bar |
-| App window | 1280 × 800 | 16 : 10 | 12 | none | 36px title bar, centred title, sidebar slot |
+| Browser window | page at 1200 × 900 | **4 : 3** on landing pages (`hero.md` §2b) | 12 | none | 40px bar: three neutral 10px dots (colour only in playful styles), an address pill 24 tall up to 360 wide, a 1px hairline under the bar |
+| App window | 1200 × 900 | **4 : 3** on landing pages | 12 | none | 36px title bar, centred title, sidebar slot |
 | Watch | 205 × 251 | 0.82 : 1 | 34% of width | 6% | crown on the right, upper third |
 
 - The status bar on a phone screen is 54px tall (island phones) with the time on the left and
@@ -78,7 +78,7 @@ A frame on a blank page reads as a diagram; a frame in a scene reads as a produc
 
 | Composition | How |
 |---|---|
-| Single framed screen | browser frame, full container width, slight perspective that settles flat on scroll |
+| Single framed screen | 4:3 browser frame, 8 to 10 columns, slight perspective that settles flat on scroll |
 | Laptop + phone | phone overlapping the laptop's lower right edge at 30 to 35% of the laptop width |
 | Phone row | 3 to 5 phones showing a flow left to right, the middle one raised 24px |
 | Floating fragments | main screen plus 2 to 3 cards (a notification, a chart, a comment) outside its edges |

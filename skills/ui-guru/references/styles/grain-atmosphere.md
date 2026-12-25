@@ -37,6 +37,8 @@ Animate the field slowly (30 to 60s loops of position) or with the pointer; neve
 - Display 48 to 80px, weight 300 to 400, tracking -0.02em. Few words: a headline is 2 to 6 words.
 
 ## Colour
+Takes these grounds: deep, field, night. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Fields from the brand or the mood: dusk (amber + teal + violet-blue), ember (orange + brown),
 ocean (blue + cyan). Ink oklch(0.97 0.01 80). Lines oklch(1 0 0 / 0.5) at 1px.
 

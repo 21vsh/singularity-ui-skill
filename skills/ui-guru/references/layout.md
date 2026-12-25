@@ -54,8 +54,20 @@ Never repeat the same shape twice in a row. Pick from:
 9. Table: comparison or specs, ruled with hairlines.
 10. Gallery / masonry: images or work, captions under.
 
-Feature sections: a title, a subtitle (one or two sentences), then the content (house rule 1).
-No eyebrow above the title.
+Feature sections: a title, then the content (house rule 1). No eyebrow or number above the title, no subtitle
+that only repeats it.
+
+**Section rhythm** (dealt by `decide.py`; colour groups the page, lines do not):
+
+| Rhythm | Grounds |
+|---|---|
+| pairs | two neighbouring sections share `--ground-2`, the next two are back on `--ground` |
+| one-band | one section mid-page on `[data-band]`, edge to edge |
+| colour-close | one ground until the closing call and footer, which share `[data-band]` |
+| open | one ground; space and a change of shape separate sections |
+
+**A row of feature cards** is one recipe: a panel on `--ground-2` holding a real part of the product, then the
+heading, then one short paragraph. Every panel in the row has the same ratio (4:3 or 16:10) and the headings share a line.
 
 ## 4. Borders: hairlines, never rings
 

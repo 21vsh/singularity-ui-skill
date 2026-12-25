@@ -13,7 +13,7 @@ that drift with the pointer, colour used like a stage light. Confident and fun. 
 - Braces, brackets or arrows as graphic devices around the tagline.
 
 ## Type
-- **Families: one display (often the only family) + optional mono.**
+- **Families: one display (often the only family) + a calm text sans.**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Clash Display**, **Cabinet Grotesk**, **Satoshi Black**, **Supreme**, **Panchang**,
   **Unbounded**, **Syne** (extra bold), **Archivo** (variable width, Expanded), **Big Shoulders
   Display** (condensed), **Bricolage Grotesque**.
@@ -23,6 +23,8 @@ that drift with the pointer, colour used like a stage light. Confident and fun. 
   Body 16 to 18px, weight 400 to 500.
 
 ## Colour
+Takes these grounds: night, field, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Dark stage + white ink + one electric accent (or the reverse):
 ```
 --ground: oklch(0.15 0.008 150); --ink: oklch(0.98 0.004 100) /* white */;
@@ -38,7 +40,7 @@ for media cards. No shadows except under 3D objects (soft, coloured).
 ## Layout and hero
 Full-viewport hero, headline spanning the width; tagline bottom-left in a bracket device, CTA
 bottom-right; announcement bar at the top in the accent colour. Sections: scroll scenes (pinned
-with `position: sticky`), big numbered showcases, a showcase grid of videos that play on hover.
+with `position: sticky`), big showcases, a showcase grid of videos that play on hover.
 
 ## Imagery and placeholders
 3D objects (Spline or Three.js, or pre-rendered PNG/WebM with transparency), short looping videos,

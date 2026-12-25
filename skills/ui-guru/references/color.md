@@ -2,6 +2,33 @@
 
 Colour gives the mood and shows what can be clicked. Fewer colours, chosen precisely, look expensive.
 
+## 0. How the palette is decided
+
+"Light or dark?" is the wrong question. Asked that way, every site ends up near-white with one blue, or
+near-black with one blue. Decide in this order instead:
+
+1. **The client's own colour**, when there is one: `decide.py "<brief>" --brand "#hex"`. It becomes the accent, on
+   a ground that lets it speak.
+2. **Otherwise the deal:** `decide.py "<brief>"`. It maps the brief to a trade (developer tool, clinic, bakery...),
+   keeps the palettes made for that trade that suit the style, and draws one the last builds did not use.
+3. **One sentence of reason**, about this client: what in their work, material or place the ground and the accent
+   answer. A reason that would fit any company is no reason; write a better one or `--again`.
+
+| Kind of ground | What it is | Works for |
+|---|---|---|
+| deep | a dark with a hue you can name: fir, harbour, aubergine | software, AI, media, evening trades |
+| night | near-black, neutral, one live accent | tools, studios, games |
+| white | clean near-white, one accent with a reason | finance, health, retail |
+| tint | a light colour you can name: sage, sky, silver | wellness, food, education, calm software |
+| field | the page itself is a saturated colour | events, consumer, brands, bold launches |
+
+- The accent is small: buttons, one mark, one detail in the product. The ground does the talking.
+- `--ground-2` and `--ground-3` are steps of the same hue, so section pairs read as one family.
+- `[data-band]` is the palette's opposite field for one full-width section. Every role flips with it, so any
+  component works inside it unchanged.
+- One palette per site, whether it is light or dark. See section 5 for when a switch is allowed.
+- A style file's own colour values are an example of its mood; the dealt palette replaces them.
+
 ## 1. Work in OKLCH
 
 - Write every token in `oklch(L C H)`: L is lightness (0 to 1), C is chroma (0 to about 0.37),
@@ -17,6 +44,7 @@ Colour gives the mood and shows what can be clicked. Fewer colours, chosen preci
 | `--ground` | page background | never pure #fff on warm styles, never pure #000 on dark (use 0.12 to 0.16 L) |
 | `--ground-2` | raised surface, alternate section, input fill | 2 to 4 L steps from ground |
 | `--ground-3` | hover fill on rows and ghost buttons | 1 to 2 L steps beyond ground-2 |
+| `--raised` | a product window, a card on a tinted or coloured page | lighter than ground on light pages, `--ground-2` on dark ones |
 | `--ink` | headings and body | 15:1 or more on ground for body comfort; never pure black on white for long reading (use 0.15 to 0.2 L) |
 | `--ink-2` | secondary text, second tone of two-tone headings | 4.5:1 minimum |
 | `--ink-3` | captions, dates, meta, placeholders | 4.5:1 like all text (only disabled controls are exempt); 3:1 is for icons and boundaries, not words |
@@ -31,16 +59,18 @@ Colour gives the mood and shows what can be clicked. Fewer colours, chosen preci
 
 ```css
 :root {
-  --ground: oklch(0.985 0.002 90);
-  --ground-2: oklch(0.965 0.003 90);
-  --ground-3: oklch(0.94 0.004 90);
-  --ink: oklch(0.18 0.01 260);
-  --ink-2: oklch(0.45 0.01 260);
-  --ink-3: oklch(0.52 0.01 260);
+  /* the shape of a dealt block (fir-citron), not a default to copy */
+  --palette: "fir-citron";
+  --ground: oklch(0.235 0.045 158);
+  --ground-2: oklch(0.268 0.044 158);
+  --ground-3: oklch(0.301 0.042 158);
+  --ink: oklch(0.97 0.012 140);
+  --ink-2: oklch(0.764 0.021 140);
+  --ink-3: oklch(0.676 0.025 140);
   --line: color-mix(in oklch, var(--ink) 10%, transparent);
   --line-strong: color-mix(in oklch, var(--ink) 22%, transparent);
-  --accent: oklch(0.55 0.2 255);
-  --accent-ink: oklch(0.99 0 0);
+  --accent: oklch(0.9 0.16 112);
+  --accent-ink: oklch(0.17 0.03 112);
   --focus: var(--accent);
 }
 ```
@@ -70,11 +100,14 @@ Colour gives the mood and shows what can be clicked. Fewer colours, chosen preci
 - Accent text on ground must reach 4.5:1; if the brand colour cannot, use it for fills with
   `--accent-ink` on top and a darker shade (`--accent-text`) for links.
 - Picking an accent with taste: avoid the default AI hues (violet 280 to 300 at high chroma with
-  blue gradients, Tailwind indigo-500, emerald-500 everywhere). Good starting hues: ink blue 255,
-  signal orange 45, terracotta 35, moss 130, cobalt 265, vermilion 30, ochre 80, teal 195, plum 340.
+  blue gradients, Tailwind indigo-500, emerald-500 everywhere, and the "trust" blue around hue 255).
+  Deal it (section 0) rather than naming the first hue that comes to mind.
   Violet is fine when the style or brand wants it; it is just never the default.
 
-## 5. Dark mode
+## 5. Dark grounds, and theme switches
+
+- **No second theme unless asked.** A marketing site has one palette. Add a switch only when the user asks, or for
+  an app people keep open for hours. A dark theme nobody can turn on is dead code (`theme-unasked`).
 
 - Dark is its own palette, not inverted light. Ground 0.12 to 0.16 L with a little hue; raised
   surfaces get lighter (0.17, 0.20, 0.23), not shadowed.
@@ -83,7 +116,7 @@ Colour gives the mood and shows what can be clicked. Fewer colours, chosen preci
 - Images: lower brightness a touch (`filter: brightness(0.92)`) only if they glare.
 - `color-scheme: dark` on `:root` so scrollbars and form controls follow.
 - Theme switch: `next-themes` in React; in plain HTML a `data-theme` attribute set before paint
-  (inline script in `<head>`) to stop the flash. Respect `prefers-color-scheme` by default.
+  (inline script in `<head>`) to stop the flash. Respect `prefers-color-scheme` when there is a switch.
 - Shadows on dark need more opacity and a 1px top highlight (`inset 0 1px 0 oklch(1 0 0 / 0.06)`)
   on floating layers only.
 

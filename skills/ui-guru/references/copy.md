@@ -7,8 +7,11 @@ there is to say. Plain, specific, in the client's voice; never the model's house
 
 - **No eyebrow labels.** Never a small kicker, tag, number or tracked capital label above a heading
   ("FEATURES", "Why us", "01 / Process", "Write."). Each section is one heading, then its text.
-- **Features section:** a title, a subtitle (one or two sentences), then the content. Nothing above
-  the title.
+- **No numbers above headings either:** "01", "02", "Step 1". Not on features, not on a how-it-works. Where order
+  matters, use an `<ol>` and let the layout or a connecting line show it.
+- **No sub-descriptions by habit.** A section is a heading and its content. Add one sentence only when it carries a
+  fact the heading and the visual do not. Test: delete it; if nothing is lost, it stays deleted.
+- **Nothing under a button and no caption under a visual.** A placeholder is marked inside itself, not below.
 - Heading shapes that work (vary them on one page):
   - A plain sentence that says the point: "Your invoices, sent the day the job is done."
   - A verb and the thing: "Track every order from kiln to doorstep."
@@ -23,7 +26,8 @@ there is to say. Plain, specific, in the client's voice; never the model's house
 
 ## 2. Body, subtitles, microcopy
 
-- Subtitles say what the reader gets and how, in one or two sentences, max 56ch per line.
+- A subtitle that earns its place says what the reader gets and how, in one sentence, max 56ch per line.
+- A feature is a heading, one short paragraph and its visual. No bullet list repeating the paragraph.
 - One idea per paragraph; 1 to 3 sentences in marketing sections.
 - Concrete nouns and numbers from the brief. If the brief lacks the fact, write a plainer line,
   never an invented specific.

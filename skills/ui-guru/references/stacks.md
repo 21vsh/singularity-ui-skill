@@ -68,7 +68,7 @@ Folder tree: `project-structure.md` section 2.
   download woff2 into `app/fonts/` and use `next/font/local`. Expose them as CSS variables.
 - Motion: `npm i motion`, `import { motion } from "motion/react"` in client components only.
 - Lenis: `components/smooth-scroll.tsx` (see smooth-scroll.md), in the marketing layout only.
-- Theme: `next-themes` with `attribute="class"` (or `data-theme`), `disableTransitionOnChange`.
+- Theme switch, only if asked for: `next-themes` with `attribute="class"` (or `data-theme`), `disableTransitionOnChange`.
 - Images: `next/image` with `sizes`, `priority` on the hero image only.
 - Metadata API for title, description, Open Graph; `app/icon.svg` for the favicon.
 - Keep pages as Server Components; mark only interactive leaves `"use client"`.
@@ -115,7 +115,7 @@ Transitions via the router's support or `document.startViewTransition`.
 | Avatars | DiceBear (`@dicebear/core` + `@dicebear/styles`) | MIT code, per-style art licences |
 | Font fallbacks | fontaine (or next/font built-in) | MIT |
 
-Never: react-icons, moment.js (use `Intl`), full lodash, jQuery, Bootstrap or Material UI for a
+Never: moment.js (use `Intl`), full lodash, jQuery, Bootstrap or Material UI for a
 custom look, animate.css, AOS (use Motion `inView` or IntersectionObserver), particles.js.
 
 ## 7. Code habits

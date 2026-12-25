@@ -30,8 +30,10 @@ SKIP_DIRS = {"node_modules", "dist", "build", ".next", ".nuxt", ".svelte-kit", "
 
 # (id, level, regex, message). Regexes run on one line of visible text at a time, case-insensitive.
 RULES: list[tuple[str, str, str, str]] = [
-    ("placeholder", "ERROR", r"\blorem ipsum\b|\bdolor sit amet\b|\[(?:x|name|company|insert[^\]]*)\]|\bcard title\b|\byour (?:title|headline|text) here\b|\bplaceholder text\b",
+    ("placeholder", "ERROR", r"\blorem ipsum\b|\bdolor sit amet\b|\[(?:x|insert[^\]]*)\]|\bcard title\b|\byour (?:title|headline|text) here\b|\bplaceholder text\b",
      "placeholder text left in the page; write the real line"),
+    ("open-placeholder", "WARN", r"\[[A-Za-z][^\]]{2,}\]",
+     "a marked placeholder is still open (a quote, a name): fine while the client owes it, and it goes in the report"),
     ("fake-number", "ERROR", r"\b(?:123,456|12,345|1,234,567|000-0000|555-\d{4})\b",
      "placeholder number; use a plausible figure from the product's world"),
     ("greeting", "ERROR", r"^(?:welcome back|hey there|hi there|hello there)\b.*[!👋]",

@@ -194,7 +194,7 @@ h2 { font-family: var(--font-text); font-size: 1rem; font-weight: 500; letter-sp
 .status { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--ink-2); min-height: 28px; }
 .status .think { color: var(--accent); }
 .status .status-text { white-space: nowrap; }
-.status time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); }
+.status time { font-family: var(--font-text); font-size: 0.75rem; color: var(--ink-3); }
 .status.is-done .think { display: none; }
 .log { position: relative; display: grid; padding-inline-start: 22px; }
 .log::before { content: ""; position: absolute; inset-inline-start: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); transform-origin: top; transform: scaleY(var(--log-p, 0)); transition: transform 420ms var(--ease-out); }
@@ -216,7 +216,7 @@ h2 { font-family: var(--font-text); font-size: 1rem; font-weight: 500; letter-sp
 .compare th, .compare td { text-align: start; padding: 10px 14px; border-bottom: var(--hair) solid var(--line); }
 .compare th { color: var(--ink-3); font-weight: 500; background: var(--ground-2); }
 .compare tr:last-child td { border-bottom: 0; }
-.compare td.num { font-family: var(--font-mono); font-size: 0.8125rem; }
+.compare td.num { font-family: var(--font-text); font-size: 0.8125rem; }
 .compare .best { color: var(--accent); }
 .follow { display: flex; flex-wrap: wrap; gap: 8px; }
 .dock { padding: 0 var(--gutter) var(--s-5); }

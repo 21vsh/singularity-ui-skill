@@ -31,7 +31,7 @@
 .mk-browser > .mk-bar {
   height: 40px;
   display: grid;
-  grid-template-columns: 72px 1fr 72px;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
   align-items: center;
   padding-inline: 14px;
   border-bottom: 1px solid var(--mk-edge);
@@ -48,7 +48,7 @@
   border-radius: 999px;
   background: var(--ground, #fff);
   border: 1px solid var(--mk-edge);
-  font: 500 11px/22px var(--font-mono, monospace);
+  font: 500 12px/22px var(--font-text, sans-serif);
   color: var(--ink-3, #888);
   text-align: center;
   padding-inline: 12px;
@@ -69,7 +69,7 @@
 .mk-window > .mk-bar {
   height: 36px;
   display: grid;
-  grid-template-columns: 72px 1fr 72px;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
   align-items: center;
   padding-inline: 12px;
   background: var(--ground-2, #f4f4f2);
@@ -78,7 +78,7 @@
   color: var(--ink-2, #555);
 }
 .mk-window > .mk-bar > .mk-title { justify-self: center; }
-.mk-window > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); display: grid; grid-template-columns: var(--mk-sidebar, 0) 1fr; }
+.mk-window > .mk-screen { aspect-ratio: var(--mk-ratio, 16 / 10); display: grid; grid-template-columns: var(--mk-sidebar, 0) minmax(0, 1fr); }
 .mk-window > .mk-screen > :only-child { grid-column: 1 / -1; }   /* no sidebar: the content takes the full width */
 
 /* ---------- Phone ---------- */

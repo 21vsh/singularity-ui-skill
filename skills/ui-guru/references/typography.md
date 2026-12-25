@@ -14,7 +14,7 @@ are replaced. The measured numbers behind strong sites are in `taste.md` section
 
    | Voice | Display class | Text class |
    |---|---|---|
-   | exact, technical, calm | neutral or neo-grotesk | same family, or a mono for labels |
+   | exact, technical, calm | neutral or neo-grotesk | same family |
    | warm, human, caring | light serif with a true italic, or a humanist sans | humanist or soft grotesk |
    | bold, loud, cultural | condensed, wide or heavy display grotesk | calm neutral sans |
    | playful, friendly | rounded or quirky grotesk, chunky serif | friendly geometric sans |
@@ -22,7 +22,7 @@ are replaced. The measured numbers behind strong sites are in `taste.md` section
    | editorial, literary | text-to-display serif | grotesk or the serif's text cut |
 
 2. **Audience and sector.** Money and health want legibility and trust (open apertures, tabular
-   figures). Developers expect a good mono. Culture and fashion tolerate extremes. Children and
+   figures). Developers expect a good mono where there is code. Culture and fashion tolerate extremes. Children and
    older readers need larger x-height and 18px+ body.
 3. **Languages and features.** The face must cover every script the site needs, have the weights
    the scale needs, real italics if the voice uses them, and tabular numbers for any data.
@@ -36,12 +36,17 @@ are replaced. The measured numbers behind strong sites are in `taste.md` section
 
 | Situation | Families |
 |---|---|
-| Product (software, tools, fintech) | **2**: one grotesk for display and text + one mono for labels and data |
+| Product (software, tools, fintech) | **1 or 2**: one grotesk for display and text; a mono only if the page shows code |
 | Studio, portfolio, brand | **2**: one expressive display face + one quiet text sans |
 | Strong single voice | **1** family, several weights or a variable axis |
 | Editorial with code or data | **3** maximum: display serif + text sans + mono |
 
 - Never more than 3 families. Never two sans faces that look alike.
+- **Monospace is for code, nothing else** (house rule 4): a terminal, a code block, a command to copy, a config
+  file, a keycap, a commit hash or token. Not for labels, dates, prices, counts, versions, tags, table numbers,
+  navigation, captions or placeholders, on any style, developer tools included. Figures that must line up use the
+  text face with `font-variant-numeric: tabular-nums`. Put real code in `<code>`, `<pre>`, `<kbd>` or `<samp>`.
+  No code on the page: load no mono. Checks: `mono-misuse` in `ui_lint.py` and `layout_probe.py`.
 - Weights per family: 2 to 3 (e.g. 400, 500, 600). A variable font counts as one file; still use
   at most 3 named weights in the UI.
 - An accent face (a serif italic word in a sans heading, a pixel or hand-drawn face for one label)
@@ -140,19 +145,21 @@ General Sans, Geist).
 | Gloock, Young Serif | Google | chunky display serifs | Organic, editorial headlines |
 | Cormorant Garamond | Google | delicate display only (never below 24px) | Luxury |
 
-### Mono
+### Mono (only for pages that show code, terminals or commands)
 | Font | Source | Notes |
 |---|---|---|
 | Geist Mono | Google | clean, pairs with Geist |
 | JetBrains Mono | Google | code-first, ligatures optional |
-| Martian Mono | Google | wide, characterful labels |
+| Martian Mono | Google | wide, characterful code |
 | Fragment Mono | Google | Helvetica-like mono |
 | IBM Plex Mono | Google | technical, pairs with Plex Sans |
-| Commit Mono, Departure Mono | OFL (GitHub) | Commit: neutral code; Departure: pixel-retro labels |
-| Azeret Mono | Google | geometric labels |
-| Disket Mono, Heming | free downloads (check the licence) | grid-based display mono / variable mono for labels |
+| Commit Mono, Departure Mono | OFL (GitHub) | Commit: neutral code; Departure: pixel-retro terminals |
+| Azeret Mono | Google | geometric code |
+| Disket Mono, Heming | free downloads (check the licence) | grid-based mono / variable mono for terminals |
 
 ## 5. Pairings by voice (starting points to test, not defaults)
+
+A mono in a pairing is for the code on that page; without code, drop it.
 
 | Pairing | Mood |
 |---|---|
@@ -192,18 +199,18 @@ Use a fluid scale with `clamp()`; desktop ratio about 1.25 to 1.333 for UI, up t
 
 | Role | Desktop | Phone (390) | Weight | Line height | Tracking |
 |---|---|---|---|---|---|
-| Display / h1 | 48 to 96 (studio up to 200+) | 36 to 48 | 300 to 500 (600 only for open grotesks) | 0.85 to 1.05 | -0.01 to -0.05em (light weights to -0.09em) |
+| Display / h1 | 48 to 96 (studio up to 200+) | 36 to 48 | sans 560 to 700; serif 400 to 500; 300 to 400 only from 80px up | 0.85 to 1.05 | -0.01 to -0.05em (light weights to -0.09em) |
 | H2 | 36 to 56 | 28 to 36 | 500 to 600 | 1.05 to 1.15 | -0.02 to -0.03em |
 | H3 / card title | 20 to 24 | 18 to 20 | 500 to 600 | 1.25 | -0.01em |
 | Lead / sub | 18 to 22 | 17 to 18 | 400 | 1.5 | -0.005em |
 | Body | 16 to 18 | 16 | 400 | 1.55 to 1.7 | 0 |
 | UI / label | 13 to 15 | 13 to 14 | 500 | 1.3 | 0 |
 | Small / legal | 12 to 13 | 12 to 13 | 400 | 1.4 | 0 to 0.01em |
-| Mono label | 11 to 12 | 11 to 12 | 400 to 500 | 1.3 | 0.02 to 0.06em |
+| Code, terminal | 13 to 15 | 13 to 14 | 400 to 500 | 1.5 to 1.6 | 0 |
 
 - **Tracking follows size:** the bigger the type, the tighter (about -0.022em at 64px, -0.035em at
   84px, -0.045em at 120px+). Body text is never tracked. Uppercase text gets +0.04 to +0.12em,
-  and uppercase is allowed only for mono labels, wordmarks and tiny navigation in luxury styles.
+  and uppercase is allowed only for wordmarks and tiny navigation in luxury styles.
   Never for section eyebrows (house rule 1).
 - **Small headings get no tight tracking.** The tracking tokens in `foundation.css` are for display
   sizes. Below about 24px (card titles, chat titles, sidebar headings, a logo wordmark) use 0 to
@@ -245,7 +252,10 @@ Use a fluid scale with `clamp()`; desktop ratio about 1.25 to 1.333 for UI, up t
 
 - **Fontshare CSS API:**
   `<link rel="preconnect" href="https://api.fontshare.com" crossorigin>`
-  `<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=gambetta@400,500&display=swap">`
+  `<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">`
+  `<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500&display=swap">`
+  **One link per family.** With two families in one link the API drops or swaps the second and the page quietly
+  shows a fallback font. Whatever the host, look at the headline in a screenshot: is it the face you chose?
   Family names in CSS: `"Satoshi"`, `"Gambetta"`, `"General Sans"`, `"Cabinet Grotesk"`.
 - **Google Fonts:** one request, only the weights used:
   `https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap`

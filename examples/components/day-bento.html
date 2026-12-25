@@ -4,27 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Today: day widgets</title>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="kit.css">
 <style>
+  /* Palette rose-field, dealt by decide.py: the page itself is the colour, so a working day does not look like work */
   :root {
-    --page: oklch(0.95 0.004 255); --board: oklch(0.975 0.003 255); --card: oklch(1 0 0);
-    --soft: oklch(0.965 0.004 255); --line: oklch(0.91 0.005 255);
-    --ink: oklch(0.2 0.012 255); --ink-2: oklch(0.44 0.012 255); --ink-3: oklch(0.52 0.01 255);
-    --accent: oklch(0.57 0.19 256); --accent-soft: oklch(0.94 0.035 256); --on-accent: oklch(1 0 0);
-    --spark: oklch(0.74 0.16 58); --alert: oklch(0.6 0.2 27);
-    --font: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-    --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 20px; --fs-xl: 32px; --fs-2xl: 56px;
+    --palette: "rose-field";
+    --page: oklch(0.757 0.096 355); --board: oklch(0.81 0.1 355); --card: oklch(0.925 0.045 355);
+    --soft: oklch(0.86 0.075 355); --line: color-mix(in oklch, var(--ink) 11%, transparent); --line-strong: color-mix(in oklch, var(--ink) 28%, transparent);
+    --ink: oklch(0.22 0.06 350); --ink-2: oklch(0.365 0.071 350); --ink-3: oklch(0.396 0.076 350);
+    --accent: oklch(0.4 0.15 18); --accent-soft: oklch(0.86 0.075 355); --on-accent: oklch(0.99 0 0);
+    --spark: var(--accent); --alert: var(--ink);
+    --font: "Figtree", ui-sans-serif, sans-serif;
+    --fs-xs: 12px; --fs-s: 14px; --fs-m: 16px; --fs-l: 20px; --fs-xl: 34px; --fs-2xl: 64px;
     --r: 28px; --r-in: 20px; --r-pill: 999px; --lift: none;
   }
+
   *, *::before, *::after { box-sizing: border-box; }
   h2, h3, h4, p, ol, ul { margin: 0; padding: 0; }
   ol, ul { list-style: none; }
 
   .board { background: var(--board); border: 1px solid var(--line); border-radius: 40px; padding: 40px;
-    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 40px repeat(3, 1fr); gap: 16px; }
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 40px repeat(3, 1fr); gap: 16px; }
   .board > * { position: relative; }
   .card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; min-width: 0; }
   .label { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
@@ -43,18 +47,19 @@
   .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px;
     border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-s); font-weight: 700; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .now h2 { margin-top: 24px; font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+  .now h2 { margin-top: 24px; font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
   .now .time { margin-top: 12px; font-size: var(--fs-l); font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .now p.d { margin-top: 16px; max-width: 40ch; font-size: var(--fs-m); line-height: 1.5; color: var(--ink-2); }
-  .agenda { margin-top: 32px; display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .agenda li { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .agenda { margin-top: 32px; display: grid; }
+  .agenda li + li { border-top: 1px solid var(--line); }
+  .agenda li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 20px 0; }
   .agenda li > i { font-size: var(--fs-l); color: var(--ink-3); }
   .agenda li.on > i { color: var(--accent); }
   .agenda b { font-size: var(--fs-m); font-weight: 500; }
   .agenda li:not(.on) b { color: var(--ink-2); }
   .agenda small { font-size: var(--fs-s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .now .panel { margin-top: auto; background: var(--soft); border-radius: var(--r-in); padding: 20px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; align-items: start; }
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
   .now .panel .k { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; }
   .now .panel .v { margin-top: 4px; font-size: var(--fs-m); font-weight: 500; }
   .stack img { width: 32px; height: 32px; border-color: var(--soft); background: var(--card); }
@@ -66,7 +71,7 @@
   .week { grid-column: 3 / 5; }
   .week .head { display: flex; justify-content: space-between; align-items: baseline; }
   .week h3 { font-size: var(--fs-l); font-weight: 700; letter-spacing: -0.02em; }
-  .days { margin-top: auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .days { margin-top: auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   .days li { display: grid; justify-items: center; align-content: start; gap: 12px; padding: 12px 0; border-radius: var(--r-pill);
     font-variant-numeric: tabular-nums; }
   .days small { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; line-height: 1; }
@@ -79,6 +84,7 @@
 
   /* focus ring */
   .focus { align-items: flex-start; }
+  .focus .ring circle:first-child { stroke: var(--soft); }
   .ring { margin: auto auto 0; position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
   .ring svg { position: absolute; inset: 0; rotate: -90deg; }
   .ring b { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
@@ -184,7 +190,7 @@
 
   </div>
 </main>
-<p class="demo-note">Widget sheet: names and times are illustrative. Avatars: DiceBear Glyphs by Matt Houser (CC BY 4.0). Type: Satoshi (Fontshare).</p>
+<p class="demo-note">Widget sheet: names and times are illustrative. Avatars: DiceBear Glyphs by Matt Houser (CC BY 4.0). Type: Figtree (Google Fonts).</p>
 <script src="board.js"></script>
 </body>
 </html>

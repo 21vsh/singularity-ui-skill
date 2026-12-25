@@ -116,6 +116,11 @@ ICON_LIBS = {
     "heroicons": r"@heroicons/",
     "font-awesome": r"font-awesome|fontawesome|class=\"fa[srb]? fa-",
 }
+# react-icons ships many sets as sub-packages (react-icons/pi, /lu, /tb ...). Each pack counts as
+# one library, so one pack per page. `si` (Simple Icons) is brand logos and is left out.
+for _pack in ("ai", "bi", "bs", "cg", "ci", "di", "fa", "fa6", "fc", "fi", "gi", "go", "gr", "hi", "hi2", "im",
+              "io", "io5", "lia", "lu", "md", "pi", "ri", "rx", "sl", "tb", "tfi", "ti", "vsc", "wi"):
+    ICON_LIBS[f"react-icons/{_pack}"] = rf"react-icons/{_pack}['\"]"
 
 
 @dataclass
@@ -138,6 +143,11 @@ class Linter:
         self.has_js_reduced = False
         self.board_hint: tuple[str, int, str] | None = None
         self.has_drag = False
+        self.palette_unchosen: tuple[str, int] | None = None
+        self.palette_chosen = False
+        self.accents: list[tuple[str, int, str]] = []
+        self.dark_theme: tuple[str, int] | None = None
+        self.sets_theme = False
         self.files = 0
 
     def add(self, level: str, rule: str, path: Path, line: int, msg: str) -> None:
@@ -200,6 +210,7 @@ class Linter:
         menu_scale_line = 0
         select_styled = 0
         select_reset = False
+        mono_uses: list[tuple[int, str]] = []
         for sel, body, stack, off in self.css_rules(css):
             line = self.line_of(full, base_offset + off)
             sel_l = sel.lower()
@@ -207,6 +218,22 @@ class Linter:
             body_l = body.lower()
             if self.ignored(full, line):
                 continue
+            # monospace is for code, not for a technical look (house rule 4)
+            if re.search(r"(?<![\w-])font(?:-family)?\s*:[^;]*(?:var\(--(?:font-)?mono|\bmonospace\b|\bmono\b[\"',])", body_l) and not re.search(
+                    r"\b(?:code|pre|kbd|samp|var)\b|term|code|cmd|command|shell|console|diff|snippet|editor|prompt|\.mono\b|font-face|:root|sha\b|hash|key", sel_l):
+                mono_uses.append((line, sel))
+            # the palette: dealt for this project, or still the kit's greys or the model's blue
+            pm = re.search(r'--palette\s*:\s*["\']([^"\']+)', body)
+            if pm and pm.group(1).startswith("choose"):
+                self.palette_unchosen = self.palette_unchosen or (str(path), line)
+            elif pm:
+                self.palette_chosen = True
+            am = re.search(r"(?<![\w-])--accent\s*:\s*([^;]+)", body_l)
+            if am and "dark" not in sel_l:
+                self.accents.append((str(path), line, am.group(1).strip()))
+            if re.search(r"\[data-theme=[\"']?dark|(?:^|[\s,])(?::root|html)?\.dark\s*$", sel_l) \
+                    and re.search(r"--(?:ground|bg|background|surface)\b", body_l):
+                self.dark_theme = self.dark_theme or (str(path), line)
             # cream / beige page ground
             grounds = [(gm.group(1), gm.group(2)) for gm in GROUND_TOKEN.finditer(body_l)]
             if re.search(r"(?:^|,)\s*(?::root|html|body)(?![\w-])[^,\s>]*\s*(?:,|$)", sel_l):
@@ -323,12 +350,24 @@ class Linter:
             self.add("WARN", "popover-origin", path, menu_scale_line,
                      "a menu or popover scales in but no transform-origin is set: grow it from the trigger "
                      "(transform-origin: top left, or the side the trigger is on)")
+        if mono_uses:
+            self.add("ERROR" if len(mono_uses) >= 3 else "WARN", "mono-misuse", path, mono_uses[0][0], f"monospace on {len(mono_uses)} selectors that are not code ("
+                     + ", ".join(f"`{x[1].strip()[:28]}`" for x in mono_uses[:4]) + "): use the text face, with tabular-nums for figures (house rule 4)")
         if select_styled and not select_reset and not self.ignored(full, select_styled):
             self.add("WARN", "select-arrow", path, select_styled,
                      "a styled <select> keeps the browser's arrow: set `appearance: none` and place a chevron as far from the "
                      "right edge as the text is from the left (references/components.md §4)")
         if shadow_count > 3:
             self.add("WARN", "shadow-overuse", path, 1, f"{shadow_count} resting elements have drop shadows: shadows only on floating layers")
+
+    @staticmethod
+    def default_blue(value: str) -> bool:
+        """The blue-to-indigo band that models reach for: Tailwind blue and indigo, 'trust' blue."""
+        m = re.match(r"oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)", value)
+        if m:
+            light = float(m.group(1)) / (100 if m.group(2) else 1)
+            return 0.48 <= light <= 0.66 and float(m.group(3)) >= 0.15 and 250 <= float(m.group(4)) <= 285
+        return value in {"#2563eb", "#3b82f6", "#4f46e5", "#6366f1", "#1d4ed8", "#0070f3", "#007bff"}
 
     def check_font_stack(self, path: Path, line: int, stack: str, where: str) -> None:
         s = stack.strip()
@@ -366,6 +405,9 @@ class Linter:
 
     # ---------- markup, JS ----------
     def lint_text(self, path: Path, text: str) -> None:
+        if re.search(r"data-theme\s*=|[\"']data-theme|dataset\.theme|next-themes|prefers-color-scheme|classList\.\w+\([\"']dark|class=[\"'](?:[^\"']*\s)?dark[\"'\s]",
+                     re.sub(r"\[data-theme[^\]]*\]", "", re.sub(r"/\*.*?\*/", "", text, flags=re.S))):
+            self.sets_theme = True
         ext = path.suffix.lower()
 
         def flag(pattern, level, rule, msg, flags=re.I, src=text):
@@ -373,7 +415,6 @@ class Linter:
                 if not self.ignored(text, line):
                     self.add(level, rule, path, line, msg if isinstance(msg, str) else msg(m))
 
-        flag(r"from\s+['\"]react-icons", "ERROR", "react-icons", "react-icons import: use one premium library (references/icons.md)", 0)
         flag(r"api\.dicebear\.com", "ERROR", "dicebear-api", "DiceBear HTTP API is non-commercial: generate locally (scripts/avatars.mjs)")
         flag(r"lorem ipsum|dolor sit amet", "ERROR", "lorem", "lorem ipsum: write real draft copy or a marked [token]")
         flag(r"user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?![.\d])", "ERROR", "no-zoom", "zoom disabled in the viewport meta")
@@ -392,6 +433,39 @@ class Linter:
                  "eyebrow label class: house rule 1 bans labels above headings", src=visible)
             flag(r"<(p|span|div|small)\b[^>]*class(?:Name)?=[\"'][^\"']*(uppercase|tracking-wid|text-xs|label|tag|badge)[^\"']*[\"'][^>]*>[^<]{1,48}</\1>\s*(?:<[^h/][^>]*>\s*)*<h[1-3]\b",
                  "ERROR", "eyebrow", "small label right above a heading: house rule 1 (heading first, then text)", src=visible)
+            # a number above a heading is an eyebrow too: 01, 02, Step 1, 1/3, or any class named for it
+            between = r"\s*(?:</?(?:div|span|header)\b[^>]*>\s*)*<h[1-4]\b"
+            flag(r"<(p|span|div|small|b|i|em|strong)\b[^>]*>\s*(?:(?:step|part|no\.?|chapter|phase)\s*\d{1,2}|0\d|\d{1,2}\s*[/.)])\s*(?:/\s*\d+)?\s*</\1>" + between,
+                 "ERROR", "eyebrow-number", "number above a heading: it is an eyebrow (house rule 1). Delete it; the order on the page already says it", src=visible)
+            flag(r"<(p|span|div|small|b|i|em|strong)\b[^>]*class(?:Name)?=[\"'][^\"']*(?:num|index|step|counter|ordinal)[^\"']*[\"'][^>]*>\s*\d{1,2}\s*</\1>" + between,
+                 "ERROR", "eyebrow-number", "number above a heading: it is an eyebrow (house rule 1). Delete it; the order on the page already says it", src=visible)
+            # a line of small print under a call to action
+            for cm in re.finditer(r"<(a|button)\b[^>]*class(?:Name)?=[\"'][^\"']*\b(?:btn|button|cta)[^\"']*[\"'][^>]*>(?:(?!</\1>).)*</\1>\s*(?:</div>\s*)?"
+                                  r"(<(p|small|span)\b(?![^>]*\b(?:role|aria-live|id|hidden)\b)[^>]*>)(?:(?!</\3>|<(?:a|button|input|h\d)\b).){3,110}</\3>",
+                                  visible, re.I | re.S):
+                line = self.line_of(visible, cm.start(2))
+                small = cm.group(3).lower() == "small" or re.search(r"note|hint|small|micro|fine|caption|sub|muted|meta|xs|sm\b", cm.group(2), re.I)
+                if not self.ignored(text, line):
+                    self.add("ERROR" if small else "WARN", "cta-note", path, line, "text under or beside a button: delete it, or move the fact "
+                             "into the sentence above the button (house rule 1)")
+            # captions under drawn visuals, and a subtitle under every heading
+            for fm in re.finditer(r"<figure\b[^>]*>(.*?)</figure>", visible, re.S | re.I):
+                cap = re.search(r"<figcaption\b(?![^>]*sr-only)[^>]*>(.*?)</figcaption>", fm.group(1), re.S | re.I)
+                if cap and len(re.sub(r"<[^>]+>|\s+", " ", cap.group(1)).strip()) > 28 \
+                        and not re.search(r"<(?:img|picture|video|blockquote|table|canvas)\b|img-ph", fm.group(1), re.I) \
+                        and not re.search(r"<(?:h[2-6]|strong|b)\b", cap.group(1), re.I):
+                    line = self.line_of(visible, fm.start(1) + cap.start())
+                    if not self.ignored(text, line):
+                        self.add("WARN", "visual-caption", path, line, "caption under a drawn visual: the visual explains itself. "
+                                 "Delete it, or keep it for screen readers with class=\"sr-only\" (house rule 1)")
+            heads = len(re.findall(r"<h2\b", visible, re.I))
+            subs = len(re.findall(r"</h2>\s*<p\b", visible, re.I))
+            if heads >= 4 and subs / heads > 0.5:
+                self.add("WARN", "subtitle-habit", path, 1, f"{subs} of {heads} section headings have a subtitle: keep one only where it adds a "
+                         "fact the heading and the visual do not show (house rule 1)")
+            twos = len(re.findall(r"<h[12]\b[^>]*>(?:(?!</h[12]>).)*class=[\"'][^\"']*\btone-2\b", visible, re.I | re.S))
+            if twos > 1:
+                self.add("WARN", "two-tone-repeat", path, 1, f"{twos} two-tone headings on one page: the device works once (references/copy.md section 1)")
             flag(r"\bspace-[xy]-\d", "WARN", "space-utils", "space-x/y utilities: use flex/grid with gap", 0, src=visible)
             flag(r"\bring-(?:1|2|offset-\d)\b(?![^\"']*focus)", "WARN", "ring-edge", "Tailwind ring as an edge: use border + border-line", 0, src=visible)
             flag(r"bg-clip-text[^\"']*bg-gradient|bg-gradient[^\"']*bg-clip-text", "ERROR", "gradient-text", "gradient text", 0, src=visible)
@@ -474,6 +548,9 @@ class Linter:
             fam = m.group(1).replace("+", " ").lower()
             if fam in BANNED_FONTS:
                 self.add("ERROR", "banned-font", path, line, f"loads `{fam}` from Google Fonts: pick from references/typography.md")
+        for m, line in self.each(r"api\.fontshare\.com/v2/css\?[^\"'\s)]*?f(?:\[\]|%5B%5D)=[^\"'\s)]*?f(?:\[\]|%5B%5D)=", text):
+            self.add("ERROR", "fontshare-pair", path, line, "two Fontshare families in one link: the API drops or swaps the second, so the page shows a "
+                     "fallback font. Write one <link> per family (references/typography.md \u00a79)")
         for m, line in self.each(r"import\s*\{([^}]+)\}\s*from\s*['\"]next/font/google['\"]", text):
             for name in m.group(1).split(","):
                 fam = name.strip().split(" as ")[0].replace("_", " ").lower()
@@ -504,6 +581,18 @@ class Linter:
             self.lint_text(path, text)
 
     def project_checks(self, root: Path) -> None:
+        if self.palette_unchosen and not self.palette_chosen:
+            f, line = self.palette_unchosen
+            self.add("ERROR", "palette-unchosen", Path(f), line, "still the kit's placeholder greys: run scripts/decide.py with the brief and "
+                     "paste its colour block (references/color.md section 0)")
+        elif self.accents and not self.palette_chosen and all(self.default_blue(v) for _, _, v in self.accents):
+            f, line, value = self.accents[0]
+            self.add("WARN", "palette-default", Path(f), line, f"accent {value} is the blue every generated page has: run scripts/decide.py, "
+                     "or justify it with the client's brand colour")
+        if self.dark_theme and not self.sets_theme:
+            f, line = self.dark_theme
+            self.add("WARN", "theme-unasked", Path(f), line, "a second (dark) theme is defined but nothing on the site can turn it on: delete it. "
+                     "One palette per site unless the user asks for a switch (references/color.md section 5)")
         if self.has_motion and not self.has_reduced_motion:
             self.add("ERROR", "reduced-motion", root, 0, "animations found but no prefers-reduced-motion handling anywhere")
         if self.uses_motion_lib and not self.has_js_reduced and not self.has_reduced_motion:

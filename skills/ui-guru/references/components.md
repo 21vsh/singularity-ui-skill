@@ -176,7 +176,7 @@ Rules for every icon button:
 - **Combobox** (searchable): input + listbox; filter as you type; show "No results for '<q>'" with
   a suggestion, not a blank list; highlight matched text in weight 600.
 - **Dropdown menu / context menu:** same popup recipe; items with an icon (16px), label, optional
-  shortcut at the right in mono ink-3; separators as hairlines with 4px margin; destructive item
+  shortcut keys at the right as `kbd` in ink-3; separators as hairlines with 4px margin; destructive item
   last in negative colour; submenus open on hover with a safe triangle.
 - **Cascading menus: a submenu is the same menu, one level over.** Never open a second popup that
   looks like a new object. The child uses the parent's surface (same fill, border, radius, padding,
@@ -363,7 +363,7 @@ Rules for every icon button:
 - Link grid: 3 to 5 columns with headings (13px / 500 ink) and links (13 to 14px ink-2, 8 to 10px
   apart, hover ink). Columns: Product, Company, Resources, Legal (as the site needs; never invent pages).
 - Newsletter (optional): an input + button inline, one sentence on what is sent and how often.
-- Bottom row: logo or wordmark, © year + legal name, privacy, terms, cookie settings, a theme toggle,
+- Bottom row: logo or wordmark, © year + legal name, privacy, terms, cookie settings, a theme toggle (only if a switch was asked for),
   social links as icons from the page's library (or text links), language switch if needed.
 - Hairline at the top or a ground change. Padding 64 to 96 top, 24 to 40 bottom. On mobile the
   columns become two-column or accordions.

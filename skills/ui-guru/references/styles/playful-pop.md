@@ -21,6 +21,8 @@ over a card, solid colour fields, everything a little squishy. Dials C4 Co5 D2 M
 - Display 64 to 120px, weight 700 to 800, tracking -0.04em, line height 0.95. Body 17 to 18px.
 
 ## Colour
+Takes these grounds: field, tint, white. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Two or three saturated colours used as fields, one dark ink, one white:
 ```
 --white: oklch(0.99 0.003 95); --ink: oklch(0.2 0.02 270);

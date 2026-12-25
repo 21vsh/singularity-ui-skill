@@ -7,7 +7,10 @@ composition and typography carry most of the identity.
 - Centred hero with a gradient blob, a pill badge above the headline, two buttons, and three icon
   cards right below.
 - Every section shaped the same: eyebrow, heading, one-line sub, three equal cards.
-- Eyebrow labels over every heading ("FEATURES", "HOW IT WORKS", "01 — Process"). Banned outright.
+- Eyebrow labels over every heading ("FEATURES", "HOW IT WORKS", "01 — Process"), or a bare "01", "02", "03". Banned outright.
+- A line of small print under the main button ("Connect in minutes", "No credit card required").
+- A subtitle under every heading and a caption under every visual, each saying the same thing again.
+- A product window stretched to 2:1 or flatter with half of it empty.
 - A row of four big numbers with one-word labels under the hero (usually invented).
 - Alternating left/right image-text rows for the whole page (zig-zag on every section).
 - Logo cloud of fake or placeholder companies.
@@ -23,6 +26,7 @@ composition and typography carry most of the identity.
 - Space Grotesk for "tech", Playfair Display for "elegant".
 - 14px grey body text at 3:1 contrast.
 - Tracked uppercase labels everywhere.
+- Monospace as decoration: dates, prices, tags, counts and nav in a mono face to look technical.
 - Headings at one size step above body (no hierarchy), or every heading the same size.
 - Gradient text in headlines.
 - Too many weights (300, 400, 500, 600, 700, 800 on one page).
@@ -41,7 +45,7 @@ composition and typography carry most of the identity.
 
 ## Components and details
 - Icons in coloured circles above every card; icons from mixed libraries; emoji as icons.
-- react-icons, Font Awesome free, or the shadcn default icons with no thought.
+- Font Awesome free, or the shadcn default icons, picked with no thought; two icon packs on one page.
 - Buttons with gradients, glows, or all-caps labels; three different button styles on one page.
 - Same radius (often 12 or 16px) on everything, with no concentric relationship.
 - "Loading..." text or a big spinner instead of skeletons.

@@ -28,12 +28,15 @@ pass, fixed, or open (with a reason for the report).
 
 ## Typography
 - [ ] 2 font families (3 at most); none from the banned list; loaded fast with fallbacks.
+- [ ] Monospace only on code, terminals, commands, keys and hashes; none loaded when the page shows no code.
 - [ ] Display tracking negative and line height tight; body 16 to 18px at 1.55 to 1.7, never tracked.
 - [ ] Measure 60 to 72ch for body; `text-wrap: balance` on headings, `pretty` on paragraphs.
 - [ ] Tabular figures where numbers align or change; curly quotes, en dashes, nbsp before units.
 - [ ] At 390px: headline 36 to 48px, no word overflow.
 
 ## Colour and surface
+- [ ] The palette was dealt or is the client's, is named in `--palette`, and has a reason that fits only this client.
+- [ ] One theme, unless a switch was asked for; no unused dark palette in the CSS.
 - [ ] One accent; tinted neutrals; ink/ink-2/ink-3 only.
 - [ ] Partner colours chosen by a harmony scheme from the accent (`color.md` section 9); one leads.
 - [ ] Colour-blind safe: no meaning carried by colour alone; the screenshots still read in greyscale.
@@ -42,12 +45,15 @@ pass, fixed, or open (with a reason for the report).
 - [ ] No generic gradient; any gradient is eased or the style's field, with grain.
 - [ ] Edges are 1px hairlines; no outline or spread-shadow rings except the focus ring.
 - [ ] Shadows only on floating layers (menus, dialogs, toasts, mockups, cards on a composed widget sheet).
-- [ ] Dark mode (if present) is its own palette and passes contrast.
+- [ ] A second theme (if asked for) is its own palette and passes contrast.
 
 ## Layout
 - [ ] One container, one spacing scale, one radius family with concentric inner radii.
 - [ ] No two neighbouring sections share a shape; every section has a visual.
-- [ ] **No eyebrow labels anywhere.** Features section = title, subtitle, content.
+- [ ] **No eyebrow labels and no numbers above headings anywhere** (01, 02, Step 1).
+- [ ] No text under a button, no caption under a visual, no subtitle that adds no fact.
+- [ ] Product windows are 4:3, whole and full at rest (`layout_probe.py`: `frame-ratio`, `frame-empty`).
+- [ ] The section grounds follow the planned rhythm; neighbouring grounds differ or belong together on purpose.
 - [ ] Icons aligned to the first text line; pill padding optically balanced.
 - [ ] Group gaps at least 2× inner gaps; more space above headings than below.
 
@@ -61,7 +67,7 @@ pass, fixed, or open (with a reason for the report).
 - [ ] Inputs and selects: labels, help/error text, focus, autofill styled, 16px on mobile.
 - [ ] Select/menu popups: origin-aware, keyboard complete, `data-lenis-prevent` or nested scroll handled.
 - [ ] Tabs/indicators glide with ease-in-out; closable tabs keep the close target stable.
-- [ ] Footer: link columns that exist, legal row with the current year, theme toggle if dark mode.
+- [ ] Footer: link columns that exist, legal row with the current year, theme toggle only if a switch was asked for.
 - [ ] Selection colour, scrollbars on inner areas, `scrollbar-gutter: stable`.
 
 ## Direct manipulation

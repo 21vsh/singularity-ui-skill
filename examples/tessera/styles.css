@@ -72,7 +72,7 @@ body { background: var(--ground); color: var(--ink); font-family: var(--font-tex
   transform: translateY(var(--y)) rotate(var(--r)); transition: transform .45s var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(calc(var(--y) - 10px)) rotate(0deg); } }
-.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 14px; overflow: hidden; aspect-ratio: 1; }
+.collage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; border-radius: 14px; overflow: hidden; aspect-ratio: 1; }
 .collage img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
 .swatches { list-style: none; padding: 0; margin: 12px 4px 0; display: flex; gap: 6px; }
 .swatches li { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 1px solid oklch(1 0 0 / .12); }

@@ -17,7 +17,7 @@ controls, slow fluid motion. Calm and premium, never neon. Dials C4 Co2 D2 M3 O3
   darkened with an eased scrim, the headline set inside the image.
 
 ## Type
-- **Families: one serif display + one neutral sans + optional mono for data.**
+- **Families: one serif display + one neutral sans; mono only for code.**
 - Free candidates (display; choose per project with `typography.md` section 1): **Instrument Serif** (regular + italic), **Newsreader** (display opsz),
   **Fraunces** (soft, opsz high, SOFT 50). Text: **Geist**, **Hanken Grotesk**, **Onest**.
   Mono: **Geist Mono**, **JetBrains Mono**.
@@ -26,6 +26,8 @@ controls, slow fluid motion. Calm and premium, never neon. Dials C4 Co2 D2 M3 O3
   family, never a different typeface. App UI 14 to 15px sans; titles in the serif at 22 to 32px.
 
 ## Colour (dark first, light mode remapped)
+Takes these grounds: deep, night. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground:   oklch(0.15 0.012 230);   /* blue-black with a sea tint */
 --ground-2: oklch(0.19 0.014 230);

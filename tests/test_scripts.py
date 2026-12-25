@@ -70,6 +70,13 @@ class UiLint(Tmp):
         p = run("ui_lint.py", str(self.dir / "good.html"))
         self.assertEqual(p.returncode, 0, p.stdout)
 
+    def test_flags_two_fontshare_families_in_one_link(self) -> None:
+        link = '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?%s&display=swap">'
+        (self.dir / "pair.html").write_text(link % "f[]=switzer@400&f[]=zodiak@400", encoding="utf-8")
+        (self.dir / "single.html").write_text(link % "f[]=switzer@400,500" + link % "f[]=zodiak@400", encoding="utf-8")
+        self.assertIn("fontshare-pair", run("ui_lint.py", str(self.dir / "pair.html")).stdout)
+        self.assertNotIn("fontshare-pair", run("ui_lint.py", str(self.dir / "single.html")).stdout)
+
     def test_flags_cream_grounds(self) -> None:
         for i, css in enumerate((":root{--ground:oklch(0.975 0.008 85)}", "body{background:#f8f4ec}",
                                  ":root{--bg:beige}", "body{background-color:hsl(40 40% 95%)}")):
@@ -173,6 +180,7 @@ class UiLint(Tmp):
     def test_skill_foundation_needs_fonts_chosen(self) -> None:
         out = run("ui_lint.py", str(ROOT / "skills" / "ui-guru" / "assets" / "foundation.css")).stdout
         self.assertIn("font-unchosen", out)
+        self.assertIn("palette-unchosen", out)
 
     def test_flags_mixed_icon_strokes(self) -> None:
         icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}"><path d="M5 12h14"/></svg>'
@@ -181,6 +189,19 @@ class UiLint(Tmp):
         self.assertNotIn("icon-stroke-mix", run("ui_lint.py", str(f)).stdout)
         f.write_text('<html lang="en"><body>' + icon.format(w="1.5") + icon.format(w="2") + '</body></html>', encoding="utf-8")
         self.assertIn("icon-stroke-mix", run("ui_lint.py", str(f)).stdout)
+
+    def test_react_icons_allowed_one_pack_only(self) -> None:
+        proj = self.dir / "ri"
+        proj.mkdir()
+        f = proj / "App.jsx"
+        f.write_text("import { PiArrowRight, PiCheck } from 'react-icons/pi';\n"
+                     "export default () => <main lang='en'><PiArrowRight /><PiCheck /></main>;\n", encoding="utf-8")
+        out = run("ui_lint.py", str(proj)).stdout
+        self.assertNotIn("react-icons", out)
+        self.assertNotIn("icon-mix", out)
+        f.write_text("import { PiCheck } from 'react-icons/pi';\nimport { FaGithub } from 'react-icons/fa';\n"
+                     "export default () => <main lang='en'><PiCheck /><FaGithub /></main>;\n", encoding="utf-8")
+        self.assertIn("icon-mix", run("ui_lint.py", str(proj)).stdout)
 
     def test_flags_select_with_browser_arrow(self) -> None:
         f = self.dir / "sel.css"
@@ -197,11 +218,160 @@ class UiLint(Tmp):
         f.write_text(".panel { overflow-y: auto; scrollbar-gutter: stable; } .rail { overflow-x: auto; }", encoding="utf-8")
         self.assertNotIn("scrollbar-shift", run("ui_lint.py", str(f)).stdout)
 
+    def lint(self, name: str, text: str) -> str:
+        d = self.dir / name.replace(".", "_")
+        d.mkdir(exist_ok=True)
+        (d / name).write_text(text, encoding="utf-8")
+        return run("ui_lint.py", str(d)).stdout
+
+    def test_flags_numbers_above_headings(self) -> None:
+        for bad in ('<span class="num-mark">01</span><h3>It reads pull requests</h3>', "<p>Step 2</p><h3>Draft</h3>",
+                    '<div class="step-n">3</div><div><h3>Publish</h3></div>'):
+            with self.subTest(bad=bad):
+                self.assertIn("eyebrow-number", self.lint("n.html", f"<html lang='en'><body>{bad}</body></html>"))
+        good = "<ol><li><h3>Draft</h3><p>Ready in 02 minutes</p></li></ol><p>14</p><h3>Next</h3>"
+        self.assertNotIn("eyebrow-number", self.lint("n2.html", f"<html lang='en'><body>{good}</body></html>"))
+
+    def test_flags_text_under_a_button(self) -> None:
+        bad = '<a class="btn" href="#">Start free trial</a>\n<p class="hero-note">Connect GitHub in a few minutes.</p>'
+        out = self.lint("c.html", f"<html lang='en'><body>{bad}</body></html>")
+        self.assertRegex(out, r"ERROR\s+cta-note")
+        good = '<p>Connects to your repository.</p><a class="btn" href="#">Start</a><p role="status">Saved</p><h2>Next</h2>'
+        self.assertNotIn("cta-note", self.lint("c2.html", f"<html lang='en'><body>{good}</body></html>"))
+
+    def test_flags_captions_under_drawn_visuals(self) -> None:
+        cap = "<figcaption>Sample data. Six pull requests become one entry.</figcaption>"
+        self.assertIn("visual-caption", self.lint("v.html", f"<html lang='en'><body><figure><div>UI</div>{cap}</figure></body></html>"))
+        self.assertNotIn("visual-caption", self.lint("v2.html", f"<html lang='en'><body><figure><img src='a.jpg' alt='A'>{cap}</figure></body></html>"))
+
+    def test_palette_must_be_chosen(self) -> None:
+        self.assertIn("palette-unchosen", self.lint("p.css", ':root { --palette: "choose-palette"; --ground: #fff; }'))
+        self.assertNotIn("palette-", self.lint("p2.css", ':root { --palette: "fir-citron"; --accent: oklch(0.55 0.2 255); }'))
+        self.assertIn("palette-default", self.lint("p3.css", ":root { --ground: #fff; --accent: oklch(0.55 0.2 255); }"))
+
+    def test_flags_a_dark_theme_nobody_can_turn_on(self) -> None:
+        css = '[data-theme="dark"] { --ground: #111; --ink: #eee; }'
+        self.assertIn("theme-unasked", self.lint("t.css", css))
+        self.assertNotIn("theme-unasked", self.lint("t2.html", f"<html lang='en'><head><style>{css}</style></head><body><script>"
+                                                               "document.documentElement.dataset.theme = 'dark'</script></body></html>"))
+
+    def test_mono_is_for_code(self) -> None:
+        bad = ".date { font: 500 12px var(--font-mono); } .price { font-family: var(--font-mono); } .tag { font-family: 'Geist Mono', monospace; }"
+        self.assertRegex(self.lint("m.css", bad), r"ERROR\s+mono-misuse")
+        good = "code, kbd { font-family: var(--font-mono); } .terminal { font: 13px var(--font-mono); } :root { --font-mono: 'Geist Mono', monospace; }"
+        self.assertNotIn("mono-misuse", self.lint("m2.css", good))
+
     def test_shipped_examples_pass(self) -> None:
         for demo in ("mellow", "switchyard", "tessera", "components"):
             with self.subTest(demo=demo):
                 p = run("ui_lint.py", str(ROOT / "examples" / demo), "--quiet")
                 self.assertEqual(p.returncode, 0, p.stdout)
+
+
+class LinkedPages(Tmp):
+    def test_open_placeholders_warn_and_linked_pages_are_checked(self) -> None:
+        good = GOOD_PAGE
+        (self.dir / "quote.html").write_text(good.replace("</body>", "<p>[Name], [role] at [company]</p></body>"), encoding="utf-8")
+        p = run("copy_lint.py", str(self.dir / "quote.html"))
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertIn("open-placeholder", p.stdout)
+        (self.dir / "two.html").write_text("<p>Lorem ipsum</p>", encoding="utf-8")
+        (self.dir / "one.html").write_text('<a href="two.html#top">Two</a><a href="https://example.com/x.html">X</a>', encoding="utf-8")
+        sys.path.insert(0, str(SCRIPTS))
+        import check
+        self.assertEqual([f.name for f in check.linked_pages(self.dir / "one.html")], ["two.html"])
+
+
+class Decide(Tmp):
+    BRIEF = "A SaaS that turns merged pull requests into release notes for software teams"
+
+    def deal(self, *args: str, brief: str | None = None) -> dict:
+        p = run("decide.py", brief or self.BRIEF, "--project", str(self.dir), "--json", *args)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        return json.loads(p.stdout)
+
+    def test_every_palette_passes_contrast_and_is_not_cream(self) -> None:
+        sys.path.insert(0, str(SCRIPTS))
+        import decide
+        from contrast import ratio
+        from ui_lint import is_cream
+        pairs = [("ink", "ground", 7), ("ink", "ground-2", 7), ("ink-2", "ground-3", 4.5), ("ink-3", "ground-2", 4.5),
+                 ("accent", "ground", 3), ("accent-ink", "accent", 4.5), ("accent-ink", "accent-hover", 4.5),
+                 ("accent-text", "ground-2", 4.5), ("negative", "ground", 4.5), ("positive", "ground", 4.5),
+                 ("ink", "raised", 7), ("ink-3", "raised", 4.5), ("accent-text", "raised", 4.5)]
+        for p in decide.LIB["palettes"]:
+            for part, colours in (("page", [tuple(p[k]) for k in ("ground", "ink", "accent")]), ("band", decide.band_of(p))):
+                t = decide.tokens(*colours)
+                with self.subTest(palette=p["id"], part=part):
+                    for fg, bg, need in pairs:
+                        self.assertGreaterEqual(ratio(t[fg], t[bg]), need, f"{fg} on {bg}")
+                    self.assertFalse(any(is_cream(t[g]) for g in ("ground", "ground-2", "ground-3")))
+
+    def test_a_new_project_never_starts_on_plain_white_or_black(self) -> None:
+        sys.path.insert(0, str(SCRIPTS))
+        import argparse
+        import random
+        import decide
+        ask = argparse.Namespace(brand=None, kind=None, style=None)
+        for trade in decide.LIB["trades"]:
+            kinds = {decide.deal(trade, ask, [], random.Random(i))["kind"] for i in range(60)}
+            with self.subTest(trade=trade):
+                self.assertFalse(kinds & {"white", "night"})
+                self.assertGreater(len(kinds), 1, "one trade must not always get the same kind of page")
+        ask.kind = "white"
+        self.assertEqual(decide.deal("saas", ask, [], random.Random(1))["kind"], "white")
+
+    def test_library_is_complete(self) -> None:
+        lib = json.loads((SCRIPTS / "decide.json").read_text(encoding="utf-8"))
+        for t in lib["types"]:
+            for face in filter(None, (t["display"], t["text"], t["mono"])):
+                self.assertIn(face, lib["fonts"], "every dealt face needs a load link")
+        heroes = set(re.findall(r"(?m)^\| ([A-Z]) \|", (SKILL / "references" / "hero.md").read_text(encoding="utf-8")))
+        for name, t in lib["trades"].items():
+            made = [p for p in lib["palettes"] if name in p["trades"]]
+            with self.subTest(trade=name):
+                self.assertGreaterEqual(len(made), 4)
+                self.assertGreaterEqual(len({p["kind"] for p in made}), 3, "a trade must never have only one kind of ground")
+                self.assertLessEqual(set(t["heroes"]), heroes)
+                for s in t["styles"]:
+                    self.assertTrue(any(p["kind"] in lib["styles"][s] for p in made), s)
+        for p in lib["palettes"]:  # a palette without colour is for trades whose own work brings it
+            if max(p["accent"][1], p["ground"][1]) < 0.03:
+                self.assertLessEqual(set(p["trades"]), {"agency", "portfolio", "fashion", "realestate"}, p["id"])
+        for s in lib["styles"]:
+            self.assertTrue((SKILL / "references" / "styles" / f"{s}.md").is_file(), s)
+            self.assertGreaterEqual(sum(s in x["styles"] for x in lib["types"]), 3, s)
+
+    def test_reads_the_trade(self) -> None:
+        for brief, trade in ((self.BRIEF, "devtool"), ("Landing page for my bakery and coffee bar", "food"),
+                             ("A dental clinic with two doctors", "health"), ("A yoga retreat with massage", "wellness"), ("An online marketplace for art prints", "retail"),
+                             ("A calendar and focus planner for a working day", "consumer")):
+            self.assertEqual(self.deal("--no-record", brief=brief)["trade"], trade)
+        self.assertEqual(run("decide.py", "xyzzy").returncode, 2)
+
+    def test_deals_vary_and_do_not_repeat(self) -> None:
+        got = [self.deal("--again", "--seed", str(i), "--trade", "saas") for i in range(6)]
+        self.assertEqual(len({g["palette"] for g in got}), 6)
+        self.assertGreaterEqual(len({g["kind"] for g in got}), 3)
+        for a, b in zip(got, got[1:]):
+            self.assertNotEqual(a["style"], b["style"])
+            self.assertNotEqual(a["hero"], b["hero"])
+            self.assertFalse({a["kind"], b["kind"]} <= {"white", "night"}, "two plain grounds in a row")
+
+    def test_one_deal_per_project(self) -> None:
+        first = self.deal("--seed", "1")
+        css = (self.dir / ".ui-guru" / "palette.css").read_text(encoding="utf-8")
+        self.assertIn(f'--palette: "{first["palette"]}"', css)
+        self.assertIn("[data-band]", css)
+        p = run("decide.py", self.BRIEF, "--project", str(self.dir))
+        self.assertIn("already has its palette", p.stdout)
+        self.assertEqual(css, (self.dir / ".ui-guru" / "palette.css").read_text(encoding="utf-8"))
+
+    def test_brand_colour_becomes_the_accent(self) -> None:
+        d = self.deal("--brand", "#0a7a55", "--seed", "2")
+        self.assertIn("-brand", d["palette"])
+        hue = float(re.search(r"--accent: oklch\([\d.]+ [\d.]+ ([\d.]+)\)", d["css"]).group(1))
+        self.assertTrue(155 <= hue <= 170, hue)
 
 
 class CopyLint(Tmp):
@@ -289,6 +459,17 @@ class Contrast(unittest.TestCase):
         self.assertEqual(run("contrast.py", "--pairs", "oklch(0.2 0.01 260):oklch(0.98 0.002 90)").returncode, 0)
 
 
+class ContrastBand(Tmp):
+    def test_band_colours_are_checked(self) -> None:
+        css = self.dir / "t.css"
+        css.write_text(":root { --ground: #ffffff; --ink: #111111; }\n[data-band] { --ground: #111111; --ink: #333333; }", encoding="utf-8")
+        p = run("contrast.py", "--tokens", str(css))
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn("1 pass, 0 fail", p.stdout)
+        css.write_text(css.read_text(encoding="utf-8").replace("#333333", "#eeeeee"), encoding="utf-8")
+        self.assertEqual(run("contrast.py", "--tokens", str(css)).returncode, 0)
+
+
 class FinishCheck(Tmp):
     def test_hook_is_silent_without_a_build(self) -> None:
         self.assertEqual(run("check.py", "--hook", cwd=self.dir).returncode, 0)
@@ -309,6 +490,18 @@ class FinishCheck(Tmp):
         p = run("check.py", "--hook", "--no-shots", cwd=site, stdin="{}")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("PASS", p.stdout)
+
+    def test_project_root_stops_at_the_temp_folder(self) -> None:
+        shutil.copy(self.dir / "good.html", self.dir / "index.html")
+        code = ("import sys, tempfile, pathlib; sys.path.insert(0, sys.argv[1]); import check; "
+                "tempfile.gettempdir = lambda: sys.argv[2]; print(check.project_root(pathlib.Path(sys.argv[3]), None))")
+        (self.dir / "package.json").write_text("{}", encoding="utf-8")
+        page = self.dir / "site" / "index.html"
+        page.parent.mkdir()
+        shutil.copy(self.dir / "good.html", page)
+        out = subprocess.run([sys.executable, "-c", code, str(SKILL / "scripts"), str(self.dir), str(page)],
+                             capture_output=True, text=True)
+        self.assertEqual(Path(out.stdout.strip()).name, "site", out.stderr)
 
     def test_done_stops_blocking(self) -> None:
         shutil.copy(self.dir / "bad.html", self.dir / "index.html")
@@ -445,6 +638,23 @@ class LayoutProbe(Tmp):
                        ".l{width:400px;display:grid;grid-template-columns:1fr auto auto;gap:4px}.r{display:contents}"
                        "kbd{justify-self:start;height:20px;min-width:20px;box-sizing:border-box}", widths="1440")
         self.assertNotIn("kbd-align", p.stdout)
+
+    def test_product_window_is_four_by_three(self) -> None:
+        rows = "".join(f"<p>Row {i} with some text in it</p>" for i in range(30))
+        css = ".f{width:800px;overflow:hidden;border:1px solid #999;box-sizing:border-box}p{margin:0}"
+        bad = self.probe("flat.html", f'<div class="f" data-mockup="browser">{rows}</div>', css + ".f{height:330px}", widths="1440")
+        self.assertEqual(bad.returncode, 1, bad.stdout)
+        self.assertIn("frame-ratio", bad.stdout)
+        good = self.probe("whole.html", f'<div class="f" data-mockup="browser">{rows}</div>', css + ".f{aspect-ratio:4/3}", widths="1440")
+        self.assertEqual(good.returncode, 0, good.stdout)
+        self.assertNotIn("frame-", good.stdout)
+        empty = self.probe("empty.html", '<div class="f" data-mockup="app"><p>One row</p></div>', css + ".f{aspect-ratio:4/3}", widths="1440")
+        self.assertIn("frame-empty", empty.stdout)
+
+    def test_mono_text_that_is_not_code_warns(self) -> None:
+        p = self.probe("mono.html", '<p class="d">12 March 2026</p><code>npm run build</code>', '.d,code{font-family:"Geist Mono",monospace}')
+        self.assertIn("mono-misuse", p.stdout)
+        self.assertNotIn("npm run", p.stdout)
 
     def test_check_runs_the_probe(self) -> None:
         (self.dir / "wide.html").write_text(

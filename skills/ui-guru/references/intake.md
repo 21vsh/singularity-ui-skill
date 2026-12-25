@@ -54,7 +54,7 @@
 "Which visual direction fits best? (I can mix two closest ones)"
 Offer the 3 styles from `styles/index.md` that best fit Q1 to Q5, plus "Choose for me".
 Each option's description = the style's one-line feel + one signature move. Example options:
-- Dark Precision (near-black, hairlines, mono labels, real product UI in the hero)
+- Dark Precision (near-black, hairlines, one live accent, real product UI in the hero)
 - Editorial Warm (big serif, photographs lead, slow elegant motion)
 - Choose for me (I pick the best fit and show you the Direction Card)
 
@@ -66,7 +66,7 @@ When the question tool supports previews, show a tiny ASCII sketch of each style
 |---|---|---|
 | Brand unknown | "Do you have brand assets I must use?" | Logo + colours / Logo only / Nothing yet, design it / I will send them later |
 | Motion unclear | "How much motion do you want?" | Subtle (UI feedback only) / Balanced (hero entrance + hover + a few reveals) / Expressive (pointer effects, scroll scenes, smooth scroll) |
-| Theme unclear | "Light, dark, or both?" | Light / Dark / Both with a toggle / Follow the system |
+| No brand colour | "Which palette feels like you?" | Three names from `decide.py --list --trade <trade>`, each of a different kind, with its one-line reason / Deal one for me |
 | Product page | "Should I show the product in device mockups?" | Yes, laptop + phone / Browser window only / Phone only / No mockups |
 | Fonts | "Do you own licences for any paid fonts?" | No, use free premium fonts / Yes (name them) / Suggest paid upgrades only |
 | References | "Any sites you love or want to avoid looking like?" | Free text via Other / No references |
@@ -79,7 +79,7 @@ When the question tool supports previews, show a tiny ASCII sketch of each style
 
 | Answer | Leads to |
 |---|---|
-| Developers + Trust | Dark Precision or Swiss Minimal; mono accent font; motion 2; product UI hero |
+| Developers + Trust | Dark Precision, Technical Line or Swiss Minimal; motion 2; product UI hero |
 | Business buyers + Trust | Swiss Minimal or Fintech Premium; proof near the CTA; motion 2 |
 | Consumers + Excitement | Playful Pop or Bold Kinetic; colour; motion 4; pointer effect in hero |
 | Consumers + Warmth | Editorial Warm or Soft Organic; photographs; motion 2 to 3; Lenis on |
@@ -107,9 +107,8 @@ Infer each answer in this order and write the result into the Direction Card.
    flagship products → awe.
 5. **Tone** follows feeling: trust → plain; excitement → bold or friendly; warmth → friendly or
    editorial; awe → editorial.
-6. **Style** with `direction.md`; avoid the style used on the previous project if
-   `.ui-guru/history.json` exists in the workspace (create it after the build:
-   `{ "builds": [{ "date": "YYYY-MM-DD", "style": "...", "fonts": [...], "accent": "..." }] }`).
+6. **Style, palette, type, hero and rhythm** with `python <skill>/scripts/decide.py "<brief>"`. It deals from what
+   suits the trade, avoids the last builds and records the result in `.ui-guru/history.json`.
 7. **Motion** from the style's intensity. Smooth scroll on for marketing, editorial and portfolio
    sites; off for apps, dashboards, docs and anything with long forms.
 8. **Mockups** on when the product is software and the client has no screenshots.

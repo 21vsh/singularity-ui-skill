@@ -17,7 +17,7 @@ this project, from the user's audience and offer, and the report says why.
    layout, because the proof sets the layout.
 4. **What should it feel like?** Three adjectives the client would sign (calm, exact, warm; loud,
    quick, cheeky). Each adjective becomes a measurable choice: calm means larger spacing and slower
-   motion; exact means a grotesk, hairlines and a mono; warm means a serif or humanist sans and real
+   motion; exact means a grotesk, hairlines and tabular figures; warm means a serif or humanist sans and real
    photography of people.
 5. **One idea to own.** A single memorable device carried through the page: a giant word, an
    italic turn in each headline, a live product list, a hand-drawn character, a colour band. One,
@@ -46,7 +46,7 @@ Two systems cover almost every strong site:
 
 | System | Families | Seen on |
 |---|---|---|
-| **Product** | one grotesk for display and text + one mono for labels, data and code (+ one accent face used once or twice: a serif italic, a pixel or hand face) | software, AI tools, developer products, fintech |
+| **Product** | one grotesk for display and text, a mono for code only (+ one accent face used once or twice: a serif italic, a pixel or hand face) | software, AI tools, developer products, fintech |
 | **Studio** | one expressive display face (huge grotesk, wide, condensed or a light serif) + one quiet text sans | agencies, portfolios, brand studios |
 
 Measured display settings (desktop, 1440px):
@@ -64,9 +64,9 @@ Measured display settings (desktop, 1440px):
   the tightest values (a 130px light can sit at -0.09em, a 52px medium at -0.01em). Body is 0.
 - **Body text** is 16 to 20px, weight 400 (sometimes 500 for small UI), line height 1.4 to 1.5,
   colour at 60 to 70% of the ink (still 4.5:1).
-- **Mono labels** are 11 to 12px, used for stats, data, code, captions, table headers and labels
-  inside product UI. Many measured sites also put a tracked mono label above each heading; this
-  skill does not (house rule 1, no eyebrows): the heading itself names the chapter.
+- **Small labels** are 12 to 13px in the text face, used for stats, table headers and labels inside product UI.
+  Many measured sites set them in a tracked mono and repeat one above each heading; this skill does neither
+  (house rules 1 and 4): the heading itself names the chapter, and mono is for code.
 - **The italic turn:** a light serif headline whose second line is the italic of the same face
   ("You plan the trip. *We carry the bags.*"). It reads human and premium in one move.
 - **Uppercase display** belongs to studios and posters only, with tracking near -0.06em at 100px+.

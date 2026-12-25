@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+- `check.py`: a stray `package.json` in the home or temp folder no longer turns that whole folder into the project.
+- Icons: `react-icons` is allowed, one icon pack per project.
+- The look is decided, not defaulted. New `scripts/decide.py` reads the trade from the brief and deals a style, one of
+  38 original palettes, a type pairing, a hero composition and a section rhythm, avoiding what the last builds used.
+  It prints a colour block with every text pair passing contrast, plus an opposite field (`[data-band]`).
+  - `foundation.css` no longer ships a blue-on-white default or an unused dark theme: its greys are placeholders and
+    `ui_lint.py` fails (`palette-unchosen`) until a palette is set. New warnings: `palette-default`, `theme-unasked`.
+- No numbers above headings, no text under a button, no caption under a drawn visual, no subtitle by habit
+  (house rule 1). `ui_lint.py`: `eyebrow-number`, `cta-note`, `visual-caption`, `subtitle-habit`, `two-tone-repeat`.
+- A product window on a landing page is 4:3, whole and full at rest (`hero.md` 2b, `data-mockup`).
+  `layout_probe.py`: `frame-ratio` fails, `frame-empty` warns.
+- Monospace only for code, terminals, commands and keys, on every style (house rule 4). `mono-misuse` in both checks.
+- `contrast.py` also checks the `[data-band]` colours, and `check.py` shows the result for every stylesheet.
+- Section rhythm and one feature-card recipe in `layout.md` section 3.
+- Examples: monospace kept to code in Corvo, Relay, Orrery and Quarry; the small print beside the main button removed
+  in Pocket Garden and Switchyard. Corvo and Relay show
+  their product window whole at 4:3. Numbers and figure captions removed in Atelier Noor, Relay and Sundial.
+- The first deal is never plain white or near-black, more palettes suit AI and security products, and the band
+  colours keep a bright accent instead of a brown one. `decide.py` prints a working `<link>` for every face it deals.
+- Fontshare: one `<link>` per family. Two families in one link load the wrong font. `ui_lint.py`: `fontshare-pair` fails.
+- `check.py` also runs copy, contrast and layout on the local pages the page links to, not only the home page.
+- `copy_lint.py`: a bracketed placeholder such as [name] warns (`open-placeholder`) instead of failing, so a page
+  can ship with a marked gap rather than an invented fact.
+- Hero headlines: sans at 560 to 700, serif at 400 to 500; thin weights only from 80px up.
+- Component examples recoloured from the palette library: market kit (pistachio and aubergine), day bento (rose), soft
+  kit (sky and navy). One box model for all three, so nothing overlaps by accident.
 - Cascading menus and picker feel, from the Linear team's talk: a submenu is the same surface as its parent
   (`components.md` §4, kit `assets/menu.css`), plus `ux-details.md` §6 (pickers, tooltip timing, motion with a
   purpose, instant feel) and three checklist lines.

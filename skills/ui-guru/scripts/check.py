@@ -11,7 +11,7 @@ Usage:
   python check.py --done "user said ship it"        stop blocking; open failures go in the report
   python check.py --widths 1440,390 --no-shots      options for a manual run
 
-What it runs, from the page's folder:
+What it runs, from the page's folder (copy, contrast and layout also cover the local pages it links to):
   1. ui_lint.py     house rules in the code (ERROR fails)
   2. copy_lint.py   machine-written copy (ERROR fails)
   3. contrast.py    every --ground/--ink token pair in linked local CSS and the page (FAIL fails)
@@ -33,7 +33,9 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -88,6 +90,20 @@ def linked_css(page: Path) -> list[Path]:
     return out
 
 
+def linked_pages(page: Path) -> list[Path]:
+    """The other local pages this page links to: a two-page site is checked as two pages."""
+    try:
+        src = page.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    out: list[Path] = []
+    for href in re.findall(r'<a\b[^>]*\bhref="([^"#?:]+\.html?)(?:[#?][^"]*)?"', src):
+        f = (page.parent / href.lstrip("/")).resolve()
+        if f.is_file() and f != page.resolve() and f not in out:
+            out.append(f)
+    return out[:7]
+
+
 def tail(text: str, n: int = 12) -> str:
     lines = [l for l in text.splitlines() if l.strip()]
     return "\n".join(lines[-n:])
@@ -96,7 +112,10 @@ def tail(text: str, n: int = 12) -> str:
 def project_root(page: Path, base: Path | None) -> Path:
     """The folder with package.json above the page, else where the build was armed, else the page's folder."""
     folder = page.resolve().parent
+    shared = {Path.home().resolve(), Path(tempfile.gettempdir()).resolve()}  # a stray package.json there is not a project
     for up in (folder, *list(folder.parents)[:4]):
+        if up in shared:
+            break
         if (up / "package.json").is_file():
             return up
         if (up / ".git").exists() or (base and up == base.resolve()):
@@ -113,14 +132,16 @@ def check(page: Path, root: Path | None, widths: str, shots: bool, base: Path | 
     report.append(f"[{'PASS' if code == 0 else 'FAIL'}] ui_lint\n{tail(out)}")
     ok &= code == 0
 
-    code, out = run([str(HERE / "copy_lint.py"), str(page), "--quiet"], folder)
+    others = linked_pages(page)
+    code, out = run([str(HERE / "copy_lint.py"), str(page), *map(str, others), "--quiet"], folder)
     report.append(f"[{'PASS' if code == 0 else 'FAIL'}] copy_lint\n{tail(out)}")
     ok &= code == 0
 
-    targets = [str(p) for p in linked_css(page)] + [str(page)]
+    pages = [page, *others]
+    targets = list(dict.fromkeys(str(p) for one in pages for p in linked_css(one))) + [str(p) for p in pages]
     code, out = run([str(HERE / "contrast.py"), "--tokens", *targets], folder)
     fails = [l for l in out.splitlines() if l.startswith("FAIL")]
-    report.append(f"[{'PASS' if code == 0 else 'FAIL'}] contrast\n" + ("\n".join(fails) or tail(out, 2)))
+    report.append(f"[{'PASS' if code == 0 else 'FAIL'}] contrast\n" + ("\n".join(fails) or "\n".join(l for l in out.splitlines() if " pass, " in l) or tail(out, 2)))
     ok &= code == 0
 
     code, out = run([str(HERE / "design_audit.py"), str(page)], folder)
@@ -128,15 +149,17 @@ def check(page: Path, root: Path | None, widths: str, shots: bool, base: Path | 
     report.append("[AUDIT] design numbers for the refine pass (references/refine.md; report only):\n"
                   + ("\n".join(warns) or "no leaks found"))
 
-    probe_args = [str(HERE / "layout_probe.py"), str(page), "--widths", widths]
-    if root:
-        probe_args += ["--root", str(root)]
-    code, out = run(probe_args, folder)
-    if "no Chrome" in out or "not measured" in out:
-        report.append("[WARN] layout: not measured (no Chrome/Edge). Say so in the report.")
-    else:
-        report.append(f"[{'PASS' if code == 0 else 'FAIL'}] layout (measured in the browser)\n{tail(out, 10)}")
-        ok &= code == 0
+    def probe(one: Path) -> tuple[int, str]:
+        return run([str(HERE / "layout_probe.py"), str(one), "--widths", widths, *(["--root", str(root)] if root else [])], folder)
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for one, (code, out) in zip(pages, pool.map(probe, pages)):
+            name = f" {one.name}" if others else ""
+            if "no Chrome" in out or "not measured" in out:
+                report.append(f"[WARN] layout{name}: not measured (no Chrome/Edge). Say so in the report.")
+            else:
+                report.append(f"[{'PASS' if code == 0 else 'FAIL'}] layout{name} (measured in the browser)\n{tail(out, 10)}")
+                ok &= code == 0
 
     code, out = run([str(HERE / "project_map.py"), str(project_root(page, base)), *(["--write"] if base else [])], folder)
     found = [l for l in out.splitlines() if l.startswith(("ERROR", "WARN", "NOTE"))]

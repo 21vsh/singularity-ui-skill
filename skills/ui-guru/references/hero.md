@@ -9,11 +9,16 @@ in the visual. Beautiful and minimal: one effect, done well.
 
 1. **Headline:** 4 to 10 words, says the outcome or what the thing is. Two-tone allowed (second half
    in ink-2) or one accent word in a serif italic ("Line drawings that *answer* the pointer.").
-2. **Sub:** one or two sentences, 16 to 20px, ink-2, max 56ch. Concrete: what it does, for whom.
+   Name the thing in it: a stranger knows the category from the headline alone ("Release notes from your
+   merged pull requests", not "Ship the code. We write it up.").
+2. **Sub:** one sentence, 16 to 20px, ink-2, max 56ch, with one hard fact from the brief (what is free, what it
+   reads from, where it publishes). Leave it out when the headline and the visual already say it.
 3. **Action:** one primary button (+ an optional secondary, or a copyable install command for dev
    tools: `$ npm i package` with a copy button).
 4. **The visual:** product UI, a figure, a photo collage, type itself, or an object.
-5. Optional proof directly under the action: one line ("Used by the teams at …" with real logos only).
+
+**Nothing goes under the button.** No "Connect in minutes", no "No card needed", no trust line. A fact worth
+saying goes in the sub, above the button. No caption under the visual. `ui_lint.py`: `cta-note`, `visual-caption`.
 
 No eyebrow above the headline (house rule 1). A small announcement pill linking to news is allowed
 above the headline only if it is a real link to a real announcement, and never on every page.
@@ -23,10 +28,10 @@ above the headline only if it is a real link to a real announcement, and never o
 | # | Composition | Seen on | Fits |
 |---|---|---|---|
 | A | **Centred statement + framed product in perspective:** headline and sub centred, a tab row switching example screens, the product in a browser/device frame tilted in 3D below, a warm field behind | tasteskill.dev | warm glow, AI products, dev tools |
-| B | **Left headline + dimmed full product UI:** 2-line headline left at 48 to 64px, a one-line sub, then the full app UI wide and darkened, revealing on scroll | linear.app | dark precision, SaaS |
+| B | **Left headline + whole product UI:** 2-line headline left at 48 to 64px, a one-line sub, then the app in a 4:3 window at 8 to 10 columns, shown whole (section 2b) | linear.app | dark precision, SaaS |
 | C | **Compact centre + figure on a grid floor:** 34 to 48px headline, sub, install command + button, then an isometric line figure that reacts to the pointer | hairline | technical line, libraries |
 | D | **Giant kinetic type + objects:** two lines of very large type offset left/right, 3D or illustrated objects tucked between letters that follow the pointer, a bracketed sub-line, one outlined button | gsap.com | bold kinetic, launches, agencies |
-| E | **Headline left, sub right + showcase card:** headline 40 to 56px left, a short sub aligned right on the same baseline, then a wide rounded card with an animated background (shader) and floating code/UI windows | reactbits.dev | glass depth, dev tools, creative tools |
+| E | **Headline left, sub right + showcase card:** headline 40 to 56px left, a short sub aligned right on the same baseline, then a rounded card with an animated background (shader) and floating code/UI windows | reactbits.dev | glass depth, dev tools, creative tools |
 | F | **Editorial giant type + photo collage:** stacked display serif at 160 to 220px (compressed + italic mix), photographs overlapping the letters at different depths that drift with the pointer and scroll | Walton Foundation report | editorial warm, reports, culture, NGOs |
 | G | **Index hero:** a plain page title, filter tabs, then the grid starts immediately (the content is the hero) | linear.app/customers, hairline/figures | catalogues, customers, blogs, docs |
 | H | **Split:** text in 5 columns, visual in 7 (photo with arch crop, device, card objects) | many | soft organic, fintech, local business |
@@ -36,6 +41,21 @@ above the headline only if it is a real link to a real announcement, and never o
 | L | **Light source for AI:** a dark ground with a breathing orb or curtain of light behind a short headline and an inline prompt field (the product's own input as the CTA), example prompts as chips under it | AI products | cinematic-dark, warm-glow |
 | M | **Social-proof first:** a small pill above the headline with three overlapping avatars and a real, sourced line ("Used by the design team at <client>"), then headline, sub, one action; only with real proof | SaaS, communities | swiss-minimal, playful-pop |
 | N | **Product as hero, app-first:** the live app itself fills the first screen (an interactive demo, not a screenshot) with a one-line headline docked above it | tools, AI apps | dark-precision, cinematic-dark, soft-expressive |
+
+## 2b. The product window: 4:3, whole and full
+
+A wide, short window (2:1 and flatter) looks like a cropped strip, and its right half is usually empty.
+On a landing page every browser or app window is **4:3**: never wider, never shorter.
+
+- Mark it `data-mockup="browser"` or `data-mockup="app"`. `foundation.css` sets the ratio and a width that fits one
+  screen: about 1010 × 760 at 1440 × 900.
+- **Pick the composition that gives it room.** Split (H): text in 5 columns, window in 7, about 700 × 525.
+  Stacked (A, B, E): the window centred or on the text's left edge at 8 to 10 columns, not stretched to 12.
+- **Fill it.** Draw the screen at 1024 × 768 or 1200 × 900 and give it enough real rows to reach the bottom edge: a
+  list beside the open item, never a blank pane. If the last row is cut, cut it mid-row on purpose.
+- **Full at rest.** An entrance may move the window, not leave a pane empty until a script runs.
+- Phone: 4:5, one pane only (the open item, not the list and the item side by side).
+- `layout_probe.py`: `frame-ratio` fails, `frame-empty` warns.
 
 Hero height: content-driven (not always 100vh). A full-screen hero only when the visual deserves it;
 use `min-height: min(100svh, 960px)`. The next section should peek in at 768px wide and up when the
@@ -128,7 +148,8 @@ cursor tags, photo flow, icon cloud): `showcase-patterns.md`.
 - [ ] Headline says what it is in under 10 words; no eyebrow above it.
 - [ ] A real visual (product, figure, photograph, type) that shows the thing.
 - [ ] One pointer effect, matched to the style, quiet, paused off screen, off on touch and reduced motion.
-- [ ] One primary action; secondary is visibly lower in weight.
+- [ ] One primary action; secondary is visibly lower in weight. Nothing written under it.
+- [ ] The product window is 4:3, whole, and filled to its bottom edge at rest.
 - [ ] At 390px: headline 36 to 48px, no overflow, visual still meaningful (crop or swap it).
 - [ ] The next section peeks or the hero is clearly complete.
 - [ ] LCP fast, no layout shift when fonts load.

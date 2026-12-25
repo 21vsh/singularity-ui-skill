@@ -22,6 +22,8 @@ Dials C5 Co5 D3 M4 O4.
   line height 0.95.
 
 ## Colour
+Takes these grounds: field, deep, white. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Dark navy or white ground, 2 to 3 loud colours, white for sticker borders:
 ```
 --ground: oklch(0.24 0.04 270) or oklch(0.99 0.003 90); --ink: oklch(0.98 0 0) or oklch(0.2 0.03 270);

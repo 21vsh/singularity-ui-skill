@@ -15,7 +15,7 @@ something in place. Title and summary are readable without hover.
 |---|---|---|---|
 | **Fold-out rows** | services with a short explanation | a press opens the row's detail panel | `aria-expanded`; the first row may start open |
 | **Disclosure ledger** | dense, practical offers | a row opens to scope, price or deliverables | native `details`; no button inside `summary` |
-| **Numbered rhythm** | a real sequence: process, chapters | large numerals set the order, copy stays compact | never number things that have no order |
+| **Connected steps** | a real sequence: process, set-up | an `<ol>` whose icons or panels are joined by one line; copy stays compact | no numbers above or beside the headings (house rule 1) |
 | **Detail nudge** | technical services, features | arrow and meta shift a few px together | `transform` only; nothing needed hides on hover |
 | **Pointer gallery** | image-led portfolios | one fixed preview changes with the active row | focus drives it too; on touch each row has its own picture |
 | **Image shutter** | visual work with distinct results | the active row uncovers one picture | same on focus and tap; fixed space, no layout shift |
@@ -24,7 +24,7 @@ something in place. Title and summary are readable without hover.
 | **Depth reveal** | architecture, editorial | a row grows into a large picture with slight parallax | still picture when motion is reduced |
 | **Mosaic expansion** | a few rich case studies | a tile grows into a focused view | a close button, and Back closes it |
 
-Clarity first: fold-out, ledger or numbered. Pictures are the proof: gallery, shutter, stacking or mosaic.
+Clarity first: fold-out, ledger or connected steps. Pictures are the proof: gallery, shutter, stacking or mosaic.
 
 ## 2. Navigation
 

@@ -178,8 +178,13 @@ def split_pair(pair: str) -> tuple[str, str]:
 COLOR_RE = r"(#[0-9a-fA-F]{3,8}\b|oklch\([^)]*\)|rgba?\([^)]*\)|hsla?\([^)]*\))"
 
 
-def read_tokens(path: Path) -> dict[str, str]:
+BAND_RE = re.compile(r"\[data-band\]\s*\{([^}]*)\}")
+
+
+def read_tokens(path: Path, band: bool = False) -> dict[str, str]:
+    """The page's colour tokens, or with band=True those of its [data-band] section (the opposite field)."""
     text = path.read_text(encoding="utf-8", errors="replace")
+    text = "\n".join(BAND_RE.findall(text)) if band else BAND_RE.sub("", text)
     tokens: dict[str, str] = {}
     for m in re.finditer(r"--([a-z0-9-]+)\s*:\s*([^;\n]+)", text):
         name, val = m.group(1), m.group(2)
@@ -265,6 +270,10 @@ def main() -> int:
             print("no --ground/--ink tokens found")
             continue
         status |= report(tr)
+        band = token_pairs(read_tokens(path, band=True))
+        if band:
+            print("[data-band]")
+            status |= report(band)
     if not rows and not a.tokens:
         ap.print_help()
     return status

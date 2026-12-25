@@ -170,7 +170,7 @@ Job: keep the next action close without a permanent toolbar.
 Reduced motion: bars fade in and out, no growth. Access: never hide a bar's only copy of a command;
 the dock and the island are reachable by keyboard (Tab lands on them, Escape collapses).
 
-## 8. Theme switch (light/dark)
+## 8. Theme switch (only when the user asked for one; `color.md` section 5)
 
 Job: make the switch feel like a deliberate change, not a flicker.
 

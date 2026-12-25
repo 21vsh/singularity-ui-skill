@@ -18,6 +18,8 @@ gentle photography, rounded but not bubbly, slow breathing motion. Dials C2 Co2 
 - Display 48 to 72px, weight 400 to 500, tracking -0.02em, line height 1.05. Body 17px, 1.7.
 
 ## Colour
+Takes these grounds: tint, white, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.98 0.006 150) /* mist */; --ground-2: oklch(0.93 0.02 120) /* sage mist */;
 --ink: oklch(0.27 0.02 140); --ink-2: oklch(0.47 0.02 140);

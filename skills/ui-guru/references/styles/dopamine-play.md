@@ -25,6 +25,8 @@ not childish; clean surfaces, no outlines or hard shadows (that is sticker-bold)
 - Large titles 30 to 34px weight 800, tracking -0.02em. Numerals tabular when they change.
 
 ## Colour
+Takes these grounds: white, tint, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 White or warm-white ground, a deep ink, and five list hues at the same lightness (check ink on each):
 ```
 --ground:  oklch(0.985 0.006 95);  --ground-2: oklch(0.96 0.01 95);

@@ -13,6 +13,24 @@
 <link rel="stylesheet" href="hero-effects/border-beam.css">
 <style>
   :root {
+    --palette: "frost-teal";
+    --ground: oklch(0.985 0.004 200);
+    --ground-2: oklch(0.95 0.005 210);
+    --ground-3: oklch(0.915 0.005 210);
+    --ink: oklch(0.21 0.02 210);
+    --ink-2: oklch(0.427 0.016 210);
+    --ink-3: oklch(0.52 0.014 210);
+    --line: color-mix(in oklch, var(--ink) 11%, transparent);
+    --line-strong: color-mix(in oklch, var(--ink) 24%, transparent);
+    --accent: oklch(0.48 0.081 200);
+    --accent-hover: oklch(0.43 0.073 200);
+    --accent-text: oklch(0.48 0.081 200);
+    --accent-ink: oklch(0.99 0 0);
+    --focus: oklch(0.48 0.081 200);
+    --positive: oklch(0.51 0.126 155);
+    --negative: oklch(0.55 0.2 25);
+    --warning: oklch(0.53 0.112 75);
+    color-scheme: light;
     --font-display-stack: "Geist", ui-sans-serif, sans-serif;
     --font-text-stack: "Geist", ui-sans-serif, sans-serif;
     --font-mono-stack: "Geist Mono", ui-monospace, monospace;

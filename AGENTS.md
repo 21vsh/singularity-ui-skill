@@ -25,7 +25,7 @@ ui-guru/
 │   ├── SKILL.md             workflow and house rules
 │   ├── references/          30 guides + 16 style files
 │   ├── assets/              foundation CSS, motion, drag and drop, hero effects
-│   └── scripts/             ui_lint, copy_lint, contrast, design_audit, layout_probe, project_map, attention_map, check, snap
+│   └── scripts/             decide, ui_lint, copy_lint, contrast, design_audit, layout_probe, project_map, attention_map, check, snap
 ├── examples/                pages built with the skill, plus "before" versions
 ├── assets/readme/           README images
 ├── tests/                   unittest suite for the scripts

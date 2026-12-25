@@ -117,7 +117,7 @@ References often show a row of customer logos. You never invent them.
 - If the client gave logos (and permission), show them monochrome at one optical size, in a
   single row with a mask fade, no hover colour.
 - If not, either omit the strip or show **marked placeholders**: neutral rounded rectangles with a
-  mono caption "Client logo", `data-placeholder`, and a note in the report.
+  small caption "Client logo", `data-placeholder`, and a note in the report.
 - Never draw lookalike marks, never type fake company names in a logo font, never "Trusted by
   10,000+ teams".
 

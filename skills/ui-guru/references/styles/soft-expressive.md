@@ -20,6 +20,8 @@ Android-first products. **Not for:** luxury, editorial, developer infrastructure
 - Display 48 to 64px, weight 600, tracking -0.025em. Body 16px, 1.5. Labels 14px 500.
 
 ## Colour (tonal palettes from one seed)
+Takes these grounds: tint, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 Pick a seed hue H. Generate tones in OKLCH: `tone-95 oklch(0.95 0.03 H)`, `tone-90 oklch(0.9 0.06 H)`,
 `tone-80 oklch(0.8 0.1 H)`, `tone-40 oklch(0.42 0.12 H)`, `tone-20 oklch(0.25 0.08 H)`.
 Containers use tone-90, text on them tone-20; primary actions tone-40 with white text.

@@ -14,7 +14,7 @@ motion that is exact. Dials C3 Co2 D3 M3 O2.
 - Mixed-style headline: one word in an italic or light weight ("for *Money Management*").
 
 ## Type
-- **Families: one grotesk + tabular numbers (same family if it has `tnum`) + optional mono.**
+- **Families: one grotesk + tabular numbers (same family if it has `tnum`).**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Satoshi**, **General Sans**, **Switzer** (great `tnum`), **Geist**, **Onest**.
   Italic accent: **Instrument Serif** italic or the sans light italic.
 - Paid upgrades: Aeonik, Söhne, GT America, ABC Whyte.
@@ -22,6 +22,8 @@ motion that is exact. Dials C3 Co2 D3 M3 O2.
   tabular-nums slashed-zero`; currency sign smaller (0.6em) and raised.
 
 ## Colour
+Takes these grounds: deep, white, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.16 0.04 270) /* deep ink blue */; --ground-2: oklch(0.21 0.05 270);
 --ink: oklch(0.98 0.005 270); --ink-2: oklch(0.75 0.03 270);

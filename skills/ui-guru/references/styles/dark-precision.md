@@ -1,6 +1,6 @@
 # Dark Precision
 
-**Feel:** a near-black instrument panel. Hairlines at 8% white, mono labels, real product UI in
+**Feel:** a near-black instrument panel. Hairlines at 8% white, small precise labels, real product UI in
 the hero, one quiet light source. Engineered, fast, serious. Dials C3 Co1 D3 M2 O2.
 **For:** developer tools, AI infrastructure, security, analytics, pro apps, dashboards.
 **Not for:** warm local brands, kids, wellness.
@@ -8,22 +8,24 @@ the hero, one quiet light source. Engineered, fast, serious. Dials C3 Co1 D3 M2 
 ## Signature moves (pick one)
 - The real product, live HTML, in the hero frame, running one small loop (a command runs, a row
   resolves).
-- Mono figure labels ("FIG 0.1", "01 / Intake") in 11 to 12px, used like a technical drawing.
+- A real terminal or code block as the hero visual, the one place this style uses mono.
 - Two-tone headings: the first sentence in near-white, the rest in grey at 55% (Linear move).
 - A thin top light: a faint radial glow (6 to 10% white) behind the hero product, never a gradient
   blob.
 
 ## Type
-- **Families: one sans + one mono.**
+- **Families: one sans; a mono only for the code and terminals on the page.**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Geist + Geist Mono** (Google), **Switzer + JetBrains Mono**, **Onest + Martian
   Mono**, **Hanken Grotesk + Fragment Mono**. Commit Mono and Departure Mono (OFL, GitHub) for
   character.
 - Paid upgrades: Söhne + Söhne Mono, ABC Diatype + Diatype Mono, Berkeley Mono (US Graphics) as mono.
 - Display 56 to 64px, weight 500 to 560 (variable axis), tracking -0.022em, line height 1.0.
   H2 40 to 48px, -0.022em. Body 15 to 16px, 400, line height 1.6, colour `--ink-2`.
-  Mono labels 11 to 12px, 400, uppercase allowed ONLY in mono labels, tracking 0.04em.
+  Labels 12 to 13px in the sans, sentence case. Mono only inside code, terminals and `kbd`.
 
 ## Colour
+Takes these grounds: night, deep. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.13 0.004 260);  --ground-2: oklch(0.165 0.005 260); --ground-3: oklch(0.2 0.006 260);
 --ink: oklch(0.97 0.003 260);     --ink-2: oklch(0.72 0.008 260);   --ink-3: oklch(0.62 0.008 260);
@@ -43,7 +45,7 @@ ground-3), never by shadow. Floating menus: ground-3 + border + `0 16px 40px okl
 - Container 1200 to 1280px. Header 64 to 72px, transparent over the hero, `backdrop-filter:
   blur(20px)` + bottom hairline once scrolled.
 - Hero: left-aligned headline (2 lines max) + one-line sub + one primary and one text link; below
-  it a full-width product window bleeding off the bottom edge, masked with a fade.
+  it a 4:3 product window at 8 to 10 columns, or the split with the window at 7 columns.
 - Sections: logo row in monochrome (60% opacity), a two-tone statement, three columns divided by
   vertical hairlines each with a line illustration, feature spotlight with live UI, changelog-style
   list, dense footer.
@@ -68,7 +70,7 @@ the marketing site (lerp 0.1), off in the app.
 ## Components
 Primary button: near-white fill with ground-coloured text (on dark), 32 to 36px tall in the nav,
 40px in the hero, radius 8 or pill. Secondary: ground-2 + hairline. Inputs: ground-2, hairline,
-focus = accent border + 3px accent ring at 25%. Tables: hairline rows, mono numbers, tabular
+focus = accent border + 3px accent ring at 25%. Tables: hairline rows, numbers in the sans, tabular
 figures. Command palette (⌘K) with no open animation.
 
 ## Don't

@@ -46,7 +46,7 @@ Write one line per item that could be better, with the screen and the selector. 
 - Text on the accent reaches 4.5:1 (`contrast.py`).
 
 ### Fonts
-- Two families at most (three only with a mono for code or figures).
+- Two families at most (three only with a mono for code).
 - A clear scale: about five or six sizes on a page, a big jump between body and display. Bold
   type means a display size that is truly large (clamp to 56 to 96px on desktop for heroes) with
   tight tracking, against calm 16 to 18px body text.

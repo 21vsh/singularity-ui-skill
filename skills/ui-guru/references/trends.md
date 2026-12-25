@@ -88,7 +88,7 @@ style file. The style file still sets type, spacing, radius and the icon library
 - **Is:** the future as imagined in the past: chrome, CRT glow, grid horizons, split-flap boards,
   space-age type.
 - **Build:** a wide or extended display face (Unbounded, Syne, Space Grotesk at bold, or a paid
-  extended grotesk), mono labels, a dark ground with one phosphor accent (amber or green), split-flap
+  extended grotesk), mono only on terminal screens, a dark ground with one phosphor accent (amber or green), split-flap
   or rolling digits for numbers, a faint scanline or dither texture at 3 to 5% opacity, technical
   hairline illustrations.
 - **Base styles:** technical-line, dark-precision, bold-kinetic.

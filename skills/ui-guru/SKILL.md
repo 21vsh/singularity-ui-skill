@@ -61,7 +61,7 @@ Read `references/intake.md` and ask **at least six questions**, in two rounds of
 always asked: what the site is and its screens, the tech stack, the target audience, what the
 audience should feel, the tone of voice, and the style direction (shown with the style atlas
 names). Add follow-ups from `intake.md` when the answers open a real decision (brand assets,
-motion intensity, light or dark, mockups, references, fonts the client licenses). Never ask what
+motion intensity, mockups, references, fonts the client licenses). Never ask what
 the project files already answer (detect the stack first, see Step 2).
 
 ### If "Select best on its own"
@@ -88,9 +88,19 @@ libraries and install lines: `references/stacks.md`.
 
 ## Step 3: choose the direction (the Direction Card)
 
-Read `references/direction.md`, then `references/styles/index.md`, then the ONE style file you pick
-(`references/styles/<style>.md`). The style file is law for this page: its type, colour, radius,
-borders, surfaces, motion intensity and effects allowed. Its font and icon names are candidates:
+**Deal the look first; never fall back to white with one blue.** Run it once per project:
+
+`python <skill>/scripts/decide.py "<the brief in one sentence>"` (add `--brand "#hex"` when the client has a colour)
+
+It reads the trade and deals a style, a named palette made for that trade, a type pairing, a hero composition
+and a section rhythm, skips what the last builds used, and writes the finished colour block to
+`.ui-guru/palette.css` with every contrast already passing. Take the deal; change a part only for a reason in
+the brief, and say the reason. The user's own words win over the deal. "Light or dark" is not a colour
+decision and is never asked: the palette decides it (`references/color.md` section 0).
+
+Read `references/direction.md`, then the ONE dealt style file (`references/styles/<style>.md`;
+`references/styles/index.md` only when you need another). The style file is law for this page: its type class, radius,
+borders, surfaces, motion intensity and effects allowed. The dealt palette is law for colour. Its font and icon names are candidates:
 choose the faces and the icon set for this project (`references/typography.md` section 1,
 `references/icons.md` section 3). Different briefs get different styles, fonts and icons; never
 default to the same look.
@@ -99,8 +109,9 @@ Before building, show the user a Direction Card (6 to 10 lines, plain text):
 
 ```
 Direction: <style name> - <one sentence why it fits this audience and feeling>
-Type: <display font> / <text font> [/ <mono or accent>] - <why for this audience>  (paid upgrade: <font> if licensed)
-Colour: <ground>, <ink>, <one accent> - <light/dark>
+Type: <display font> / <text font> [/ <accent>] [mono: only if the page shows code] - <why for this audience>  (paid upgrade: <font> if licensed)
+Palette: <its name>: <ground> ground, <accent> accent - <what in this client's work it answers>
+Rhythm: <pairs / one-band / colour-close / open>: <which sections change ground>
 Shape: radius <n/n/n>, hairline borders <token>, shadows only on floating layers
 Motion: <intensity 1-5>, smooth scroll <on/off>, hero effect: <name>
 Icons: <set, stroke weight, line/solid rule> - <why>
@@ -116,7 +127,8 @@ In Manual mode wait for "go" or changes. In Auto mode continue at once.
 Copy `<skill>/assets/foundation.css` (reset, tokens, type, focus, selection, scrollbar, grain,
 placeholders), `<skill>/assets/motion.css` (easing and duration tokens, named curves, reveal
 classes), `<skill>/assets/skeleton.css` and `<skill>/assets/loaders.css` into the project (a framework: into its global CSS,
-tokens mapped to its theme as in `references/stacks.md`). Set the tokens from the style file.
+tokens mapped to its theme as in `references/stacks.md`). Paste the dealt colour
+block over the placeholder greys, and set type, radius and motion from the style file.
 Rules for each layer:
 
 | Layer | Read |
@@ -140,7 +152,9 @@ family and one motion temperament. Variety lives between products, never between
 
 Read `references/screens.md`. List every screen and, per screen, every section in order with its
 one idea and its visual (product UI, photograph, illustration, type, data, mockup). Vary section
-shapes: never heading, subtitle, three cards on every section. Plan the hero with
+shapes: never heading, subtitle, three cards on every section. Apply the dealt rhythm: say which sections sit on
+`--ground`, on `--ground-2` or on `[data-band]`. Show the product whole once, in a 4:3 window
+(`data-mockup="browser"`); feature cards show parts of it, all panels in a row at one ratio. Plan the hero with
 `references/hero.md` (composition and the one hover/pointer effect it gets).
 
 For every screen decide what must be seen first, second and third, and the one main thing
@@ -205,9 +219,9 @@ a loading moment only covers a real wait, and the headline is readable anyway.
 
 Arm the finish check as soon as the first page file exists:
 `python <skill>/scripts/check.py --start index.html` (add `--root` with the parent folder when the page links to files above its own folder). From then on it runs by itself when you finish (Claude Code Stop hook): ui_lint, copy_lint,
-contrast on every token pair, `layout_probe.py` (measures the rendered page at 1440 and 390: a page that scrolls
+contrast on every token pair, on this page and the local pages it links to, `layout_probe.py` (measures the rendered page at 1440 and 390: a page that scrolls
 sideways fails; squeezed columns, tables hiding their key columns, tight small tracking and oversized sidebar
-headings warn), screenshots at 1440 and 390 in `.ui-guru/shots`. While anything
+headings, mono outside code warn; a product window that is not 4:3 fails), screenshots at 1440 and 390 in `.ui-guru/shots`. While anything
 fails, it sends the failures back and you keep working, three rounds at most. Run it by hand any
 time with `python <skill>/scripts/check.py`. If the user says to ship as it is:
 `python <skill>/scripts/check.py --done "<their words>"` and list what is open in the report.
@@ -216,7 +230,7 @@ Outside Claude Code (no hooks), run it yourself before reporting.
 1. `python <skill>/scripts/ui_lint.py <project or file>`: fix every ERROR, fix or justify each WARN.
    `python <skill>/scripts/copy_lint.py <page>`: placeholder text, greeting headlines, hype words,
    unverifiable claims, emoji badges, shouting labels. Fix every ERROR.
-   `python <skill>/scripts/layout_probe.py <page>`: fix the ERROR (the page scrolls sideways) and each WARN it prints.
+   `python <skill>/scripts/layout_probe.py <page>`: fix each ERROR (the page scrolls sideways, a product window off 4:3) and each WARN it prints.
 2. `python <skill>/scripts/contrast.py --pairs "<ink>:<ground>" ...` for every text and ground pair.
    `python <skill>/scripts/project_map.py <root> --write`: links and imports with nothing behind them, pages that
    do not exist, files in the wrong folder. Fix every ERROR; what to do with the rest is in `references/project-structure.md`.
@@ -290,8 +304,11 @@ When the user attaches screenshots or links of a design to match, the reference 
 ## House rules (they win over everything else)
 
 1. **No eyebrow labels.** Never a small kicker, tag or tracked label above a heading ("FEATURES",
-   "Why us", "Write."). Every section is: one heading, then its text. The features section is: a
-   title, a subtitle, then the content.
+   "Why us", "Write."), and **never a number** ("01", "02", "Step 1"): order on the page already says it.
+   **No text that repeats or decorates:** nothing under a button ("Connect in minutes", "No card needed"),
+   no caption under a visual, no subtitle a section can stand without. Every section is a heading and its
+   content; add one sentence only when it carries a fact the heading and the visual do not.
+   `ui_lint.py`: `eyebrow`, `eyebrow-number`, `cta-note`, `visual-caption`, `subtitle-habit`.
 2. **Hairline borders, not rings.** Edges are `1px solid var(--line)` (or `0.5px` on 2x screens via
    the token). Never `outline` or `box-shadow: 0 0 0 Npx` to fake an edge, never outer glows. The
    keyboard focus ring is the one allowed ring.
@@ -300,11 +317,15 @@ When the user attaches screenshots or links of a design to match, the reference 
 4. **Two font families, three at most.** Never Inter, Roboto, Open Sans, Poppins, Montserrat, Lato,
    Arial or the system stack as the brand face (`references/typography.md` has the banned list and
    what to use instead). Headings get tight tracking; body never.
+   **Monospace only for code:** a terminal, a code block, a command to copy, a key, a commit hash. Never for
+   labels, dates, prices, counts, tags, navigation or captions, on any style: use the text face with
+   `tabular-nums`. No code on the page means no mono font on the page (`mono-misuse`).
 5. **No generic gradients.** No purple-to-blue, no rainbow text, no gradient buttons, no gradient
    on every card. Allowed: a style's own grain, mesh or glow ground, eased (multi-stop) fades,
    and gradients a style file explicitly lists.
-6. **Premium icons, one library per page,** chosen for the style (`references/icons.md`). Never
-   react-icons, emoji as icons, or mixed libraries.
+6. **One icon set per page,** chosen for the style (`references/icons.md`). Any large library is
+   fine (react-icons, Iconify, Phosphor, Tabler, Hugeicons); with react-icons use one pack
+   (`react-icons/pi`, not `pi` plus `fa`). Never emoji as icons or mixed sets.
 7. **Animated skeletons, never loading text.** Skeletons match the final geometry.
 8. **Smart placeholders.** Avatars from DiceBear (generated locally; Glyphs for profile pictures, Glass for covers, Shape Grid for workspace icons), images as
    designed placeholders, never grey boxes with an X, never lorem ipsum.
@@ -323,6 +344,10 @@ When the user attaches screenshots or links of a design to match, the reference 
 14. **No cream.** No cream, beige, ivory or pastel-paper grounds: it is a default AI look. Use a clean
     near-white (chroma under 0.005), a deep dark or one saturated colour field, and vary the palette from
     project to project. Cream only when the user or their brand asks for it (`references/color.md` §3).
+15. **The palette is dealt, one per site.** Never the kit's greys, never blue on white by habit, never a second
+    theme nobody asked for (`palette-unchosen`, `palette-default`, `theme-unasked`).
+16. **A product window on a landing page is 4:3.** Never wider or shorter, whole, and full of real rows at rest: no
+    empty pane waiting for an animation (`references/hero.md` §2b; `layout_probe.py`: `frame-ratio`, `frame-empty`).
 
 ## Never (the AI-slop tells, full list in `references/anti-patterns.md`)
 
@@ -344,7 +369,7 @@ avatars marked as stand-ins. Verify, report.
 
 **Example 2.** User: "Redesign our dashboard, it looks generic" (a Next.js repo with shadcn). Step 0;
 they choose Manual. Six questions (stack is detected, so that question confirms it). Direction: Dark
-Precision (Geist + Geist Mono, hairlines at 8% white, motion 2, Lenis off because it is an app).
+Precision (one grotesk, tabular figures, hairlines at 8% white, motion 2, Lenis off because it is an app).
 Screens: overview, table view, settings, empty and loading states with skeletons.
 
 **Example 3.** User: "Make a mockup of our app on a phone and a laptop for the hero." Mockups from

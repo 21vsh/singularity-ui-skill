@@ -33,13 +33,15 @@ layers deep. Provide a solid fallback with `@supports not (backdrop-filter: blur
 in white at 90%, one soft drop shadow only when the tile floats.
 
 ## Type
-- **Families: one sans (rounded or neo-grotesk) + optional mono.**
+- **Families: one sans (rounded or neo-grotesk).**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Satoshi**, **General Sans**, **Plus Jakarta Sans** (only here, it suits glass),
   **Onest**, **Figtree**. Display alternative: **Clash Display** for punch.
 - Paid upgrades: SF Pro is not licensable for web; use Aeonik, GT Walsheim, PP Neue Montreal.
 - Display 56 to 72px, weight 600, tracking -0.03em. Body 16px, 1.55.
 
 ## Colour
+Takes these grounds: deep, tint, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 field: a 3-hue soft mesh, e.g. oklch(0.7 0.12 250), oklch(0.75 0.1 200), oklch(0.8 0.08 320) blurred 80px
 dark scene ground: oklch(0.14 0.02 270); light scene ground: oklch(0.95 0.02 240)

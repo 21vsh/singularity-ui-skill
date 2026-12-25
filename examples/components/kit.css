@@ -1,5 +1,6 @@
 /* Component sheets: a fixed 1200x900 board, scaled to fit the window by board.js.
    Each sheet sets its own tokens; this file holds the board and the shared primitives. */
+*, *::before, *::after { box-sizing: border-box; }
 html { scrollbar-gutter: auto; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 .stage { display: grid; place-items: center; min-height: 100svh; padding: 24px 0; }

@@ -27,13 +27,13 @@ final CTA → footer. Five to eight sections; each one earns its place.
 Screen: Home
 1. Header (sticky, blur after scroll) - logo, 4 links, Sign in, primary CTA
 2. Hero (composition C) - "headline" / sub / install cmd + button / isometric figure, dot-field effect
-3. Product (stacked) - title + subtitle, wide product UI with tab row (3 views)
-4. Features (bento, 5 tiles) - title + subtitle, each tile a real visual
+3. Product (stacked) - title, 4:3 product window with tab row (3 views), --ground-2
+4. Features (bento, 5 tiles) - title, each tile a real part of the product, --ground-2
 5. Proof (list) - 6 real customer logos in ink-2, one quote from the brief
 6. Pricing (3 plans) - toggle monthly/yearly
 7. FAQ (list) - 7 questions from real objections
 8. Final CTA (single statement) - one sentence + button
-9. Footer - 4 columns, legal row, theme toggle
+9. Footer - 4 columns, legal row, [data-band] shared with 8
 ```
 Check the plan: no two neighbouring sections share a shape; every section has a visual; no eyebrow
 anywhere; the main action appears in the hero, mid-page and at the end.

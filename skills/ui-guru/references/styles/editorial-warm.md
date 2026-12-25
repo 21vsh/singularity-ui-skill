@@ -26,6 +26,8 @@ craft brands. **Not for:** dense dashboards, developer tools.
   Body 17 to 18px, line height 1.65, measure 60 to 68ch.
 
 ## Colour
+Takes these grounds: white, tint, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.99 0.002 250);  /* clean white */   --ground-2: oklch(0.955 0.01 255);
 --ink: oklch(0.2 0.05 265);       --ink-2: oklch(0.4 0.04 265);
@@ -48,7 +50,7 @@ Square photographs or radius 2 to 4. Buttons: text links with a drawn underline,
   (different sizes, overlapping letters, some behind, some in front); (b) a single full-bleed
   photograph with the headline set in the calm part; (c) centred classical title + a curved strip
   of photographs below.
-- Sections: long-form story with pull quotes, numbered chapters (I, II, III or 01), photo essays,
+- Sections: long-form story with pull quotes, chapters opened by their title alone, photo essays,
   a menu or programme set like a printed list, an index of works.
 
 ## Imagery and placeholders

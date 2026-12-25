@@ -15,7 +15,6 @@
   --focus: var(--signal);
   --font-display: "IBM Plex Sans", ui-sans-serif, sans-serif;
   --font-text: "IBM Plex Sans", ui-sans-serif, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --t-display: clamp(2.75rem, 1.6rem + 4.1vw, 5.25rem);
   --t-h2: clamp(1.9rem, 1.4rem + 1.9vw, 3.1rem);
   --track-display: -0.045em;
@@ -44,8 +43,6 @@ html { scrollbar-gutter: auto; }
 .hero h1 { max-width: 8.5em; }
 .hero .lead { margin-top: 24px; max-width: 34ch; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 36px; }
-.buy p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
-.buy b { display: block; color: var(--ink); font-weight: 600; font-size: 1.125rem; }
 
 .clock { width: min(100%, 560px); justify-self: end; }
 .dial { width: 100%; height: auto; font-family: var(--font-text); }

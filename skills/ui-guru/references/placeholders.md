@@ -73,7 +73,7 @@ Use `alt=""` when the name is next to it; otherwise `alt="Avatar for <name>"`.
 
 When the client has no photos yet, build a placeholder that keeps the composition honest:
 - **Tonal frame:** the final aspect ratio, a ground-2 fill with a soft radial light in the style's
-  accent (6 to 10%) and grain, plus a small mono caption in the corner naming what goes there
+  accent (6 to 10%) and grain, plus a small caption in the corner naming what goes there
   ("Photo: studio interior, warm light, 4:5"). The caption is for the client; mark it with
   `data-placeholder` so it is easy to find.
 - **Blurhash-like gradient:** two or three stops from the style palette, blurred, as if a photo were
@@ -115,7 +115,7 @@ name with a simple geometric mark. Never a real third-party brand or logo.
 </figure>
 ```
 The `.img-ph` class in `foundation.css` (named so it never collides with Phosphor's `ph` icon class) gives the tone: the second ground with a faint pool of accent
-light near the top left, an inner hairline, and the caption pinned bottom left in small mono type
+light near the top left, an inner hairline, and the caption pinned bottom left in small type
 in ink-3. Change the tone per image with `--accent` or a style colour on the figure.
 
 ## 3. Skeletons (never "Loading...")

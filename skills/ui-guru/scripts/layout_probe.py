@@ -16,11 +16,15 @@ Findings:
   WARN  tracking      text under 24px with letter-spacing tighter than -0.02em
   WARN  edge-divider  a list of rows draws a divider above its first item or below its last
   WARN  row-heights   one row of a header or toolbar mixes boxed items of different heights
+  ERROR frame-ratio   a [data-mockup] browser or app window is not 4:3 (wider than 4:3 at any width, or taller on
+                      desktop); WARN for a large window-like box on a page that is not marked
+  WARN  frame-empty   a pane inside that window is less than 55% filled at rest
+  WARN  mono-misuse   text set in a monospace face that is not code, a terminal, a command or a key
   WARN  kbd-align     keycaps of different heights, or shortcut keys that drift out of line between rows
 Sideways-scrolling code blocks (pre) are fine. Mark a box that scrolls on purpose with data-scroll-ok.
 Local files are served over http://127.0.0.1 and measured inside an iframe of the exact width, so phone
 widths work even though headless Chrome will not open a window narrower than about 512px.
-Exit code 1 only for ERROR (overflow). No browser found: it says so and exits 0 (nothing was checked).
+Exit code 1 only for ERROR (overflow, frame-ratio). No browser found: it says so and exits 0 (nothing was checked).
 """
 from __future__ import annotations
 
@@ -152,6 +156,52 @@ function probe(w) {
         seen.add(key); rowsFound++;
         found.push({ level: 'WARN', rule: 'row-heights', msg: 'one row in ' + sel(bar) + ' mixes control heights ' + hs.join(', ') + 'px (' + g.slice(0, 5).map(sel).join(', ') + '): give every boxed item in the row one height, icon buttons square (references/layout.md §6b).' });
       }
+    }
+  }
+  const mono = [];
+  for (const el of d.body.querySelectorAll('*')) {
+    if (!visible(el)) continue;
+    let own = ''; for (const n of el.childNodes) if (n.nodeType === 3) own += n.textContent;
+    if (own.trim().length < 2) continue;
+    if (!/mono|courier|consolas|menlo/i.test(style(el).fontFamily.split(',')[0])) continue;
+    if (el.closest('code,pre,kbd,samp,tt,var,[data-code]') || el.closest('[class*=term],[class*=code],[class*=cmd],[class*=command],[class*=shell],[class*=console],[class*=diff],[class*=snippet],[class*=editor]')) continue;
+    mono.push('"' + own.trim().slice(0, 24) + '"');
+  }
+  if (mono.length) found.push({ level: 'WARN', rule: 'mono-misuse', msg: mono.length + ' pieces of text are monospace but not code (' + [...new Set(mono)].slice(0, 5).join(', ') + '): use the text face with tabular-nums; put real code in <code>, <pre> or <kbd> (house rule 4)' });
+  /* the product window on a landing page: 4:3, and full at rest */
+  const inkBottom = (el) => {   /* the lowest visible text or picture in el */
+    let b = el.getBoundingClientRect().top;
+    const walk = (n) => {
+      if (n.nodeType === 3) { if (n.textContent.trim()) { const r = d.createRange(); r.selectNodeContents(n); b = Math.max(b, r.getBoundingClientRect().bottom); } return; }
+      if (n.nodeType !== 1) return;
+      const s = style(n);
+      if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.1) return;
+      if (/^(IMG|SVG|CANVAS|VIDEO|INPUT|TEXTAREA)$/i.test(n.tagName)) { b = Math.max(b, n.getBoundingClientRect().bottom); return; }
+      n.childNodes.forEach(walk);
+    };
+    walk(el);
+    return b;
+  };
+  const marked = [...d.body.querySelectorAll('[data-mockup=browser],[data-mockup=app]')].filter(visible);
+  const guessed = marked.length || vw < 1024 ? [] : [...d.body.querySelectorAll('main section *, main header *, .hero *, figure > *')].filter(el => {
+    if (typeof el.className !== 'string' || !/(^|\s)(app|browser|window|app-window|app-frame|browser-frame|product-frame|mock|mockup)(\s|$)/.test(el.className) || !visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 560 && r.width < vw * 0.97 && r.height >= 200;
+  }).slice(0, 2);
+  for (const el of [...marked, ...guessed]) {
+    const r = el.getBoundingClientRect(), k = el.offsetWidth / el.offsetHeight, sure = marked.includes(el);
+    const wide = k > 1.36, tall = vw >= 1024 && k < 1.3 && sure;
+    if (wide || tall) found.push({ level: sure ? 'ERROR' : 'WARN', rule: 'frame-ratio', msg: sel(el) + ' is ' + Math.round(el.offsetWidth) + 'x' + Math.round(el.offsetHeight) + ' (' + k.toFixed(2) + ':1), a product window on a landing page is 4:3 (1.33:1): ' + (wide ? 'make it narrower and taller, and fill the height with real rows' : 'cut rows or widen it') + ' (references/hero.md section 2b)' });
+    const columns = [];
+    const seek = (n, depth) => {
+      const kids = [...n.children].filter(c => visible(c) && c.getBoundingClientRect().height >= r.height * 0.5 && c.getBoundingClientRect().width >= r.width * 0.25);
+      if (kids.length >= 2 && Math.abs(kids[0].getBoundingClientRect().top - kids[1].getBoundingClientRect().top) < 4) { columns.push(...kids); return; }
+      if (depth < 4) kids.forEach(c => seek(c, depth + 1));
+    };
+    seek(el, 0);
+    for (const c of columns.length ? columns : [el]) {
+      const cr = c.getBoundingClientRect(), full = (inkBottom(c) - cr.top) / Math.min(cr.height, r.bottom - cr.top);
+      if (full < 0.55) found.push({ level: 'WARN', rule: 'frame-empty', msg: sel(c) + ' inside ' + sel(el) + ' is only ' + Math.max(0, Math.round(full * 100)) + '% filled: a product window is shown full at rest, with real rows to the bottom edge' });
     }
   }
   const caps = [...d.body.querySelectorAll('kbd')].filter(k => visible(k) && !k.querySelector('kbd'));

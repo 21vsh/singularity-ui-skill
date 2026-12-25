@@ -8,7 +8,7 @@ Dials: Contrast / Colour / Density / Motion / Ornament (1 to 5).
 | Style | File | Feel in one line | Best for | Avoid for | Dials C/Co/D/M/O |
 |---|---|---|---|---|---|
 | Swiss Minimal | `swiss-minimal.md` | Grid, grotesk, hairlines, nothing extra | B2B SaaS, agencies, docs, studios, tools | kids, food, nightlife | 3/1/3/2/1 |
-| Dark Precision | `dark-precision.md` | Near-black, mono labels, real product UI, quiet glow | developer tools, AI infra, security, pro apps | warm local brands | 3/1/3/2/2 |
+| Dark Precision | `dark-precision.md` | Near-black or deep colour, hairlines, real product UI, quiet glow | developer tools, AI infra, security, pro apps | warm local brands | 3/1/3/2/2 |
 | Editorial Warm | `editorial-warm.md` | Big serif on white, photographs and type collide | culture, non-profits, food, hospitality, publishing, studios | dense dashboards | 4/2/2/3/2 |
 | Warm Glow | `warm-glow.md` | Dark ground lit by an ember glow, product mock in perspective | AI products, launches, creator tools | banks, medical | 4/3/2/3/3 |
 | Glass Depth | `glass-depth.md` | Frosted layers, inner highlights, light through colour | consumer apps, music, OS-like products, wallets | text-heavy sites, legal | 3/3/2/3/4 |
@@ -53,7 +53,8 @@ Dials: Contrast / Colour / Density / Motion / Ornament (1 to 5).
 Feel, signature moves, type (free candidates + paid upgrades, sizes, tracking), colour tokens (OKLCH,
 light and dark), shape (radius, borders, surfaces, shadows), layout and hero, imagery and
 placeholders, icons, motion (intensity, hero effect, scroll, Lenis), component notes, and don'ts.
-Values in a style file override the defaults in `typography.md`, `color.md`, `layout.md` and
+The colour tokens in a style file show its mood; the palette dealt by `scripts/decide.py` replaces them.
+Other values in a style file override the defaults in `typography.md`, `color.md`, `layout.md` and
 `motion.md`; anything a style file does not mention follows those defaults.
 Font and icon names in a style file are candidates that fit it, not fixed choices: pick the faces
 and the icon set for each project (`typography.md` section 1, `icons.md` section 3), and avoid

@@ -12,16 +12,18 @@ product speak. **Not for:** kids, nightlife, food that needs warmth.
 - One serif italic word inside a sans heading (borrowed accent; once per page).
 
 ## Type
-- **Families: one sans (+ one mono for small labels and code, optional).**
+- **Families: one sans (+ a mono only if the page shows code).**
 - Free candidates (choose per project with `typography.md` section 1; any free face of the same class that fits the brief is fine): **Switzer** (Fontshare), **Geist** + Geist Mono (Google), **Hanken Grotesk**,
   **Schibsted Grotesk**, **General Sans** (Fontshare). Accent italic: **Instrument Serif** italic.
 - Paid upgrades: Söhne + Söhne Mono (Klim), Suisse Int'l (Swiss Typefaces), Neue Haas Unica,
   ABC Diatype (Dinamo), Founders Grotesk.
-- Display 56 to 72px desktop (`clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem)`), weight 500 to 600,
+- Display 56 to 72px desktop (`clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem)`), weight 600,
   tracking -0.03em, line height 1.02. H2 36 to 48px, -0.025em. Body 16 to 17px, 400, 1.6.
   Labels 13px 500, sentence case, never tracked capitals.
 
 ## Colour
+Takes these grounds: white, tint, field. The dealt palette (`scripts/decide.py`) replaces the values below; they show the mood.
+
 ```
 --ground: oklch(0.99 0.002 90);   --ground-2: oklch(0.97 0.003 90);
 --ink: oklch(0.18 0.005 260);     --ink-2: oklch(0.45 0.008 260);  --ink-3: oklch(0.53 0.008 260);
@@ -38,8 +40,8 @@ separation by space (120 to 160px) or a single full-width hairline.
 
 ## Layout and hero
 - Container 1200 to 1280px, side gutters 24 / 48 / 80px (phone / tablet / desktop).
-- Hero options: (a) left-aligned headline over a full-width product frame below; (b) asymmetric
-  split 7/5 with product UI on the right running off the edge; (c) headline only, huge, with a
+- Hero options: (a) left-aligned headline over a 4:3 product frame at 8 to 10 columns; (b) asymmetric
+  split 5/7 with a 4:3 product window on the right; (c) headline only, huge, with a
   ruled list of three facts below.
 - Section shapes: ruled list, 2-column text + visual, a single big statement, a table, a bento with
   unequal tiles (never four equal cards).
