@@ -33,10 +33,10 @@ h1 { line-height: 0.9; } h1 em { display: block; font-style: italic; letter-spac
 .btn { display: inline-flex; align-items: center; min-height: 58px; padding: 0 30px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 1.125rem; font-weight: 600; transition: background-color var(--d-fast) var(--ease-out), transform var(--d-instant) var(--ease-out); }
 
 .stand { --w: min(25vw, 41svh, 380px); position: relative; justify-self: center; align-self: center; width: var(--w); margin-bottom: 9svh; perspective: 1300px; }
-.card { position: relative; display: block; width: 100%; aspect-ratio: 300 / 430; padding: 0; transform-style: preserve-3d; transform: translateY(calc(var(--f, 0) * 1px)) rotateX(calc(var(--ry, 0) * -9deg)) rotateY(calc(var(--rx, 0) * 13deg - 13deg + var(--turn, 0) * 180deg)) rotateZ(-2deg); }
+.card { position: relative; display: block; width: 100%; aspect-ratio: 300 / 430; padding: 0; transform-style: preserve-3d; transform: translateY(calc(var(--f, 0) * 1px)) rotateX(calc(var(--ry, 0) * -9deg)) rotateY(calc(var(--rx, 0) * 13deg - var(--lean, 0) * 13deg + var(--turn, 0) * 180deg)) rotateZ(calc(var(--lean, 0) * -2deg)); }
 .face { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--w) * .085); backface-visibility: hidden; text-align: left; color: #0C3226;
   background: linear-gradient(150deg, #E3FBE0, #9ADDB4 52%, #57AE8B); border: 1.5px solid #D2F5D9; box-shadow: inset 0 -30px 60px rgb(4 66 50 / .3); }
-.face::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .5) 50%, transparent 58%); transform: translateX(calc(var(--rx, 0) * 34% - 8%)); }
+.face::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .5) 50%, transparent 58%); transform: translateX(calc(var(--rx, 0) * 34% - 48% + var(--lean, 0) * 40%)); }
 .face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .face b { position: absolute; left: 9%; top: 6%; font-family: var(--font-display); font-weight: 500; font-size: calc(var(--w) * .17); letter-spacing: -0.04em; line-height: 1; }
 .face i { position: absolute; left: 9.500%; top: 19.500%; font-style: normal; font-weight: 550; font-size: max(15px, calc(var(--w) * .052)); }
@@ -48,4 +48,4 @@ h1 { line-height: 0.9; } h1 em { display: block; font-style: italic; letter-spac
   body::before { background: linear-gradient(0deg, rgb(2 20 20 / .88), rgb(2 20 20 / .55) 38%, transparent 62%, rgb(2 20 20 / .4)); } header { justify-content: flex-start; }
   main { grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; } .stand { --w: min(54vw, 30svh); margin: 8px 0 13svh; } .words { justify-self: start; } .words .lead { margin: 18px 0 24px; } .garden { object-position: 48% 50%; }
 }
-@media (prefers-reduced-motion: reduce) { .card { transform: rotateY(-13deg) rotateZ(-2deg); } .card.back { transform: rotateY(167deg) rotateZ(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .card { --lean: 1; transform: rotateY(-13deg) rotateZ(-2deg); } .card.back { transform: rotateY(167deg) rotateZ(-2deg); } }

@@ -3,7 +3,7 @@ name: singularity-ui
 description: "UI design skill for websites and apps. Use for any task that creates or changes what a user sees: design, build, redesign, restyle, polish, fix or review a UI, UX, frontend, website, landing page, homepage, portfolio, store, SaaS, AI product or pricing page, dashboard, web app, kanban board, calendar, AI chat or agent interface, mobile app screens, multi-screen flow, component, form, menu, icon button, animation, drag and drop or device mockup, or to match a reference screenshot, in HTML, React, Next.js, Vue, Svelte, Astro or Tailwind. Also use when the user wants a better UI, says a page looks generic, boring, like a template or AI-made, or wants one change applied across a site. Picks a style, colours, fonts and layout that fit the business, builds every screen and state, then checks contrast, spacing, phone layout, copy and whether people will see the main button. 16 styles, from Swiss minimal to dark developer tool, editorial, glass and playful. Not for backend-only work or native mobile code."
 license: MIT. See LICENSE.txt in this folder.
 metadata:
-  author: vi-shaal
+  author: 21vsh
   version: 2.0.0
 hooks:
   Stop:

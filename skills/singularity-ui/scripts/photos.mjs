@@ -33,7 +33,7 @@ const out = opt('out', 'photos');
 const name = opt('name', query.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32));
 const orientation = opt('orientation', 'landscape');
 let provider = opt('provider', 'auto');
-const UA = 'singularity-ui-photos/1.0 (+https://github.com/vi-shaal/singularity-ui-skill)';
+const UA = 'singularity-ui-photos/1.0 (+https://github.com/21vsh/singularity-ui-skill)';
 
 if (provider === 'auto') {
   provider = process.env.UNSPLASH_ACCESS_KEY ? 'unsplash' : process.env.PEXELS_API_KEY ? 'pexels' : 'openverse';

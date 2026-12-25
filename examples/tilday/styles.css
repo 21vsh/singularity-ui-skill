@@ -37,16 +37,17 @@ body {
 .words { position: relative; z-index: 3; align-self: end; padding: 0 0 clamp(40px, 5.6vw, 88px) clamp(20px, 4.4vw, 72px); }
 h1 { max-width: 9ch; line-height: 0.95; }
 .words .lead { max-width: 36ch; margin: 28px 0 36px; }
-.stage { position: relative; margin: calc(clamp(80px, 7.6vw, 112px) * -1) 0 0 -100px; overflow: clip; }
+.stage { --w: min(26vw, 38svh, 380px); position: relative; margin: calc(clamp(80px, 7.6vw, 112px) * -1) 0 0 calc(clamp(100px, 26vw - 194px, 190px) * -1); overflow: clip; }
 .cards, .coins { position: absolute; max-width: none; filter: drop-shadow(0 30px 24px rgb(0 20 10 / .55)); transition: transform 1100ms var(--ease-arrive); }
 .cards { z-index: 1; width: min(27vw, 42svh, 430px); left: 9%; top: 9%; rotate: -7deg; }
-.coins { z-index: 3; width: min(25vw, 38svh, 390px); right: -12%; bottom: -13%; }
+/* The coins start at the phone's edge, so they never cover an amount, and stay in the corner on wide screens */
+.coins { --c: min(25vw, 38svh, 390px); z-index: 3; width: var(--c); left: max(39% + var(--w) * .92, 107% - var(--c)); bottom: -13%; }
 .js:not(.ready) .cards { transform: translate(-30%, 40%) rotate(-24deg); }
 .js:not(.ready) .coins { transform: translate(60%, -40%) rotate(26deg); }
 
 /* The phone is laid out at 393 x 852 and scaled as one piece */
 .phone {
-  --w: min(26vw, 38svh, 380px); position: absolute; z-index: 2; left: 42%; top: 50%; width: var(--w); aspect-ratio: 9 / 19.5; margin-top: calc(var(--w) * -1.083); rotate: 5deg;
+  position: absolute; z-index: 2; left: 39%; top: 50%; width: var(--w); aspect-ratio: 9 / 19.5; margin-top: calc(var(--w) * -1.083); rotate: 5deg;
   padding: calc(var(--w) * .032); border-radius: calc(var(--w) * .152); background: #17181A; border: 1px solid #4A4D50; box-shadow: 0 3px 6px rgb(0 20 10 / .3), 0 44px 70px -18px rgb(0 20 10 / .62);
   transition: transform 1000ms var(--ease-arrive) 80ms;
 }
@@ -91,6 +92,6 @@ h1 { max-width: 9ch; line-height: 0.95; }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); } .words { padding: 40px 20px 0; align-self: start; } h1 { max-width: 10ch; }
-  .stage { height: 660px; margin: 40px 0 0; } .phone { --w: 262px; left: 50%; top: 20px; margin: 0 0 0 -131px; } .cards { width: 230px; left: -74px; top: 40px; } .coins { width: 230px; right: -84px; bottom: -40px; } .pop { left: 20px; bottom: 34px; }
+  .stage { --w: 262px; height: 660px; margin: 40px 0 0; } .phone { left: 50%; top: 20px; margin: 0 0 0 -131px; } .cards { width: 230px; left: -74px; top: 40px; } .coins { width: 230px; left: max(50% + 110px, 100% - 146px); bottom: -64px; } .pop { left: 20px; bottom: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .cards, .coins, .phone, .stack button, .pop { transition: none; } }

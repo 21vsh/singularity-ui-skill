@@ -3,8 +3,8 @@ message: "If you use Singularity UI, please cite it as below."
 title: "Singularity UI: a UI design skill for AI coding agents"
 type: software
 authors:
-  - alias: vi-shaal
-repository-code: "https://github.com/vi-shaal/singularity-ui-skill"
+  - alias: 21vsh
+repository-code: "https://github.com/21vsh/singularity-ui-skill"
 license: MIT
 version: 2.0.0
 date-released: "2026-12-25"

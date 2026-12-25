@@ -17,7 +17,7 @@ screens. Then it checks its own work against UI best practices and draws a heatm
 to catch a main button that people may miss.
 
 ```bash
-npx skills add vi-shaal/singularity-ui-skill
+npx skills add 21vsh/singularity-ui-skill
 ```
 
 ## Sponsors
@@ -38,7 +38,7 @@ npx skills add vi-shaal/singularity-ui-skill
 Run this in your project:
 
 ```bash
-npx skills add vi-shaal/singularity-ui-skill
+npx skills add 21vsh/singularity-ui-skill
 ```
 
 It adds the skill to every AI agent it finds, using the [`skills`](https://github.com/vercel-labs/skills) tool.
@@ -58,7 +58,7 @@ No account or API key is needed.
 Type these inside Claude Code:
 
 ```
-/plugin marketplace add vi-shaal/singularity-ui-skill
+/plugin marketplace add 21vsh/singularity-ui-skill
 /plugin install singularity-ui@singularity-ui
 ```
 
@@ -70,7 +70,7 @@ Type these inside Claude Code:
 First, add the plugin list:
 
 ```bash
-codex plugin marketplace add vi-shaal/singularity-ui-skill
+codex plugin marketplace add 21vsh/singularity-ui-skill
 ```
 
 Then open Plugins in the ChatGPT desktop app, choose **Singularity UI** and install it.
@@ -82,14 +82,14 @@ Then open Plugins in the ChatGPT desktop app, choose **Singularity UI** and inst
 
 | Agent | Command |
 |---|---|
-| Claude Code | `npx skills add vi-shaal/singularity-ui-skill -a claude-code` |
-| OpenAI Codex | `npx skills add vi-shaal/singularity-ui-skill -a codex` |
-| Cursor | `npx skills add vi-shaal/singularity-ui-skill -a cursor` |
-| Grok Build | `npx skills add vi-shaal/singularity-ui-skill -a grok` |
-| Gemini CLI | `npx skills add vi-shaal/singularity-ui-skill -a gemini-cli` |
-| GitHub Copilot | `npx skills add vi-shaal/singularity-ui-skill -a github-copilot` |
-| Windsurf | `npx skills add vi-shaal/singularity-ui-skill -a windsurf` |
-| Any other agent | `npx skills add vi-shaal/singularity-ui-skill -a universal` |
+| Claude Code | `npx skills add 21vsh/singularity-ui-skill -a claude-code` |
+| OpenAI Codex | `npx skills add 21vsh/singularity-ui-skill -a codex` |
+| Cursor | `npx skills add 21vsh/singularity-ui-skill -a cursor` |
+| Grok Build | `npx skills add 21vsh/singularity-ui-skill -a grok` |
+| Gemini CLI | `npx skills add 21vsh/singularity-ui-skill -a gemini-cli` |
+| GitHub Copilot | `npx skills add 21vsh/singularity-ui-skill -a github-copilot` |
+| Windsurf | `npx skills add 21vsh/singularity-ui-skill -a windsurf` |
+| Any other agent | `npx skills add 21vsh/singularity-ui-skill -a universal` |
 
 Using a chat app that accepts skills? Zip the `skills/singularity-ui` folder, upload it, and turn on code execution.
 
@@ -99,7 +99,7 @@ Using a chat app that accepts skills? Zip the `skills/singularity-ui` folder, up
 <summary>Download it and link it</summary>
 
 ```bash
-git clone https://github.com/vi-shaal/singularity-ui-skill
+git clone https://github.com/21vsh/singularity-ui-skill
 ```
 
 Then link the skill folder to your agent. For Claude Code on macOS or Linux:
@@ -151,23 +151,23 @@ You can see two before and after examples in [Previews](#previews).
 Click a picture to open the live page and try it. The code is in [`examples/`](examples).
 
 <p align="center">
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/tilday/"><img src="assets/readme/hero-tilday.webp" alt="Tilday: one till for every way people pay" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/sedge/"><img src="assets/readme/hero-sedge.webp" alt="Sedge: a night pass for public gardens" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/sundial/"><img src="assets/readme/hero-sundial.webp" alt="Sundial: four screens of one to-do app" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/attic/"><img src="assets/readme/hero-attic.webp" alt="Attic: a notes app that sorts itself" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/kiln/"><img src="assets/readme/hero-kiln.webp" alt="Kiln: a mark for any file" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/idris/"><img src="assets/readme/hero-idris.webp" alt="Idris Vale: a lamp maker" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/carp/"><img src="assets/readme/hero-carp.webp" alt="Carp: ask an old fish, with a dotted koi pond" width="49%"></a>
-  <a href="https://vi-shaal.github.io/singularity-ui-skill/examples/corvo/"><img src="assets/readme/hero-corvo.webp" alt="Corvo: ask your data anything" width="49%"></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/tilday/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-tilday.webp"><img src="assets/readme/hero-tilday-loop.webp" alt="Tilday: one till for every way people pay" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/sedge/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-sedge.webp"><img src="assets/readme/hero-sedge-loop.webp" alt="Sedge: a night pass for public gardens" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/sundial/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-sundial.webp"><img src="assets/readme/hero-sundial-loop.webp" alt="Sundial: four screens of one to-do app" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/attic/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-attic.webp"><img src="assets/readme/hero-attic-loop.webp" alt="Attic: a notes app that sorts itself" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/kiln/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-kiln.webp"><img src="assets/readme/hero-kiln-loop.webp" alt="Kiln: a mark for any file" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/idris/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-idris.webp"><img src="assets/readme/hero-idris-loop.webp" alt="Idris Vale: a lamp maker" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/carp/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-carp.webp"><img src="assets/readme/hero-carp-loop.webp" alt="Carp: ask an old fish, with a dotted koi pond" width="49%"></picture></a>
+  <a href="https://21vsh.github.io/singularity-ui-skill/examples/corvo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/hero-corvo.webp"><img src="assets/readme/hero-corvo-loop.webp" alt="Corvo: ask your data anything" width="49%"></picture></a>
 </p>
 
 ### A dashboard
 
-<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/muster/"><img src="assets/readme/muster.webp" alt="Muster: a weekly rota for a vet clinic, with the short day marked, requests to approve and hours against contract" width="100%"></a>
+<a href="https://21vsh.github.io/singularity-ui-skill/examples/muster/"><img src="assets/readme/muster.webp" alt="Muster: a weekly rota for a vet clinic, with the short day marked, requests to approve and hours against contract" width="100%"></a>
 
 ### Component preview
 
-<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/wall/">
+<a href="https://21vsh.github.io/singularity-ui-skill/examples/wall/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/wall.webp">
     <img src="assets/readme/component-preview.gif" alt="44 widgets playing at once: a timer dial turns, a scooter unlocks, water fills, a calendar flips, dice roll, a signature draws itself and more" width="100%">
@@ -176,8 +176,8 @@ Click a picture to open the live page and try it. The code is in [`examples/`](e
 
 ### Before and after a first-look check
 
-<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/tessera/"><img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%"></a>
-<a href="https://vi-shaal.github.io/singularity-ui-skill/examples/atelier-noor/"><img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%"></a>
+<a href="https://21vsh.github.io/singularity-ui-skill/examples/tessera/"><img src="assets/readme/attention-tessera.webp" alt="Tessera heatmaps: before, the Make the board button is not in the first five looks on desktop; after, it is the fourth look on desktop and the first on a phone" width="100%"></a>
+<a href="https://21vsh.github.io/singularity-ui-skill/examples/atelier-noor/"><img src="assets/readme/attention-atelier.webp" alt="Atelier Noor phone heatmaps: before, no main button on the first screen; after, the title is the first look and Find a class the second" width="100%"></a>
 
 ## What you get
 

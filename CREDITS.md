@@ -1,6 +1,6 @@
 # Credits
 
-Singularity UI is original work by [vi-shaal](https://github.com/vi-shaal), released under the [MIT licence](LICENSE).
+Singularity UI is original work by [21vsh](https://github.com/21vsh), released under the [MIT licence](LICENSE).
 
 ## Inspiration
 

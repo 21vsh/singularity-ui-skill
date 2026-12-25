@@ -6,13 +6,15 @@
   reeds.innerHTML = out;
   const mirror = document.createElement("div"); mirror.className = "mirror"; mirror.setAttribute("aria-hidden", "true"); const copy = card.cloneNode(true); copy.tabIndex = -1; copy.inert = true; mirror.append(copy); stand.append(mirror);
 
-  let W, H, dpr, flies = [], px = null, py = 0, gx = 0, gy = 0, rx = 0, ry = 0, turn = 0, goal = 0, last = performance.now(), rings = [], next = 0;
+  let W, H, dpr, flies = [], px = null, py = 0, gx = 0, gy = 0, rx = 0, ry = 0, turn = 0, goal = 0, age = 0, last = performance.now(), rings = [], next = 0;
   const glow = document.createElement("canvas"); glow.width = glow.height = 64; { const q = glow.getContext("2d"), r = q.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,250,190,1)"); r.addColorStop(.12, "rgba(244,240,130,.9)"); r.addColorStop(.4, "rgba(206,226,90,.22)"); r.addColorStop(1, "rgba(180,220,80,0)"); q.fillStyle = r; q.fillRect(0, 0, 64, 64); }
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const n = W < 700 ? 26 : 54; flies = Array.from({ length: n }, () => ({ x: Math.random() * W, y: H * (.12 + Math.random() * .8), s: 7 + Math.random() * 15, a: Math.random() * 7, v: .3 + Math.random() * .7, p: Math.random() * 7 })); };
   const frame = t => {
     const dt = Math.min(48, t - last); last = t; if (!document.hidden) {
       rx += (gx - rx) * .06; ry += (gy - ry) * .06; turn += (goal - turn) * (1 - Math.exp(-dt / 170));
-      if (!still) for (const c of [card, copy]) { c.style.setProperty("--rx", rx.toFixed(3)); c.style.setProperty("--ry", ry.toFixed(3)); c.style.setProperty("--turn", turn.toFixed(3)); c.style.setProperty("--f", (Math.sin(t * .0011) * 9).toFixed(2)); }
+      // The card stands straight for a moment, then leans into the light and starts to float.
+      age += dt; const u = Math.min(1, Math.max(0, (age - 800) / 1500)), lean = u * u * (3 - 2 * u);
+      if (!still) for (const c of [card, copy]) for (const [k, v] of [["--lean", lean], ["--rx", rx * lean], ["--ry", ry * lean], ["--turn", turn], ["--f", Math.sin((age - 800) * .0011) * 9 * lean]]) c.style.setProperty(k, v.toFixed(3));
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       const b = stand.getBoundingClientRect(), o = cv.getBoundingClientRect(), wx = b.left - o.left + b.width / 2, wy = b.bottom - o.top + innerHeight * .035;
       if (t > next) { rings.push(0); next = t + 1500; } rings = rings.map(r => r + dt * .00023).filter(r => r < 1);

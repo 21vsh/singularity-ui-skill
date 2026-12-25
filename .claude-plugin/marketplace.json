@@ -1,10 +1,10 @@
 {
   "name": "singularity-ui",
-  "owner": { "name": "vi-shaal", "url": "https://github.com/vi-shaal" },
+  "owner": { "name": "21vsh", "url": "https://github.com/21vsh" },
   "metadata": {
     "description": "UI design skill for AI coding agents: websites, dashboards and app screens in 16 styles, built on UI best practices, then checked for contrast, layout and AI slop.",
     "version": "2.0.0",
-    "repository": "https://github.com/vi-shaal/singularity-ui-skill"
+    "repository": "https://github.com/21vsh/singularity-ui-skill"
   },
   "plugins": [
     {

@@ -4,7 +4,7 @@
 
 **UI Guru is now Singularity UI.**
 
-- The skill is called `singularity-ui` and the repo is `vi-shaal/singularity-ui-skill`. Remove the old copy with
+- The skill is called `singularity-ui` and the repo is `21vsh/singularity-ui-skill`. Remove the old copy with
   `npx skills remove ui-guru` (or uninstall the `ui-guru` plugin), then install the new one, so the two do not both run.
 - Project memory moves from `.ui-guru/` to `.singularity-ui/`. The skill renames an old folder when it finds one.
 - In `smooth-scroll.js`, `window.uiGuruScroll` is now `window.singularityScroll`, and the `ui-guru:lock` and
@@ -20,7 +20,8 @@
 - **Icons that act out their meaning:** `assets/icon-motion.css` and `icons.md` section 10.
 - Ten new examples: seven heroes (Carp, Tilday, Chirrup, Attic, Idris Vale, Sedge, Kiln), a rota dashboard (Muster), a wall
   of 44 widgets (Component preview), and 24 animated icons (Fidget).
-- Every example opens as a live page from the README. All profile pictures use one style, DiceBear Glyphs.
+- Every example opens as a live page from the README, and the eight page previews there play their animations.
+  All profile pictures use one style, DiceBear Glyphs.
 - `check.py` accepts a page path from any folder. Before, a relative path was looked up twice and the page went unchecked.
 - `ui_lint.py`: a button with an icon and a label is no longer reported as icon-only.
 
