@@ -52,7 +52,7 @@ A phone mockup in the centre, a curved row of photographs passing behind it.
   `translateX(calc(var(--i) * var(--gap) + sign * 70px)) rotateY(calc(var(--i) * -9deg)) translateZ(calc(abs(var(--i)) * -40px))`
   inside a parent with `perspective: 1400px`.
 - Edge fade on the row: `mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)`.
-- Photos from `photos.mjs` with one theme per strip (lakes, coasts, dunes), radius 16 to 20px, a
+- Pictures generated as one series (`images.md`), or from `photos.mjs`, with one theme per strip (lakes, coasts, dunes), radius 16 to 20px, a
   hairline, and a faint bottom shade.
 - The phone (drawn with `mockups.md`) shows the product doing its one job (the generated
   picture, the prompt, two actions), rotated -3 to -5deg, with the only big shadow on the page.

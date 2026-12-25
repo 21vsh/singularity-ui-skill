@@ -281,7 +281,8 @@ hero), not a whole site around it, unless they ask for one.
    weight, italic turns), radius, the hero composition, the signature device (a fanned deck, a phone
    over a photo strip, an icon cloud, tilted cards), the density, and what is real content (photos,
    avatars, product screens) versus UI. Name the **one idea** that makes it good and write it in the Direction Card.
-2. Find each device in `references/showcase-patterns.md` and build it from there. Pictures are
+2. Carry over that one idea and the mood, not every device you see. `references/showcase-patterns.md` shows how to
+   build it well. Pictures are
    made for this page (`references/images.md`), never taken or traced from the reference. Where the reference uses
    3D icons or emoji art, use line icons in tinted tiles instead.
 3. Make it yours, not a copy: a different subject, **a new composition** (move the headline, the object and the action;
@@ -356,8 +357,8 @@ hero), not a whole site around it, unless they ask for one.
 **Example 1.** User: "Build a landing page for my ceramics studio." No questions.
 Intent: a place people visit and a small web shop, so visitors must want the pots and find a class. Direction: Editorial Warm (serif
 display, clean white ground, one strong glaze colour, photographs lead, motion 2, Lenis on). Screens: home, shop, a class
-booking. Placeholders: photo placeholders in strong glaze colours, DiceBear Glyphs for reviewers'
-avatars marked as stand-ins. Verify, report.
+booking. Images: one generated hero (raw clay on a wheel in window light, in the page's own colours); the pots for sale
+are her real products, so each is a marked placeholder until her photos arrive. Verify, report.
 
 **Example 2.** User: "Redesign our dashboard, it looks generic" (a Next.js repo with shadcn). The
 stack, the users and the busiest screen are read from the code, not asked. Direction: Dark
@@ -369,10 +370,11 @@ Screens: overview, table view, settings, empty and loading states with skeletons
 putting the eye on the one thing the product does.
 
 **Example 4.** User attaches a screenshot of a dark image-generator site: "Make mine look like this."
-Reference mode: navy ground lit from above, a light serif with an italic turn, a pill nav with a
-centre mark, a phone over a curved strip of photos. Photos via `photos.mjs "lake at dawn"` and
-friends, credited; the phone drawn from `references/mockups.md`. New name and copy; the report lists the one
-relaxed rule (a soft glow ground the style file does not list).
+Reference mode. The screenshot: navy ground, light serif, a phone over a curved strip of photos. The one idea worth
+keeping: the pictures carry the page and the words stay quiet. Not kept: the phone, the strip, the centred layout.
+New composition: the prompt box sits low on the left, and one tall picture bleeds off the right edge and changes as you
+type. Four pictures generated as one series in the page's deep green and amber (`references/images.md`); without an
+image tool, `photos.mjs`. New name and copy, hero only, because a hero is what they showed.
 
 **Example 5.** After the build: "These pricing cards are too round." A rule: sharper, more precise. The
 pricing cards go to 6px. The audit finds the same radius on three feature cards, four stat tiles and a

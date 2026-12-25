@@ -6,9 +6,10 @@ Read this when a hero, card, gallery or empty state needs a picture that code ca
 ## 1. Where the picture comes from (first one that fits)
 
 1. **The client's own.** Files in the project, their product, their shots. Look in the folder before anything else.
-2. **Drawn in code.** Product UI, charts, patterns, halftones, simple objects: HTML, SVG or canvas (`mockups.md`,
-   `hero.md`). Sharp at every size, animates, weighs almost nothing. If code can do it well, stop here.
-3. **Generated.** Use any image tool you have, without asking which: a built-in one, an image MCP or connector,
+2. **Drawn in code**, for what is graphic by nature: product UI, charts, diagrams, patterns, halftones (`mockups.md`,
+   `hero.md`). Sharp at every size, animates, weighs almost nothing. Objects, scenes, places and people are not in this
+   list: a CSS vase looks like a CSS vase.
+3. **Generated**, for every object, scene, place or person. Use any image tool you have, without asking which: a built-in one, an image MCP or connector,
    or ChatGPT, Gemini or similar in a browser where the user is already signed in. Sections 2 to 5.
 4. **Licensed photos.** `scripts/photos.mjs`, credited (`placeholders.md` 2b). For real places, food, nature.
 5. **A designed placeholder.** `placeholders.md` 2, marked `data-placeholder`. Never a grey box, never a gap.
